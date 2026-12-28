@@ -1,0 +1,5 @@
+# Core runtime dependency for Ed25519 JWT signing (QWeather API)
+cryptography>=42.0.0
+
+# Optional test runner (tests also run natively via python -m unittest)
+pytest>=8.0.0

@@ -11,7 +11,7 @@ export default function WeatherChart({ current, history }: Props) {
     tooltip: { trigger: 'axis' as const },
     legend: {
       data: ['平均温度(°C)', '降水量(mm)'],
-      textStyle: { color: '#8497b0', fontSize: 12 },
+      textStyle: { color: '#8497b0', fontSize: 13.5 },
       top: 0,
     },
     grid: { top: 40, right: 24, bottom: 30, left: 40 },
@@ -19,26 +19,26 @@ export default function WeatherChart({ current, history }: Props) {
       type: 'category' as const,
       data: history?.records.map((r) => r.date) || [],
       axisLine: { lineStyle: { color: '#1a2640' } },
-      axisLabel: { color: '#506080', fontSize: 10 },
+      axisLabel: { color: '#506080', fontSize: 11.5 },
     },
     yAxis: [
       {
         type: 'value' as const,
         name: '°C',
-        nameTextStyle: { color: '#506080', fontSize: 10 },
+        nameTextStyle: { color: '#506080', fontSize: 11.5 },
         axisLine: { show: false },
         axisTick: { show: false },
         splitLine: { lineStyle: { color: '#1a2640', type: 'dashed' as const } },
-        axisLabel: { color: '#506080', fontSize: 10 },
+        axisLabel: { color: '#506080', fontSize: 11.5 },
       },
       {
         type: 'value' as const,
         name: 'mm',
-        nameTextStyle: { color: '#506080', fontSize: 10 },
+        nameTextStyle: { color: '#506080', fontSize: 11.5 },
         axisLine: { show: false },
         axisTick: { show: false },
         splitLine: { show: false },
-        axisLabel: { color: '#506080', fontSize: 10 },
+        axisLabel: { color: '#506080', fontSize: 11.5 },
       },
     ],
     series: [
@@ -81,8 +81,8 @@ export default function WeatherChart({ current, history }: Props) {
               border: '1px solid rgba(14, 246, 190, 0.12)',
               borderRadius: 2,
             }}>
-              <div style={{ fontSize: 10, color: 'var(--text-dim)' }}>{item.label}</div>
-              <div style={{ fontSize: 18, fontFamily: 'var(--font-mono)', color: 'var(--accent-cyan)', fontWeight: 600 }}>
+              <div style={{ fontSize: 11.5, color: 'var(--text-dim)' }}>{item.label}</div>
+              <div style={{ fontSize: 20, fontFamily: 'var(--font-mono)', color: 'var(--accent-cyan)', fontWeight: 600 }}>
                 {item.value}
               </div>
             </div>

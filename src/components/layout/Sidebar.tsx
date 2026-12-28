@@ -1,7 +1,8 @@
 import { NavLink, useLocation } from 'react-router-dom';
+import BrandLogo from '../common/BrandLogo';
 
 const navItems = [
-  { path: '/',            label: '总览仪表盘',     marker: '01', coord: 'N31° E117°' },
+  { path: '/',            label: '总览仪表盘',     marker: '01', coord: 'OVERVIEW-HUD' },
   { path: '/factors',     label: '保供影响因素',   marker: '02', coord: 'FACTOR-ANALYSIS' },
   { path: '/longterm',    label: '中长期风险分析', marker: '03', coord: '2026-2035' },
   { path: '/shortterm',   label: '短期风险预警',   marker: '04', coord: 'WEEKLY-FORECAST' },
@@ -14,7 +15,7 @@ export default function Sidebar() {
     <aside style={{
       width: 'var(--sidebar-width)',
       height: '100%',
-      background: 'var(--bg-sidebar)',
+      background: 'linear-gradient(180deg, rgba(8, 14, 28, 0.96) 0%, rgba(5, 10, 20, 0.98) 100%)',
       borderRight: '1px solid var(--border-color)',
       display: 'flex',
       flexDirection: 'column',
@@ -24,39 +25,39 @@ export default function Sidebar() {
       {/* Right edge accent glow */}
       <div style={{
         position: 'absolute', right: -1, top: 0, bottom: 0, width: 1,
-        background: 'linear-gradient(180deg, transparent 0%, var(--accent-amber) 20%, var(--accent-amber) 80%, transparent 100%)',
+        background: 'linear-gradient(180deg, transparent 0%, var(--accent-amber) 22%, var(--accent-cyan) 78%, transparent 100%)',
         opacity: 0.25,
+        pointerEvents: 'none',
       }} />
 
       {/* === LOGO ZONE === */}
       <div style={{
-        padding: '22px 20px 18px',
+        padding: '22px 18px 18px',
         borderBottom: '1px solid var(--border-color)',
         position: 'relative',
       }}>
-        {/* Corner accents on logo zone */}
-        <span style={{ position: 'absolute', top: 0, right: 0, width: 16, height: 16, borderTop: '1px solid rgba(240,165,0,0.3)', borderRight: '1px solid rgba(240,165,0,0.3)', pointerEvents: 'none' }} />
+        <span style={{ position: 'absolute', top: 0, right: 0, width: 16, height: 16, borderTop: '1px solid rgba(240,165,0,0.35)', borderRight: '1px solid rgba(240,165,0,0.35)', pointerEvents: 'none' }} />
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          {/* Logo hex */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: 11 }}>
           <div style={{
             width: 40, height: 40,
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             border: '1px solid rgba(240, 165, 0, 0.6)',
-            background: 'rgba(240, 165, 0, 0.08)',
+            background: 'radial-gradient(circle, rgba(240, 165, 0, 0.14) 0%, rgba(240, 165, 0, 0.04) 100%)',
+            boxShadow: 'inset 0 0 10px rgba(240, 165, 0, 0.08)',
             position: 'relative',
           }}>
             <span style={{
               position: 'absolute', top: -1, left: 6, right: 6, height: 1,
-              background: 'var(--accent-amber)', opacity: 0.5,
+              background: 'var(--accent-amber)', opacity: 0.65,
             }} />
-            <span style={{ fontSize: 22, lineHeight: 1 }}>⚡</span>
+            <BrandLogo size={22} />
           </div>
           <div>
-            <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-primary)', letterSpacing: 2 }}>
+            <div style={{ fontSize: 15, fontWeight: 700, color: 'var(--text-primary)', letterSpacing: 2 }}>
               电力预警
             </div>
-            <div style={{ fontSize: 8, color: 'var(--text-dim)', letterSpacing: 1.5, marginTop: 1 }}>
+            <div style={{ fontSize: 10, color: 'var(--text-dim)', letterSpacing: 1, marginTop: 1, fontFamily: 'var(--font-mono)' }}>
               POWER RISK SYSTEM
             </div>
           </div>
@@ -64,15 +65,15 @@ export default function Sidebar() {
       </div>
 
       {/* === NAV === */}
-      <nav style={{ display: 'flex', flexDirection: 'column', padding: '12px 0', flex: 1 }}>
-        {/* Section label */}
+      <nav style={{ display: 'flex', flexDirection: 'column', padding: '14px 0', flex: 1 }}>
         <div style={{
-          padding: '6px 20px 10px',
-          fontSize: 8, color: 'var(--text-dim)',
-          letterSpacing: 2.5,
+          padding: '6px 18px 10px',
+          fontSize: 10, color: 'var(--text-dim)',
+          letterSpacing: 2.2,
           display: 'flex', alignItems: 'center', gap: 8,
+          fontFamily: 'var(--font-mono)',
         }}>
-          <span style={{ width: 8, height: 1, background: 'var(--border-color)' }} />
+          <span style={{ width: 10, height: 1, background: 'var(--border-strong)' }} />
           NAVIGATION
         </div>
 
@@ -82,54 +83,40 @@ export default function Sidebar() {
             <NavLink
               key={item.path}
               to={item.path}
-              style={{
-                display: 'flex', alignItems: 'center', gap: 8,
-                padding: '11px 16px 11px 20px',
-                margin: '1px 8px',
-                color: isActive ? 'var(--accent-amber)' : 'var(--text-secondary)',
-                textDecoration: 'none',
-                transition: 'all 0.2s',
-                background: isActive
-                  ? 'linear-gradient(90deg, rgba(240,165,0,0.1) 0%, rgba(240,165,0,0.02) 100%)'
-                  : 'transparent',
-                borderLeft: isActive ? '3px solid var(--accent-amber)' : '3px solid transparent',
-                position: 'relative',
-              }}
+              className={`sidebar-nav-link${isActive ? ' active' : ''}`}
             >
-              {/* Glow bar on active */}
               {isActive && (
                 <div style={{
                   position: 'absolute', left: -3, top: 0, bottom: 0, width: 3,
                   background: 'var(--accent-amber)',
-                  boxShadow: '0 0 10px rgba(240,165,0,0.6), 0 0 20px rgba(240,165,0,0.3)',
+                  boxShadow: '0 0 10px rgba(240,165,0,0.65), 0 0 20px rgba(240,165,0,0.32)',
                 }} />
               )}
 
-              {/* Marker */}
               <span style={{
                 fontFamily: 'var(--font-mono)',
-                fontSize: 10,
+                fontSize: 11.5,
                 fontWeight: 700,
                 color: isActive ? 'var(--accent-amber)' : 'var(--text-dim)',
-                width: 18,
-                opacity: isActive ? 1 : 0.4,
+                width: 20,
+                opacity: isActive ? 1 : 0.55,
               }}>
                 {item.marker}
               </span>
 
-              {/* Text */}
               <div style={{ flex: 1 }}>
                 <div style={{
-                  fontSize: 12,
+                  fontSize: 14,
                   fontWeight: isActive ? 600 : 400,
-                  letterSpacing: 0.5,
+                  letterSpacing: 0.4,
+                  whiteSpace: 'nowrap',
                 }}>
                   {item.label}
                 </div>
                 <div style={{
-                  fontSize: 8,
-                  color: isActive ? 'rgba(240,165,0,0.5)' : 'var(--text-dim)',
-                  letterSpacing: 0.5,
+                  fontSize: 10,
+                  color: isActive ? 'rgba(240,165,0,0.62)' : 'var(--text-dim)',
+                  letterSpacing: 0.4,
                   marginTop: 1,
                   fontFamily: 'var(--font-mono)',
                 }}>
@@ -137,9 +124,8 @@ export default function Sidebar() {
                 </div>
               </div>
 
-              {/* Active indicator chevron */}
               {isActive && (
-                <span style={{ color: 'var(--accent-amber)', fontSize: 10, opacity: 0.8 }}>
+                <span style={{ color: 'var(--accent-amber)', fontSize: 11, opacity: 0.85 }}>
                   ▶
                 </span>
               )}
@@ -150,21 +136,27 @@ export default function Sidebar() {
 
       {/* === FOOTER === */}
       <div style={{
-        padding: '14px 20px',
+        padding: '14px 18px',
         borderTop: '1px solid var(--border-color)',
+        background: 'rgba(10, 16, 31, 0.45)',
       }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 6 }}>
-          <span className="status-pulse-cyan" style={{
-            width: 5, height: 5, borderRadius: '50%',
-            background: 'var(--accent-cyan)',
-            display: 'inline-block',
-          }} />
-          <span style={{ fontSize: 9, color: 'var(--accent-cyan)', letterSpacing: 1 }}>
-            SYS.ONLINE
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 6 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+            <span className="status-pulse-cyan" style={{
+              width: 5, height: 5, borderRadius: '50%',
+              background: 'var(--accent-cyan)',
+              display: 'inline-block',
+            }} />
+            <span style={{ fontSize: 11, color: 'var(--accent-cyan)', letterSpacing: 1, fontFamily: 'var(--font-mono)' }}>
+              SYS.ONLINE
+            </span>
+          </div>
+          <span className="signal-bars" aria-hidden="true">
+            <span /><span /><span /><span />
           </span>
         </div>
-        <div style={{ fontSize: 8, color: 'var(--text-dim)', letterSpacing: 0.5, fontFamily: 'var(--font-mono)' }}>
-          V1.0.0 · ANHUI-GRID
+        <div style={{ fontSize: 10, color: 'var(--text-dim)', letterSpacing: 0.5, fontFamily: 'var(--font-mono)' }}>
+          16 CITIES · ARCHIVE ON
         </div>
       </div>
     </aside>

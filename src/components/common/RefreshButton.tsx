@@ -8,7 +8,7 @@ export default function RefreshButton({ onRefresh, refreshing, lastUpdate }: Pro
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
       {lastUpdate && (
-        <span style={{ fontSize: 10, color: 'var(--text-dim)', letterSpacing: 0.5 }}>
+        <span style={{ fontSize: 11.5, color: 'var(--text-dim)', letterSpacing: 0.4, whiteSpace: 'nowrap' }}>
           更新: {lastUpdate.toLocaleString('zh-CN')}
         </span>
       )}
@@ -22,11 +22,12 @@ export default function RefreshButton({ onRefresh, refreshing, lastUpdate }: Pro
           border: `1px solid ${refreshing ? 'rgba(240, 165, 0, 0.5)' : 'var(--border-color)'}`,
           borderRadius: 1,
           color: refreshing ? 'var(--accent-amber)' : 'var(--text-secondary)',
-          fontSize: 12,
+          fontSize: 13,
           fontFamily: 'inherit',
           cursor: refreshing ? 'default' : 'pointer',
           transition: 'all 0.25s',
           letterSpacing: 0.5,
+          whiteSpace: 'nowrap',
         }}
         onClick={onRefresh}
         disabled={refreshing}

@@ -17,11 +17,11 @@ const gridBase = { top: 18, bottom: 22, left: 40, right: 6 };
 const gridDual = { top: 18, bottom: 22, left: 40, right: 40 };
 
 function xAxis(dates: string[]) {
-  return { type: 'category' as const, data: dates, axisLabel: { color: '#8497b0', fontSize: 8, rotate: 20 }, axisLine: { lineStyle: { color: '#1a2640' } } };
+  return { type: 'category' as const, data: dates, axisLabel: { color: '#8497b0', fontSize: 10, rotate: 20 }, axisLine: { lineStyle: { color: '#1a2640' } } };
 }
 
 function yAxis(name: string) {
-  return { type: 'value' as const, name, nameTextStyle: { color: '#8497b0', fontSize: 9 }, axisLabel: { color: '#8497b0', fontSize: 8 }, splitLine: { lineStyle: { color: 'rgba(30,45,70,0.4)' } } };
+  return { type: 'value' as const, name, nameTextStyle: { color: '#8497b0', fontSize: 10.5 }, axisLabel: { color: '#8497b0', fontSize: 10 }, splitLine: { lineStyle: { color: 'rgba(30,45,70,0.4)' } } };
 }
 
 // Merged: temperature (lines, left y-axis) + precipitation (bars, right y-axis)
@@ -87,7 +87,7 @@ export default function TenDayWeatherPanel({ data, height = 640 }: Props) {
     const sunshines = sorted.map((d) => Math.round(sunshineMinutes(d.sunrise, d.sunset) / 6) / 10);
     const winds = sorted.map((d) => d.windSpeed);
 
-    const charts: { el: HTMLDivElement | null; option: any }[] = [
+    const charts: { el: HTMLDivElement | null; option: echarts.EChartsCoreOption }[] = [
       { el: tRef.current, option: tempPrecipChart(dates, highs, lows, avgs, precips) },
       { el: sRef.current, option: sunshineChart(dates, sunshines) },
       { el: wRef.current, option: windChart(dates, winds) },
@@ -125,19 +125,19 @@ export default function TenDayWeatherPanel({ data, height = 640 }: Props) {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: gapH, height }}>
-      <div style={{ fontSize: 11, color: 'var(--text-dim)', textAlign: 'right', flexShrink: 0, height: dateH, lineHeight: `${dateH}px` }}>
+      <div style={{ fontSize: 12.5, color: 'var(--text-dim)', textAlign: 'right', flexShrink: 0, height: dateH, lineHeight: `${dateH}px` }}>
         {data.length > 0 ? `${data[0].date} ~ ${data[data.length - 1].date}` : ''}
       </div>
       <div style={{ ...sectionStyle, height: labelH + mergedH }}>
-        <div style={{ fontSize: 10, color: 'var(--text-dim)', height: labelH, lineHeight: `${labelH}px`, flexShrink: 0 }}>温度 & 降水</div>
+        <div style={{ fontSize: 11.5, color: 'var(--text-dim)', height: labelH, lineHeight: `${labelH}px`, flexShrink: 0 }}>温度 & 降水</div>
         <div ref={tRef} style={{ width: '100%', height: mergedH }} />
       </div>
       <div style={{ ...sectionStyle, height: labelH + chartH }}>
-        <div style={{ fontSize: 10, color: 'var(--text-dim)', height: labelH, lineHeight: `${labelH}px`, flexShrink: 0 }}>日照时长 (小时)</div>
+        <div style={{ fontSize: 11.5, color: 'var(--text-dim)', height: labelH, lineHeight: `${labelH}px`, flexShrink: 0 }}>日照时长 (小时)</div>
         <div ref={sRef} style={{ width: '100%', height: chartH }} />
       </div>
       <div style={{ ...sectionStyle, height: labelH + chartH }}>
-        <div style={{ fontSize: 10, color: 'var(--text-dim)', height: labelH, lineHeight: `${labelH}px`, flexShrink: 0 }}>平均风速 (km/h)</div>
+        <div style={{ fontSize: 11.5, color: 'var(--text-dim)', height: labelH, lineHeight: `${labelH}px`, flexShrink: 0 }}>平均风速 (km/h)</div>
         <div ref={wRef} style={{ width: '100%', height: chartH }} />
       </div>
     </div>

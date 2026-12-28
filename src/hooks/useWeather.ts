@@ -1,8 +1,19 @@
-import { useState, useEffect, useCallback, useRef } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import type { CurrentWeather, DailyWeather, ExtremeDay } from '../services/weatherApi';
 import {
-  fetchCurrentWeather, analyzeExtremeEvents, clearWeatherCache, fetchRecentDays,
+  fetchCurrentWeather,
+  analyzeExtremeEvents,
+  clearWeatherCache,
+  fetchRecentDays,
 } from '../services/weatherApi';
+
+interface WeatherState {
+  city: string;
+  current: CurrentWeather | null;
+  history: DailyWeather[] | null;
+  extremes: ExtremeDay[] | null;
+  error: string | null;
+}
 
 interface UseWeatherResult {
   current: CurrentWeather | null;
@@ -13,58 +24,78 @@ interface UseWeatherResult {
   refresh: () => void;
 }
 
-export function useWeather(city: string): UseWeatherResult {
-  const [current, setCurrent] = useState<CurrentWeather | null>(null);
-  const [history, setHistory] = useState<DailyWeather[] | null>(null);
-  const [extremes, setExtremes] = useState<ExtremeDay[] | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-  const cityRef = useRef(city);
+const INITIAL_STATE: WeatherState = {
+  city: '',
+  current: null,
+  history: null,
+  extremes: null,
+  error: null,
+};
 
-  const load = useCallback(async (force: boolean) => {
-    setLoading(true);
-    setError(null);
-    try {
-      const [weather, daily] = await Promise.all([
-        fetchCurrentWeather(city, force),
-        fetchRecentDays(city, 10, force).catch((e) => {
-          console.error('Historical weather fetch failed:', e);
-          return [];
-        }),
-      ]);
-      if (cityRef.current !== city) return;
-      setCurrent(weather);
-      setHistory(daily);
-      setExtremes(analyzeExtremeEvents(daily));
-    } catch (err) {
-      if (cityRef.current === city) {
-        setError(err instanceof Error ? err.message : '获取天气失败');
+export function useWeather(city: string): UseWeatherResult {
+  const [state, setState] = useState<WeatherState>(INITIAL_STATE);
+  const [reloadTick, setReloadTick] = useState(0);
+
+  useEffect(() => {
+    let cancelled = false;
+    const force = reloadTick > 0;
+
+    (async () => {
+      try {
+        const [weather, daily] = await Promise.all([
+          fetchCurrentWeather(city, force),
+          fetchRecentDays(city, 10, force).catch((e) => {
+            console.error('Historical weather fetch failed:', e);
+            return [] as DailyWeather[];
+          }),
+        ]);
+        if (cancelled) return;
+        setState({
+          city,
+          current: weather,
+          history: daily,
+          extremes: analyzeExtremeEvents(daily),
+          error: null,
+        });
+      } catch (err) {
+        if (cancelled) return;
+        setState({
+          city,
+          current: null,
+          history: null,
+          extremes: null,
+          error: err instanceof Error ? err.message : '获取天气失败',
+        });
       }
-    } finally {
-      if (cityRef.current === city) {
-        setLoading(false);
-      }
-    }
-  }, [city]);
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [city, reloadTick]);
+
+  const refresh = useCallback(() => {
+    clearWeatherCache();
+    setReloadTick((t) => t + 1);
+  }, []);
 
   useEffect(() => {
     const handler = () => {
       clearWeatherCache();
-      load(true);
+      setReloadTick((t) => t + 1);
     };
     window.addEventListener('dashboard-refresh', handler);
     return () => window.removeEventListener('dashboard-refresh', handler);
-  }, [load]);
+  }, []);
 
-  useEffect(() => {
-    cityRef.current = city;
-    load(false);
-  }, [city, load]);
-
-  const refresh = useCallback(() => {
-    clearWeatherCache();
-    load(true);
-  }, [load]);
-
-  return { current, history, extremes, loading, error, refresh };
+  // 由 state.city !== city 直接推导 loading 状态，避免在 effect 内同步 setLoading
+  const isCurrentCity = state.city === city;
+  return {
+    current: isCurrentCity ? state.current : null,
+    history: isCurrentCity ? state.history : null,
+    extremes: isCurrentCity ? state.extremes : null,
+    loading: !isCurrentCity,
+    error: isCurrentCity ? state.error : null,
+    refresh,
+  };
 }

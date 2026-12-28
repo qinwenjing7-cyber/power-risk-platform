@@ -108,14 +108,16 @@ export default function ParticleBackground() {
     initDots();
     loop();
 
-    window.addEventListener('resize', () => {
+    // 必须用同一个函数引用, removeEventListener 才能真正移除
+    const onResize = () => {
       resize();
       initDots();
-    });
+    };
+    window.addEventListener('resize', onResize);
 
     return () => {
       cancelAnimationFrame(animId);
-      window.removeEventListener('resize', resize);
+      window.removeEventListener('resize', onResize);
     };
   }, []);
 

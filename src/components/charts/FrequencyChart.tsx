@@ -36,7 +36,7 @@ export default function FrequencyChart({ data }: Props) {
     tooltip: { trigger: 'axis' as const },
     legend: {
       data: types,
-      textStyle: { color: '#8497b0', fontSize: 10 },
+      textStyle: { color: '#8497b0', fontSize: 11.5 },
       top: 0,
     },
     grid: { top: 36, right: 16, bottom: 24, left: 36 },
@@ -44,7 +44,7 @@ export default function FrequencyChart({ data }: Props) {
       type: 'category' as const,
       data: years,
       axisLine: { lineStyle: { color: '#1a2640' } },
-      axisLabel: { color: '#506080', fontSize: 10 },
+      axisLabel: { color: '#506080', fontSize: 11.5 },
     },
     yAxis: {
       type: 'value' as const,
@@ -52,7 +52,7 @@ export default function FrequencyChart({ data }: Props) {
       axisLine: { show: false },
       axisTick: { show: false },
       splitLine: { lineStyle: { color: '#1a2640', type: 'dashed' as const } },
-      axisLabel: { color: '#506080', fontSize: 10 },
+      axisLabel: { color: '#506080', fontSize: 11.5 },
     },
     series: series.map((s) => ({
       ...s,

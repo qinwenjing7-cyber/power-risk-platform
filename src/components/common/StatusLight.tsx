@@ -9,7 +9,7 @@ const statusMap: Record<Status, { color: string; label: string; className: strin
 export default function StatusLight({ status }: { status: Status }) {
   const s = statusMap[status];
   return (
-    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 12 }}>
+    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 13, whiteSpace: 'nowrap' }}>
       <span
         className={s.className}
         style={{

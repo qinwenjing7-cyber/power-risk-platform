@@ -1,1 +1,2 @@
-/*    /index.html   200
+/api/weather/*  /.netlify/functions/weather/:splat  200
+/*              /index.html                         200

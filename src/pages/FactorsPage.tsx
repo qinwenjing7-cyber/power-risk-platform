@@ -1,18 +1,20 @@
 import { useState, useMemo } from 'react';
-import type { WeatherData, ExtremeWeather, NewEnergyCapacity } from '../types';
+import type {
+  WeatherData,
+  ExtremeWeather,
+  NewEnergyCapacity,
+  FactorsLongTermData,
+  CityFactorsRecord,
+} from '../types';
 import type { ExtremeDay } from '../services/weatherApi';
 import DataPanel from '../components/common/DataPanel';
 import AnhuiRiskMap from '../components/map/AnhuiRiskMap';
 import StructureChart from '../components/charts/StructureChart';
 import FrequencyChart from '../components/charts/FrequencyChart';
 import FactorRadar from '../components/charts/FactorRadar';
+import WeatherChart from '../components/charts/WeatherChart';
 import TenDayWeatherPanel from '../components/charts/TenDayWeatherPanel';
-import { ANHUI_CITIES } from '../utils/constants';
-import {
-  generatePowerStructure, generateLoadStructure,
-  generateFactorAnalysis, getCityFactorScore, getCityFactorLevel,
-  generateNewEnergyCapacity,
-} from '../utils/mockData';
+import { useDataFetch } from '../hooks/useDataFetch';
 import { useWeather } from '../hooks/useWeather';
 
 function toWeatherData(city: string, curr: NonNullable<ReturnType<typeof useWeather>['current']>): WeatherData {
@@ -44,7 +46,6 @@ function extremesToFrequency(city: string, extremes: ExtremeDay[]): ExtremeWeath
   }));
 }
 
-// Corner decor for plain containers
 const cornerStyle: React.CSSProperties = {
   position: 'absolute', width: 12, height: 12, pointerEvents: 'none',
 };
@@ -58,6 +59,7 @@ function renderCorners(c: string) {
 }
 
 export default function FactorsPage() {
+  const { data: modelData } = useDataFetch<FactorsLongTermData>('/data/factors-longterm.json');
   const [selectedCity, setSelectedCity] = useState('合肥市');
   const [tab, setTab] = useState<'weather' | 'power'>('weather');
   const {
@@ -68,55 +70,71 @@ export default function FactorsPage() {
     error: weatherError,
   } = useWeather(selectedCity);
 
+  const factorsList = useMemo<CityFactorsRecord[]>(
+    () => modelData?.factors ?? [],
+    [modelData],
+  );
+
+  const cityRecord = useMemo<CityFactorsRecord | null>(
+    () => factorsList.find((f) => f.city === selectedCity) ?? factorsList[0] ?? null,
+    [factorsList, selectedCity],
+  );
+
   const mapData = useMemo(() =>
-    ANHUI_CITIES.map((city) => ({
-      name: city,
-      riskScore: getCityFactorScore(city),
-      riskLevel: getCityFactorLevel(city),
+    factorsList.map((f) => ({
+      name: f.city,
+      riskScore: f.factorScore,
+      riskLevel: f.factorLevel,
     })),
-  []);
+  [factorsList]);
 
   const pieData = useMemo<NewEnergyCapacity[]>(() =>
-    ANHUI_CITIES.map((city) => generateNewEnergyCapacity(city)),
-  []);
+    factorsList.map((f) => f.newEnergyCapacity),
+  [factorsList]);
 
   const weatherCurrent = useMemo<WeatherData | null>(() => {
     if (realWeather) return toWeatherData(selectedCity, realWeather);
     return null;
   }, [realWeather, selectedCity]);
 
+  const monthlyHistory = cityRecord?.weatherHistory ?? null;
+
   const extremeWeather = useMemo<ExtremeWeather[]>(() => {
-    const types = ['暴雨', '高温', '寒潮', '台风', '暴雪', '干旱'];
-    const result: ExtremeWeather[] = [];
-    for (let year = 2016; year <= 2025; year++) {
-      for (const type of types) {
-        result.push({ type, city: selectedCity, year, count: 0, severity: 0 });
-      }
-    }
+    if (!cityRecord) return [];
+    const baseSeries = cityRecord.extremeWeather.map((item) => ({ ...item }));
     if (realExtremes && realExtremes.length > 0) {
       const fromApi = extremesToFrequency(selectedCity, realExtremes);
-      for (const item of result) {
+      const latestYear = Math.max(...baseSeries.map((b) => b.year));
+      for (const item of baseSeries) {
+        if (item.year !== latestYear) continue;
         const match = fromApi.find((f) => f.type === item.type);
-        if (match) {
-          item.count = match.count;
-          item.severity = match.severity;
+        if (match && match.count > 0) {
+          item.count = Math.max(item.count, match.count);
+          item.severity = Math.max(item.severity, match.severity);
         }
       }
     }
-    return result;
-  }, [realExtremes, selectedCity]);
+    return baseSeries;
+  }, [cityRecord, realExtremes, selectedCity]);
 
-  const powerStructure = useMemo(() => generatePowerStructure(selectedCity), [selectedCity]);
-  const loadStructure = useMemo(() => generateLoadStructure(selectedCity), [selectedCity]);
-  const factorAnalysis = useMemo(() => generateFactorAnalysis(selectedCity), [selectedCity]);
+  const powerStructure = cityRecord?.powerStructure ?? null;
+  const loadStructure = cityRecord?.loadStructure ?? null;
+  const factorAnalysis = useMemo(() => cityRecord?.factorAnalysis ?? [], [cityRecord]);
+  const indices = cityRecord?.indices ?? null;
 
   return (
     <div style={{ display: 'flex', gap: 20, height: '100%' }}>
       {/* Left: Map */}
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 16 }}>
-        <DataPanel title="安徽省保供影响因素分布" accent="cyan" style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
+        <DataPanel
+          title="安徽省保供影响因素分布"
+          accent="cyan"
+          extra={<span className="hud-badge hud-badge-amber">已选 · {selectedCity}</span>}
+          style={{ flex: 1, display: 'flex', flexDirection: 'column' }}
+        >
           <AnhuiRiskMap
             data={mapData}
+            selectedCity={selectedCity}
             onCityClick={(city) => setSelectedCity(city.name)}
             neutral
             pieData={pieData}
@@ -124,36 +142,37 @@ export default function FactorsPage() {
         </DataPanel>
       </div>
 
-      {/* Right: City detail */}
-      <div style={{
-        width: 520, height: '100%', display: 'flex', flexDirection: 'column',
-        background: 'var(--bg-panel)', border: '1px solid var(--border-color)',
-        position: 'relative',
-      }}>
-        {renderCorners('rgba(240, 165, 0, 0.5)')}
-        {/* Top glow bar */}
+      {/* Right: City detail drawer */}
+      <div className="hud-drawer" style={{ width: 'clamp(430px, 38vw, 540px)', height: '100%', display: 'flex', flexDirection: 'column', flexShrink: 0 }}>
+        {renderCorners('rgba(240, 165, 0, 0.55)')}
         <div style={{
           position: 'absolute', top: 0, left: 0, right: 0, height: 1,
-          background: 'linear-gradient(90deg, transparent, rgba(240, 165, 0, 0.5), transparent)',
-          opacity: 0.5,
+          background: 'linear-gradient(90deg, transparent, rgba(240, 165, 0, 0.55), transparent)',
+          opacity: 0.6,
+          pointerEvents: 'none',
         }} />
 
         <div style={{ flex: 1, overflow: 'auto', display: 'flex', flexDirection: 'column', gap: 16, padding: 16 }}>
           {/* City header */}
           <div style={{
-            padding: '8px 0',
-            borderBottom: '2px solid var(--border-color)',
-            display: 'flex', alignItems: 'baseline', gap: 10,
+            padding: '6px 2px 10px',
+            borderBottom: '1px solid var(--border-color)',
+            display: 'flex', alignItems: 'center', justifyContent: 'space-between',
           }}>
-            <span style={{
-              fontSize: 18, fontWeight: 700,
-              color: 'var(--accent-amber)',
-              letterSpacing: 1,
-              textShadow: '0 0 12px rgba(240, 165, 0, 0.2)',
-            }}>
-              {selectedCity}
-            </span>
-            <span style={{ fontSize: 12, color: 'var(--text-dim)' }}>保供影响因素分析</span>
+            <div style={{ display: 'flex', alignItems: 'baseline', gap: 10 }}>
+              <span style={{
+                fontSize: 21, fontWeight: 700,
+                color: 'var(--accent-amber)',
+                letterSpacing: 1.5,
+                textShadow: '0 0 14px rgba(240, 165, 0, 0.25)',
+              }}>
+                {selectedCity}
+              </span>
+              <span style={{ fontSize: 13, color: 'var(--text-dim)' }}>保供影响因素分析</span>
+            </div>
+            {realWeather && (
+              <span className="hud-badge hud-badge-cyan">{realWeather.text} · {realWeather.temp}°C</span>
+            )}
           </div>
 
           {/* Tab buttons */}
@@ -161,72 +180,157 @@ export default function FactorsPage() {
             {(['weather', 'power'] as const).map((t) => (
               <button
                 key={t}
+                type="button"
+                className={`hud-tab${tab === t ? ' active' : ''}`}
                 onClick={() => setTab(t)}
-                style={{
-                  flex: 1, padding: '8px 0', cursor: 'pointer',
-                  fontSize: 13, fontWeight: tab === t ? 700 : 400,
-                  background: tab === t ? 'rgba(240,165,0,0.08)' : 'transparent',
-                  border: 'none',
-                  borderBottom: tab === t ? '2px solid var(--accent-amber)' : '2px solid transparent',
-                  color: tab === t ? 'var(--accent-amber)' : 'var(--text-dim)',
-                  transition: 'all 0.25s',
-                  letterSpacing: 1,
-                  fontFamily: 'inherit',
-                }}
               >
-                {t === 'weather' ? '☀ 天气数据' : '⚡ 电源与负荷结构'}
+                {t === 'weather' ? '气象监测与分析' : '电源与负荷结构'}
               </button>
             ))}
           </div>
 
           {tab === 'weather' && (
             <>
-              {/* Current weather */}
-              <DataPanel title="当前天气数据" accent="cyan">
+              {/* Current weather — 3×2 instrument grid */}
+              <DataPanel
+                title="实时气象数据"
+                accent="cyan"
+                extra={<span className="hud-badge hud-badge-cyan">网关实时</span>}
+              >
                 {weatherLoading && !weatherCurrent && (
-                  <div style={{ color: 'var(--text-dim)', fontSize: 12, textAlign: 'center', padding: 20 }}>
-                    正在获取天气数据...
+                  <div style={{ color: 'var(--text-dim)', fontSize: 13.5, textAlign: 'center', padding: 20 }}>
+                    正在通过安全网关获取实时气象...
                   </div>
                 )}
                 {weatherError && (
-                  <div style={{ color: 'var(--accent-red)', fontSize: 11, textAlign: 'center', padding: 20 }}>
+                  <div style={{ color: 'var(--accent-red)', fontSize: 13, textAlign: 'center', padding: 18 }}>
                     {weatherError}
                   </div>
                 )}
-                {weatherCurrent && (
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px 24px', fontSize: 12, color: 'var(--text-secondary)' }}>
-                    <div>温度<span style={{ float: 'right', color: 'var(--accent-amber)', fontWeight: 600 }}>{weatherCurrent.temperature}°C</span></div>
-                    <div>湿度<span style={{ float: 'right', color: '#3b82f6', fontWeight: 600 }}>{weatherCurrent.humidity}%</span></div>
-                    <div>风速<span style={{ float: 'right', color: '#0ef6be', fontWeight: 600 }}>{weatherCurrent.windSpeed} km/h</span></div>
-                    <div>降水<span style={{ float: 'right', color: '#3b82f6', fontWeight: 600 }}>{weatherCurrent.precipitation} mm</span></div>
-                    <div style={{ gridColumn: '1 / -1', color: 'var(--text-dim)', fontSize: 10, textAlign: 'right', marginTop: 4 }}>
-                      {weatherCurrent.condition} · 更新于 {weatherCurrent.updateTime}
+                {realWeather && (
+                  <>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8 }}>
+                      <div className="hud-metric-tile">
+                        <div style={{ fontSize: 11.5, color: 'var(--text-dim)', marginBottom: 4 }}>实时温度</div>
+                        <div className="tabular-nums" style={{ fontSize: 22, fontFamily: 'var(--font-mono)', fontWeight: 700, color: 'var(--accent-amber)' }}>
+                          {realWeather.temp}<span style={{ fontSize: 12.5, fontWeight: 400, marginLeft: 2 }}>°C</span>
+                        </div>
+                        <div style={{ fontSize: 11, color: 'var(--text-secondary)', marginTop: 2 }}>体感 {realWeather.feelsLike}°C</div>
+                      </div>
+                      <div className="hud-metric-tile">
+                        <div style={{ fontSize: 11.5, color: 'var(--text-dim)', marginBottom: 4 }}>相对湿度</div>
+                        <div className="tabular-nums" style={{ fontSize: 22, fontFamily: 'var(--font-mono)', fontWeight: 700, color: '#3b82f6' }}>
+                          {realWeather.humidity}<span style={{ fontSize: 12.5, fontWeight: 400, marginLeft: 2 }}>%</span>
+                        </div>
+                        <div style={{ fontSize: 11, color: 'var(--text-secondary)', marginTop: 2 }}>天气 {realWeather.text}</div>
+                      </div>
+                      <div className="hud-metric-tile">
+                        <div style={{ fontSize: 11.5, color: 'var(--text-dim)', marginBottom: 4 }}>实时风速</div>
+                        <div className="tabular-nums" style={{ fontSize: 22, fontFamily: 'var(--font-mono)', fontWeight: 700, color: 'var(--accent-cyan)' }}>
+                          {realWeather.windSpeed}<span style={{ fontSize: 11.5, fontWeight: 400, marginLeft: 2 }}>km/h</span>
+                        </div>
+                        <div style={{ fontSize: 11, color: 'var(--text-secondary)', marginTop: 2 }}>风向 {realWeather.windDir}</div>
+                      </div>
+                      <div className="hud-metric-tile">
+                        <div style={{ fontSize: 11.5, color: 'var(--text-dim)', marginBottom: 4 }}>小时降水</div>
+                        <div className="tabular-nums" style={{ fontSize: 20, fontFamily: 'var(--font-mono)', fontWeight: 700, color: '#60a5fa' }}>
+                          {realWeather.precip}<span style={{ fontSize: 11.5, fontWeight: 400, marginLeft: 2 }}>mm</span>
+                        </div>
+                      </div>
+                      <div className="hud-metric-tile">
+                        <div style={{ fontSize: 11.5, color: 'var(--text-dim)', marginBottom: 4 }}>大气压强</div>
+                        <div className="tabular-nums" style={{ fontSize: 20, fontFamily: 'var(--font-mono)', fontWeight: 700, color: 'var(--text-primary)' }}>
+                          {realWeather.pressure}<span style={{ fontSize: 11.5, fontWeight: 400, marginLeft: 2 }}>hPa</span>
+                        </div>
+                      </div>
+                      <div className="hud-metric-tile">
+                        <div style={{ fontSize: 11.5, color: 'var(--text-dim)', marginBottom: 4 }}>能见度</div>
+                        <div className="tabular-nums" style={{ fontSize: 20, fontFamily: 'var(--font-mono)', fontWeight: 700, color: 'var(--text-primary)' }}>
+                          {realWeather.vis}<span style={{ fontSize: 11.5, fontWeight: 400, marginLeft: 2 }}>km</span>
+                        </div>
+                      </div>
                     </div>
-                  </div>
+                    <div style={{ color: 'var(--text-dim)', fontSize: 11.5, textAlign: 'right', marginTop: 8, fontFamily: 'var(--font-mono)' }}>
+                      观测时间 · {realWeather.updateTime}
+                    </div>
+                  </>
                 )}
               </DataPanel>
 
               {/* 10-day weather detail */}
               {realHistory && realHistory.length > 0 && (
-                <DataPanel title={`过去${realHistory.length}天天气详情 · ${selectedCity}`} accent="cyan">
-                  <TenDayWeatherPanel data={realHistory} height={660} />
+                <DataPanel
+                  title={`过去${realHistory.length}天天气详情 · ${selectedCity}`}
+                  accent="cyan"
+                  extra={<span className="hud-badge hud-badge-dim">静态归档</span>}
+                >
+                  <TenDayWeatherPanel data={realHistory} height={640} />
                 </DataPanel>
               )}
 
-              {/* Historical weather placeholder */}
-              <DataPanel title={`历史天气趋势 · ${selectedCity}`} accent="blue">
-                <div style={{ color: 'var(--text-dim)', fontSize: 12, textAlign: 'center', padding: 30 }}>
-                  暂无历史月度数据
-                </div>
+              {/* Historical monthly baseline chart */}
+              <DataPanel
+                title={`历史天气趋势 · ${selectedCity}`}
+                accent="blue"
+                extra={<span className="hud-badge hud-badge-amber">典型月度气候基线</span>}
+              >
+                <WeatherChart current={null} history={monthlyHistory} />
               </DataPanel>
 
               {/* Extreme weather frequency */}
-              <DataPanel title="极端天气事件统计" accent="amber">
+              <DataPanel
+                title="极端天气事件统计"
+                accent="amber"
+                extra={<span className="hud-badge hud-badge-dim">2016–2025 气候统计</span>}
+              >
                 <FrequencyChart data={extremeWeather} />
               </DataPanel>
 
+              {/* Theoretical meteorological impact indices (Mentor Report Formulas 1-19 / 1-20 / 1-21) */}
+              {indices && (
+                <DataPanel
+                  title="理论气象影响指标"
+                  accent="cyan"
+                  extra={<span className="hud-badge hud-badge-cyan">V3 理论指标</span>}
+                >
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8 }}>
+                    <div className="hud-metric-tile">
+                      <div style={{ fontSize: 11.5, color: 'var(--text-dim)', marginBottom: 4 }}>光伏影响 I_PV</div>
+                      <div className="tabular-nums" style={{ fontSize: 20, fontFamily: 'var(--font-mono)', fontWeight: 700, color: 'var(--accent-amber)' }}>
+                        {indices.iPv.toFixed(3)}
+                      </div>
+                      <div style={{ fontSize: 10.5, color: 'var(--text-secondary)', marginTop: 2, fontFamily: 'var(--font-mono)' }}>
+                        η_y={indices.etaY.toFixed(3)} · η_T={indices.etaT.toFixed(4)}
+                      </div>
+                    </div>
+                    <div className="hud-metric-tile">
+                      <div style={{ fontSize: 11.5, color: 'var(--text-dim)', marginBottom: 4 }}>风电影响 I_W</div>
+                      <div className="tabular-nums" style={{ fontSize: 20, fontFamily: 'var(--font-mono)', fontWeight: 700, color: 'var(--accent-cyan)' }}>
+                        {indices.iW.toFixed(3)}
+                      </div>
+                      <div style={{ fontSize: 10.5, color: 'var(--text-secondary)', marginTop: 2, fontFamily: 'var(--font-mono)' }}>
+                        年均阴雨 {indices.dY} 天
+                      </div>
+                    </div>
+                    <div className="hud-metric-tile">
+                      <div style={{ fontSize: 11.5, color: 'var(--text-dim)', marginBottom: 4 }}>负荷温敏 S_T</div>
+                      <div className="tabular-nums" style={{ fontSize: 20, fontFamily: 'var(--font-mono)', fontWeight: 700, color: '#60a5fa' }}>
+                        {indices.tempSensitivity.toFixed(3)}
+                      </div>
+                      <div style={{ fontSize: 10.5, color: 'var(--text-secondary)', marginTop: 2, fontFamily: 'var(--font-mono)' }}>
+                        38°C 倍率 {indices.summerLoadMultiplier.toFixed(2)}x
+                      </div>
+                    </div>
+                  </div>
+                </DataPanel>
+              )}
+
               {/* Factor radar */}
-              <DataPanel title="影响因素权重分析" accent="cyan">
+              <DataPanel
+                title="影响因素权重分析"
+                accent="cyan"
+                extra={<span className="hud-badge hud-badge-dim">综合 {cityRecord ? cityRecord.factorScore.toFixed(1) : '—'} 分</span>}
+              >
                 <FactorRadar factors={factorAnalysis} />
               </DataPanel>
             </>
@@ -234,10 +338,21 @@ export default function FactorsPage() {
 
           {tab === 'power' && (
             <>
-              <DataPanel title="电源结构占比" accent="amber">
+              <DataPanel
+                title="电源结构占比"
+                accent="amber"
+                extra={<span className="hud-badge hud-badge-cyan">V3 统计公报校核</span>}
+              >
                 <StructureChart power={powerStructure} />
+                <div style={{ fontSize: 11.5, color: 'var(--text-dim)', marginTop: 6 }}>
+                  注：安徽省目前无在运核电机组，核电装机已校准为 0 MW；水电含大别山与皖南抽水蓄能机组。
+                </div>
               </DataPanel>
-              <DataPanel title="负荷结构分布" accent="amber">
+              <DataPanel
+                title="负荷结构分布"
+                accent="amber"
+                extra={<span className="hud-badge hud-badge-dim">总基荷 {loadStructure ? loadStructure.total : '—'} MW</span>}
+              >
                 <StructureChart load={loadStructure} />
               </DataPanel>
             </>

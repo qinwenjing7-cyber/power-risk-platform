@@ -21,7 +21,7 @@ export default function StructureChart({ power = null, load = null }: Props) {
       orient: 'vertical' as const,
       right: 0,
       top: 'center',
-      textStyle: { color: '#8497b0', fontSize: 11 },
+      textStyle: { color: '#8497b0', fontSize: 12.5 },
     },
     series: [{
       type: 'pie',
@@ -53,7 +53,7 @@ export default function StructureChart({ power = null, load = null }: Props) {
       type: 'category' as const,
       data: load ? LOAD_TYPES : [],
       axisLine: { lineStyle: { color: '#1a2640' } },
-      axisLabel: { color: '#506080', fontSize: 10 },
+      axisLabel: { color: '#506080', fontSize: 11.5 },
     },
     yAxis: {
       type: 'value' as const,
@@ -61,7 +61,7 @@ export default function StructureChart({ power = null, load = null }: Props) {
       axisLine: { show: false },
       axisTick: { show: false },
       splitLine: { lineStyle: { color: '#1a2640', type: 'dashed' as const } },
-      axisLabel: { color: '#506080', fontSize: 10 },
+      axisLabel: { color: '#506080', fontSize: 11.5 },
     },
     series: [{
       type: 'bar',
@@ -88,7 +88,7 @@ export default function StructureChart({ power = null, load = null }: Props) {
     <div style={{ display: 'grid', gridTemplateColumns: cols, gap: 10 }}>
       {showPower && (
         <div>
-          <div style={{ fontSize: 12, color: 'var(--text-secondary)', marginBottom: 4, letterSpacing: 0.5 }}>
+          <div style={{ fontSize: 13.5, color: 'var(--text-secondary)', marginBottom: 4, letterSpacing: 0.5 }}>
             电源结构占比
           </div>
           <ReactECharts option={pieOption} style={{ height: 200 }} />
@@ -96,7 +96,7 @@ export default function StructureChart({ power = null, load = null }: Props) {
       )}
       {showLoad && (
         <div>
-          <div style={{ fontSize: 12, color: 'var(--text-secondary)', marginBottom: 4, letterSpacing: 0.5 }}>
+          <div style={{ fontSize: 13.5, color: 'var(--text-secondary)', marginBottom: 4, letterSpacing: 0.5 }}>
             负荷结构分布 (MW)
           </div>
           <ReactECharts option={barOption} style={{ height: 200 }} />

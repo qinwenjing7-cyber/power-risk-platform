@@ -81,7 +81,13 @@
 .animate-data-flash { animation: data-flash 0.5s ease-out; }
 .animate-border-breathe { animation: border-breathe 4s ease-in-out infinite; }
 
+/* ===== Signal bar subtle wave ===== */
+@keyframes signal-wave {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+
 /* Staggered entry for page grids */
-.stagger-1 { animation: stagger-in-1 0.3s 0.05s ease-out; }
-.stagger-2 { animation: stagger-in-2 0.3s 0.12s ease-out; }
-.stagger-3 { animation: stagger-in-3 0.3s 0.19s ease-out; }
+.stagger-1 { animation: stagger-in-1 0.3s 0.05s ease-out backwards; }
+.stagger-2 { animation: stagger-in-2 0.3s 0.12s ease-out backwards; }
+.stagger-3 { animation: stagger-in-3 0.3s 0.19s ease-out backwards; }

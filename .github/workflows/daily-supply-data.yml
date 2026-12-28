@@ -38,16 +38,21 @@ jobs:
         env:
           # 私钥内容 (PEM 文本) —— 存于仓库 Secrets, 不落盘
           QWEATHER_PRIVATE_KEY: ${{ secrets.QWEATHER_PRIVATE_KEY }}
+          # 备选 API Key (如使用 Key 认证模式可配置)
+          QWEATHER_API_KEY: ${{ secrets.QWEATHER_API_KEY }}
+          # runner 默认 UTC; 脚本内部已强制用北京时间, 这里再兜底一次
+          TZ: Asia/Shanghai
         run: python model/src/export_supply_demand.py
 
       - name: 提交更新
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add public/data/supply-demand-all.json
+          git add public/data/supply-demand-all.json public/data/weather-recent-10d.json data_archive/
           if git diff --staged --quiet; then
             echo "数据无变化, 无需提交"
           else
-            git commit -m "chore: 自动更新供需数据 ($(TZ=Asia/Shanghai date +'%Y-%m-%d %H:%M'))"
+            git commit -m "chore: 自动更新供需数据与气象归档 ($(TZ=Asia/Shanghai date +'%Y-%m-%d %H:%M'))"
+            git pull --rebase --autostash
             git push
           fi

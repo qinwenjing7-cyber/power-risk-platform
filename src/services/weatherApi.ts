@@ -1,13 +1,15 @@
-const API_KEY = import.meta.env.VITE_WEATHER_API_KEY || '';
+import { CITY_ID_MAP } from '../utils/constants';
+
 const CACHE_TTL = 30 * 60 * 1000; // 30 minutes
 
-// Dev: use Vite proxy; Prod: call API directly
-const API_BASE = import.meta.env.DEV ? '/api/weather' : 'https://nq2tuphf9j.re.qweatherapi.com/v7';
+// 统一走同域代理路径：本地由 Vite proxy 注入 Key，线上由 Netlify Function 注入凭据
+const API_BASE = '/api/weather';
+const RECENT_WEATHER_URL = '/data/weather-recent-10d.json';
 
 async function safeJson<T>(res: Response): Promise<T> {
   const text = await res.text();
   if (text.startsWith('<!')) {
-    throw new Error('API unavailable — got HTML response');
+    throw new Error('天气网关暂不可用（返回了 HTML）');
   }
   return JSON.parse(text) as T;
 }
@@ -36,8 +38,6 @@ function getCached<T>(key: string): T | null {
 function setCache<T>(key: string, data: T): void {
   cache.set(key, { data, timestamp: Date.now() });
 }
-
-import { CITY_ID_MAP } from '../utils/constants';
 
 function cityId(city: string): string {
   return CITY_ID_MAP[city] || city.replace('市', '');
@@ -100,6 +100,11 @@ export interface DailyWeather {
   hourly: HourlyWeather[];
 }
 
+interface RecentWeatherStaticPayload {
+  generatedAt: string;
+  cities: Record<string, DailyWeather[]>;
+}
+
 interface HFHistoryResponse {
   code: string;
   weatherDaily: {
@@ -139,8 +144,8 @@ export async function fetchCurrentWeather(
     if (cached) return cached;
   }
 
-  const url = `${API_BASE}/weather/now?location=${encodeURIComponent(cityId(city))}&key=${API_KEY}`;
-  const res = await fetch(url);
+  const url = `${API_BASE}/weather/now?location=${encodeURIComponent(cityId(city))}`;
+  const res = await fetch(url, force ? { cache: 'no-cache' } : undefined);
   if (!res.ok) throw new Error(`Weather API error: ${res.status}`);
   const json: HFNowResponse = await safeJson(res);
   if (json.code !== '200') throw new Error(`Weather API code: ${json.code}`);
@@ -173,8 +178,8 @@ export async function fetchHistoricalDaily(
     if (cached) return cached;
   }
 
-  const url = `${API_BASE}/historical/weather?location=${encodeURIComponent(cityId(city))}&date=${date}&key=${API_KEY}`;
-  const res = await fetch(url);
+  const url = `${API_BASE}/historical/weather?location=${encodeURIComponent(cityId(city))}&date=${date}`;
+  const res = await fetch(url, force ? { cache: 'no-cache' } : undefined);
   if (!res.ok) {
     console.error(`[weatherApi] Historical fetch failed: ${res.status} for ${city} ${date}`);
     throw new Error(`Historical API error: ${res.status}`);
@@ -220,6 +225,35 @@ export async function fetchHistoricalDaily(
   return data;
 }
 
+export async function fetchRecentDaysFromStatic(
+  city: string,
+  days: number,
+  force = false,
+): Promise<DailyWeather[] | null> {
+  const staticKey = '__static__|recent-10d';
+  let payload: RecentWeatherStaticPayload | null = force
+    ? null
+    : getCached<RecentWeatherStaticPayload>(staticKey);
+
+  if (!payload) {
+    try {
+      const res = await fetch(RECENT_WEATHER_URL, force ? { cache: 'no-cache' } : undefined);
+      if (!res.ok) return null;
+      payload = await safeJson<RecentWeatherStaticPayload>(res);
+      setCache(staticKey, payload);
+    } catch {
+      return null;
+    }
+  }
+
+  const list = payload?.cities?.[city];
+  if (!Array.isArray(list) || list.length === 0) return null;
+
+  return [...list]
+    .sort((a, b) => a.date.localeCompare(b.date))
+    .slice(-days);
+}
+
 export async function fetchHistoricalMonth(
   city: string,
   year: number,
@@ -260,12 +294,20 @@ export async function fetchRecentDays(
     if (cached) return cached;
   }
 
+  // 优先读取每日云端生成的静态历史文件（毫秒级响应、0 额度消耗）
+  const fromStatic = await fetchRecentDaysFromStatic(city, days, force);
+  if (fromStatic && fromStatic.length > 0) {
+    setCache(key, fromStatic);
+    return fromStatic;
+  }
+
+  // 静态文件尚未填充时，回退至服务端网关查询最近完整自然日 (i=days..1，避免查当天报错)
   const results: DailyWeather[] = [];
   const today = new Date();
   const batchSize = 5;
 
   const dates: string[] = [];
-  for (let i = days; i >= 0; i--) {
+  for (let i = days; i >= 1; i--) {
     const d = new Date(today);
     d.setDate(d.getDate() - i);
     const dateStr = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;

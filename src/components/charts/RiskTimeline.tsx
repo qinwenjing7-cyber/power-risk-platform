@@ -1,60 +1,63 @@
 import ReactECharts from 'echarts-for-react';
 import type { LongTermRisk } from '../../types';
 import { RISK_COLORS } from '../../types';
+import { scoreToRiskLevel } from '../../utils/mockData';
 
 interface Props {
   data: LongTermRisk[];
   cityName: string;
+  scoreKey?: 'riskScore' | 'supplyRiskScore' | 'curtailRiskScore';
+  metricName?: string;
 }
 
-export default function RiskTimeline({ data, cityName }: Props) {
+export default function RiskTimeline({
+  data,
+  cityName,
+  scoreKey = 'riskScore',
+  metricName = '风险评分',
+}: Props) {
   const filtered = data
     .filter((d) => d.city === cityName)
     .sort((a, b) => a.forecastYear - b.forecastYear);
+
+  const values = filtered.map((d) => {
+    const raw = d[scoreKey];
+    return typeof raw === 'number' ? raw : d.riskScore;
+  });
 
   const option = {
     tooltip: {
       trigger: 'axis' as const,
       backgroundColor: 'rgba(13, 19, 33, 0.95)',
       borderColor: '#1a2640',
-      textStyle: { color: '#e2e8f0', fontSize: 12 },
+      textStyle: { color: '#e2e8f0', fontSize: 13.5 },
     },
-    grid: { top: 10, right: 20, bottom: 30, left: 50 },
+    grid: { top: 18, right: 20, bottom: 28, left: 48 },
     xAxis: {
       type: 'category' as const,
       data: filtered.map((d) => String(d.forecastYear)),
       axisLine: { lineStyle: { color: '#1a2640' } },
-      axisLabel: { color: '#506080', fontSize: 10 },
+      axisLabel: { color: '#64748b', fontSize: 11.5 },
     },
     yAxis: {
       type: 'value' as const,
-      name: '风险评分',
+      name: metricName,
+      nameTextStyle: { color: '#506080', fontSize: 11 },
       min: 0,
       max: 100,
       axisLine: { show: false },
       axisTick: { show: false },
       splitLine: { lineStyle: { color: '#1a2640', type: 'dashed' as const } },
-      axisLabel: { color: '#506080', fontSize: 10 },
-    },
-    visualMap: {
-      show: false,
-      pieces: [
-        { lt: 30, color: RISK_COLORS.low },
-        { lt: 50, color: RISK_COLORS.medium },
-        { lt: 70, color: RISK_COLORS.high },
-        { gte: 70, color: RISK_COLORS.critical },
-      ],
-      dimension: 1,
+      axisLabel: { color: '#64748b', fontSize: 11.5 },
     },
     series: [{
+      name: metricName,
       type: 'bar',
-      data: filtered.map((d) => ({
-        value: d.riskScore,
+      data: values.map((val) => ({
+        value: val,
         itemStyle: {
-          color: d.riskScore < 30 ? RISK_COLORS.low
-            : d.riskScore < 50 ? RISK_COLORS.medium
-            : d.riskScore < 70 ? RISK_COLORS.high
-            : RISK_COLORS.critical,
+          color: RISK_COLORS[scoreToRiskLevel(val)],
+          borderRadius: [2, 2, 0, 0],
         },
       })),
       barWidth: 18,

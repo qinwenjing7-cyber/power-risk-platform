@@ -1,7 +1,8 @@
+import dayjs from 'dayjs';
 import type {
   WeatherData, WeatherHistory, PowerStructure,
   LoadStructure, ExtremeWeather, FactorAnalysis, RiskLevel,
-  NewEnergyCapacity,
+  NewEnergyCapacity, LongTermRisk, ShortTermRisk,
 } from '../types';
 import { ANHUI_CITIES } from './constants';
 
@@ -18,6 +19,76 @@ function citySeed(city: string): number {
 function rand(seed: number, offset: number, min: number, max: number): number {
   const s = (seed * (offset + 1) * 16807) % 2147483647;
   return min + (s / 2147483647) * (max - min);
+}
+
+/** 统一的风险评分 → 五级风险等级转换（唯一真值源） */
+export function scoreToRiskLevel(score: number): RiskLevel {
+  if (score >= 80) return 'critical';
+  if (score >= 60) return 'high';
+  if (score >= 40) return 'medium';
+  if (score >= 20) return 'moderate';
+  return 'low';
+}
+
+export function getShortTermMondays(count = 4): string[] {
+  const today = dayjs();
+  const monday = today.subtract((today.day() + 6) % 7, 'day');
+  return Array.from({ length: count }, (_, i) => monday.add(i * 7, 'day').format('YYYY-MM-DD'));
+}
+
+/** 确定性中长期风险 mock 数据（与总览页和中长期风险页保持完全一致） */
+export function generateLongTermRisks(): LongTermRisk[] {
+  const result: LongTermRisk[] = [];
+  ANHUI_CITIES.forEach((city) => {
+    const s = citySeed(city);
+    for (let year = 2026; year <= 2035; year++) {
+      const baseScore = 20 + (city.charCodeAt(1) % 35) + (year - 2026) * 2.5;
+      const jitter = rand(s, year - 2000, -7.5, 7.5);
+      const score = Math.round(Math.min(95, Math.max(5, baseScore + jitter)) * 10) / 10;
+      const riskLevel = scoreToRiskLevel(score);
+      result.push({
+        city,
+        forecastYear: year,
+        riskLevel,
+        riskScore: score,
+        supplyDemandGap: Math.round((score - 30) * 18 * rand(s, year - 1900, 0.85, 1.15)),
+        confidence: Math.round(rand(s, year - 1800, 72, 95) * 10) / 10,
+      });
+    }
+  });
+  return result;
+}
+
+/** 确定性短期风险 mock 数据（与总览页和短期预警页保持完全一致） */
+export function generateShortTermRisks(weeks: string[] = getShortTermMondays(4)): ShortTermRisk[] {
+  const result: ShortTermRisk[] = [];
+  ANHUI_CITIES.forEach((city) => {
+    const s = citySeed(city);
+    weeks.forEach((weekStart, wi) => {
+      const baseScore = 25 + (city.charCodeAt(2) % 40) + wi * 3;
+      const jitter = rand(s, 500 + wi * 17, -10, 10);
+      const score = Math.round(Math.min(95, Math.max(5, baseScore + jitter)) * 10) / 10;
+      const riskLevel = scoreToRiskLevel(score);
+      const warningLabel = score >= 80
+        ? '红色预警'
+        : score >= 60
+          ? '橙色预警'
+          : score >= 40
+            ? '黄色预警'
+            : score >= 20
+              ? '蓝色预警'
+              : '无预警';
+      result.push({
+        city,
+        weekStart,
+        riskLevel,
+        riskScore: score,
+        supplyDemandGap: Math.round((score - 35) * 22 * rand(s, 600 + wi * 13, 0.75, 1.25)),
+        warningLabel,
+      });
+    });
+  });
+  return result;
 }
 
 export function generateWeatherCurrent(city: string): WeatherData {
@@ -118,7 +189,6 @@ export function generateNewEnergyCapacity(city: string): NewEnergyCapacity {
   const idx = ANHUI_CITIES.indexOf(city);
   const base = 400 + idx * 380;
   const existing = Math.round(base + rand(s, 100, -200, 500));
-  // Spread ratio from 0.12 to 1.65 based on city index, so pie proportions differ clearly
   const ratio = 0.12 + (idx / 15) * 1.53 + rand(s, 300, -0.1, 0.1);
   const underConstruction = Math.round(existing * Math.max(0.05, ratio));
   return { city, existing, underConstruction };
@@ -143,17 +213,11 @@ export function generateFactorAnalysis(city: string): FactorAnalysis[] {
 
 export function getCityFactorScore(city: string): number {
   const idx = ANHUI_CITIES.indexOf(city);
-  // Distribute 16 cities evenly from ~8 to ~92 across 5 color levels
   const base = 8 + (idx / 15) * 84;
   const s = citySeed(city);
   return Math.round((base + (s - 0.5) * 10) * 10) / 10;
 }
 
 export function getCityFactorLevel(city: string): RiskLevel {
-  const score = getCityFactorScore(city);
-  if (score >= 80) return 'critical';
-  if (score >= 60) return 'high';
-  if (score >= 40) return 'medium';
-  if (score >= 20) return 'moderate';
-  return 'low';
+  return scoreToRiskLevel(getCityFactorScore(city));
 }

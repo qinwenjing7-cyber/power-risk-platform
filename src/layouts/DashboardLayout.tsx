@@ -9,10 +9,12 @@ export default function DashboardLayout() {
 
   const handleRefresh = useCallback(async () => {
     setRefreshing(true);
-    await new Promise((r) => setTimeout(r, 800));
-    setRefreshing(false);
-    setLastUpdate(new Date());
+    // 先广播刷新事件, 各数据 hook (useDataFetch / useWeather) 立即重新拉取
     window.dispatchEvent(new CustomEvent('dashboard-refresh'));
+    setLastUpdate(new Date());
+    // 按钮的旋转动画保留一小段时间, 给用户"已触发"的反馈
+    await new Promise((r) => setTimeout(r, 600));
+    setRefreshing(false);
   }, []);
 
   return (
