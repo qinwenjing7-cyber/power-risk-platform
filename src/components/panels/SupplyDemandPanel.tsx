@@ -29,6 +29,7 @@ const POSITIVE_COLOR = '#22c55e'; // >0 弃风光余电
 const NEGATIVE_COLOR = '#ef4444'; // <0 缺口切负荷
 const LOAD_COLOR = '#e2e8f0';
 const STORAGE_COLOR = '#3b82f6';
+const TIE_LINE_COLOR = '#a78bfa';
 
 const ALARP_ZONE_META: Record<AlarpZone, { label: string; color: string }> = {
   low: { label: '可忽略', color: '#22c55e' },
@@ -100,7 +101,7 @@ function isSolarAllZero(day: SupplyDemandDay): boolean {
 
 function valueOf(
   h: SupplyDemandHour,
-  key: 'solar' | 'wind' | 'thermal' | 'load' | 'storage',
+  key: 'solar' | 'wind' | 'thermal' | 'load' | 'storage' | 'tieLine',
 ): number | null {
   return h.source === 'placeholder' ? null : (h[key] ?? 0);
 }
@@ -110,6 +111,7 @@ function buildChartOption(day: SupplyDemandDay, selectedHour: number) {
   const labels = hours.map((h) => `${h.hour}时`);
   const cursorLabel = `${selectedHour}时`;
   const hasStorage = hours.some((h) => h.storage !== undefined && Math.abs(h.storage) > 0.1);
+  const hasTieLine = hours.some((h) => h.tieLine !== undefined && Math.abs(h.tieLine) > 0.1);
 
   return {
     tooltip: {
@@ -125,7 +127,7 @@ function buildChartOption(day: SupplyDemandDay, selectedHour: number) {
       itemHeight: 7,
       itemGap: 8,
     },
-    grid: { top: 40, right: 14, bottom: 24, left: 52 },
+    grid: { top: 48, right: 14, bottom: 24, left: 52 },
     xAxis: {
       type: 'category' as const,
       data: labels,
@@ -166,6 +168,14 @@ function buildChartOption(day: SupplyDemandDay, selectedHour: number) {
         lineStyle: { color: SOURCE_COLORS.thermal, width: 1.6 },
         itemStyle: { color: SOURCE_COLORS.thermal },
       },
+      ...(hasTieLine
+        ? [{
+            name: '联络线受/送电', type: 'line' as const, smooth: true,
+            showSymbol: false, data: hours.map((h) => valueOf(h, 'tieLine')),
+            lineStyle: { color: TIE_LINE_COLOR, width: 1.5, type: 'dashed' as const },
+            itemStyle: { color: TIE_LINE_COLOR },
+          }]
+        : []),
       ...(hasStorage
         ? [{
             name: '储能充放', type: 'line' as const, smooth: true,
