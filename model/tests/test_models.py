@@ -22,11 +22,13 @@ from models.irradiance_model import cloud_attenuation, estimate_ghi, estimate_po
 from models.load_model import (
     CITY_TEMP_SENSITIVITY,
     DIURNAL_LOAD_PROFILE,
+    calc_calendar_load_factor,
     calc_climate_load_multiplier,
     calc_load_calibrated,
 )
 from models.pv_model import (
     calc_gao_wen_coefficient,
+    calc_inverter_part_load_eff,
     calc_pv_output_v2,
     calc_pv_weather_factor,
 )
@@ -39,6 +41,7 @@ from models.supply_balance import (
 from models.thermal_model import dispatch_thermal_storage_24h
 from models.milp_dispatch import dispatch_milp_optimal, simulate_72h_heatwave_series
 from models.wind_model import (
+    calc_air_density_factor,
     calc_wind_env_factor,
     calc_wind_power_calibrated,
     correct_wind_height,
@@ -77,6 +80,15 @@ class TestPVModel(unittest.TestCase):
     def test_pv_output_zero_at_night(self):
         self.assertEqual(calc_pv_output_v2(1000.0, 0.0, 25.0), 0.0)
 
+    def test_pv_part_load_efficiency_monotonic(self):
+        self.assertEqual(calc_inverter_part_load_eff(0.0), 0.0)
+        e50 = calc_inverter_part_load_eff(50.0)
+        e300 = calc_inverter_part_load_eff(300.0)
+        e1000 = calc_inverter_part_load_eff(1000.0)
+        self.assertLess(e50, e300)
+        self.assertLess(e300, e1000)
+        self.assertLessEqual(e1000, 1.0)
+
 
 class TestWindModel(unittest.TestCase):
     def test_height_speedup_ratio(self):
@@ -93,6 +105,17 @@ class TestWindModel(unittest.TestCase):
     def test_icing_reduction(self):
         self.assertEqual(calc_wind_env_factor(temp_air=-3.0, v_hub=8.0, precip_mm=1.0), 0.72)
 
+    def test_wind_air_density_altitude_effect(self):
+        self.assertLess(calc_air_density_factor(15.0, 888.4), 0.92)
+        p_sea = calc_wind_power_calibrated(100.0, 7.0, temp_air=15.0, shear_alpha=0.0, siting_factor=1.0, pressure_hpa=1013.25)
+        p_high = calc_wind_power_calibrated(100.0, 7.0, temp_air=15.0, shear_alpha=0.0, siting_factor=1.0, pressure_hpa=888.4)
+        self.assertLess(p_high, p_sea)
+        # Mechanical cut-out still triggers on actual v_hub > 25 m/s even at low pressure
+        self.assertEqual(
+            calc_wind_power_calibrated(100.0, 26.0, temp_air=15.0, shear_alpha=0.0, siting_factor=1.0, pressure_hpa=888.4),
+            0.0,
+        )
+
 
 class TestLoadModel(unittest.TestCase):
     def test_diurnal_profile_mean_one(self):
@@ -100,9 +123,30 @@ class TestLoadModel(unittest.TestCase):
         self.assertAlmostEqual(sum(DIURNAL_LOAD_PROFILE) / 24.0, 1.0, places=4)
 
     def test_hefei_40c_peak_realistic(self):
-        peak = calc_load_calibrated(7150.0, 40.0, wind_speed=2.0, hour=19, humidity=65.0, city_name='合肥市')
+        hf_p0 = city_info('合肥市')['p_l0']
+        peak = calc_load_calibrated(hf_p0, 40.0, wind_speed=2.0, hour=20, humidity=65.0, city_name='合肥市')
         self.assertGreaterEqual(peak, 12000.0)
         self.assertLessEqual(peak, 15500.0)
+
+    def test_calendar_spring_festival_factor(self):
+        self.assertEqual(calc_calendar_load_factor(date=datetime(2023, 1, 22)), 0.75)
+        self.assertEqual(calc_calendar_load_factor(date=datetime(2023, 4, 15)), 0.94)
+        self.assertEqual(calc_calendar_load_factor(date=datetime(2023, 4, 17)), 1.0)
+
+    def test_mild_day_zero_false_shedding_all_16_cities(self):
+        import math
+        for c in CITIES:
+            lds = [
+                calc_load_calibrated(c['p_l0'], 16.0 + 4.0 * math.cos((h - 15) * math.pi / 12.0), 2.5, h, 55.0, c['name'])
+                for h in range(24)
+            ]
+            pvs = [calc_pv_output_v2(c['pv_capacity'], 450.0 if 7 <= h <= 17 else 0.0, 20.0) for h in range(24)]
+            ws = [calc_wind_power_calibrated(c['wind_capacity'], 2.5, 20.0) for _ in range(24)]
+            recs = dispatch_thermal_storage_24h(
+                lds, pvs, ws, c['thermal_capacity'],
+                tie_line_mw=c['tie_line_mw'], storage_power_mw=c['storage_capacity'],
+            )
+            self.assertEqual(sum(r['shedding_mw'] for r in recs), 0.0, f"Unexpected mild-day shedding in {c['name']}")
 
     def test_all_16_cities_in_sensitivity_table(self):
         for c in CITIES:

@@ -13,19 +13,58 @@
       3) CITY_TEMP_SENSITIVITY: 严格取自导师报告图 4.4.15 的安徽 16 市温度敏感系数
 """
 import math
+from datetime import datetime
 
 # ========== V2 旧版参数 (保留供消融对比) ==========
 ALPHA_HIGH = 0.1    # I_L ≥ 25.0 (夏季高负荷档)
 ALPHA_MILD = 0.001  # 8.0 < I_L < 25.0 (温和档)
 ALPHA_LOW = 0.05    # I_L ≤ 8.0 (冬季低温档)
 
-# ========== V3 归一化 24h 日内双峰负荷基线 (均值=24.00/24=1.000, 峰谷差率=39.3%) ==========
+# ========== V3 归一化 24h 安徽工作日典型负荷曲线 (国家发改委公开曲线, 均值=1.0000, 峰谷差率=26.67%, 晚峰20时) ==========
 DIURNAL_LOAD_PROFILE = [
-    0.82, 0.78, 0.75, 0.74, 0.74, 0.77,   # 00-05 深夜低谷
-    0.85, 0.96, 1.07, 1.13, 1.14, 1.10,   # 06-11 早高峰
-    1.03, 1.02, 1.06, 1.08, 1.10, 1.14,   # 12-17 午间与下午腰荷
-    1.19, 1.22, 1.21, 1.14, 1.03, 0.93,   # 18-23 晚高峰与回落
+    0.9733, 0.9234, 0.8937, 0.8629, 0.8462, 0.8406,   # 00-05 深夜工业基荷
+    0.8500, 0.8565, 0.9243, 0.9673, 1.0432, 1.0571,   # 06-11 晨起爬坡与早峰
+    1.0848, 1.1105, 1.0989, 1.0812, 1.0799, 1.0411,   # 12-17 午间高峰与下午腰荷
+    1.0059, 1.0873, 1.1463, 1.1215, 1.0821, 1.0220,   # 18-23 20时晚高峰与回落
 ]
+
+# ========== 法定节假日与春节工业停工折减参数 ==========
+WEEKEND_FACTOR = 0.94
+SPRING_FESTIVAL_FACTOR = 0.75
+NATIONAL_DAY_FACTOR = 0.90
+SPRING_FESTIVAL_WINDOWS = {
+    2022: ((1, 24), (2, 14)),
+    2023: ((1, 15), (2, 5)),
+    2024: ((2, 3), (2, 24)),
+    2025: ((1, 22), (2, 12)),
+    2026: ((2, 10), (3, 3)),
+    2027: ((1, 30), (2, 20)),
+}
+
+
+def calc_calendar_load_factor(
+    date: datetime | None = None,
+    is_weekend: bool = False,
+    is_spring_festival: bool = False,
+    is_national_day: bool = False,
+) -> float:
+    """日历效应系数 W_day (支持工作日 / 周末 / 春节工业停工 / 国庆长假)"""
+    if is_spring_festival:
+        return SPRING_FESTIVAL_FACTOR
+    if is_national_day:
+        return NATIONAL_DAY_FACTOR
+    if date is not None:
+        md = (date.month, date.day)
+        win = SPRING_FESTIVAL_WINDOWS.get(date.year)
+        if win and win[0] <= md <= win[1]:
+            return SPRING_FESTIVAL_FACTOR
+        if date.year == 2023 and (9, 29) <= md <= (10, 6):
+            return NATIONAL_DAY_FACTOR
+        if (10, 1) <= md <= (10, 7):
+            return NATIONAL_DAY_FACTOR
+        if date.weekday() >= 5:
+            return WEEKEND_FACTOR
+    return WEEKEND_FACTOR if is_weekend else 1.0
 
 # ========== 导师报告图 4.4.15: 安徽省 16 市温度负荷敏感系数 ==========
 CITY_TEMP_SENSITIVITY = {
@@ -99,9 +138,9 @@ def calc_climate_load_multiplier(
     delta_cool = 0.0
     delta_heat = 0.0
     if t_eff > 24.0:
-        delta_cool = 0.62 * city_scale * math.tanh(((t_eff - 24.0) / 11.5) ** 1.35)
+        delta_cool = 0.76 * city_scale * math.tanh(((t_eff - 24.0) / 9.8) ** 1.35)
     elif t_eff < 10.0:
-        delta_heat = 0.38 * city_scale * math.tanh(((10.0 - t_eff) / 12.0) ** 1.30)
+        delta_heat = 0.60 * city_scale * math.tanh(((10.0 - t_eff) / 9.8) ** 1.30)
 
     return 1.0 + delta_cool + delta_heat
 
@@ -114,13 +153,23 @@ def calc_load_calibrated(
     humidity: float = 60.0,
     city_name: str = '合肥市',
     is_weekend: bool = False,
+    date: datetime | None = None,
+    is_spring_festival: bool = False,
+    holiday_factor: float | None = None,
 ) -> float:
     """V3 校准逐小时负荷模型 (MW)
 
     P_L(t) = P_L0 × D_base(t) × W_day × K_climate(T, RH, V, city)
     """
     diurnal = DIURNAL_LOAD_PROFILE[hour % 24]
-    week_factor = 0.94 if is_weekend else 1.0
+    if holiday_factor is not None:
+        week_factor = holiday_factor
+    else:
+        week_factor = calc_calendar_load_factor(
+            date=date,
+            is_weekend=is_weekend,
+            is_spring_festival=is_spring_festival,
+        )
     climate = calc_climate_load_multiplier(temp, humidity=humidity, wind_speed=wind_speed, city_name=city_name)
     return p_l0 * diurnal * week_factor * climate
 

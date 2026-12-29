@@ -47,10 +47,10 @@ export const COAL_FACTOR_TCE_PER_MWH = 0.302;
 export const CO2_FACTOR_T_PER_MWH = 0.5366;
 
 const DIURNAL_LOAD_PROFILE = [
-  0.82, 0.78, 0.75, 0.74, 0.74, 0.77,
-  0.85, 0.96, 1.07, 1.13, 1.14, 1.10,
-  1.03, 1.02, 1.06, 1.08, 1.10, 1.14,
-  1.19, 1.22, 1.21, 1.14, 1.03, 0.93,
+  0.9733, 0.9234, 0.8937, 0.8629, 0.8462, 0.8406,
+  0.8500, 0.8565, 0.9243, 0.9673, 1.0432, 1.0571,
+  1.0848, 1.1105, 1.0989, 1.0812, 1.0799, 1.0411,
+  1.0059, 1.0873, 1.1463, 1.1215, 1.0821, 1.0220,
 ];
 
 const CITY_TEMP_SENSITIVITY: Record<string, number> = {
@@ -272,10 +272,11 @@ function estimatePoa(
         : 0.165;
   const gb = (1 - fd) * ghi;
   const gd = fd * ghi;
+  const ai = Math.min(1, Math.max(0, gb / Math.max(1, iExt)));
   const cosBeta = Math.cos(degToRad(DEFAULT_TILT_DEG));
   return Math.max(
     0,
-    gb * rb + gd * ((1 + cosBeta) / 2) + ghi * DEFAULT_ALBEDO * ((1 - cosBeta) / 2),
+    gb * rb + gd * (ai * rb + (1 - ai) * ((1 + cosBeta) / 2)) + ghi * DEFAULT_ALBEDO * ((1 - cosBeta) / 2),
   );
 }
 
@@ -289,18 +290,22 @@ function calcPvOutput(pStc: number, poa: number, tempAir: number, precipMm: numb
   if (poa <= 0 || pStc <= 0) return 0;
   const tCell = tempAir + (NOCT - 20) * (poa / 800);
   const etaPv = tCell <= T_STC ? 1 : Math.max(0, 1 + BETA_T * (tCell - T_STC));
-  return pStc * etaPv * (poa / G_STC) * (1 - LOSS_PCT / 100) * calcPvWeatherFactor(precipMm, tempAir);
+  const partLoad = 1 - 0.12 * Math.exp(-poa / 120);
+  return pStc * etaPv * (poa / G_STC) * (1 - LOSS_PCT / 100) * partLoad * calcPvWeatherFactor(precipMm, tempAir);
 }
 
 function calcWindPowerCalibrated(pWt: number, wind10m: number, tempAir: number, precipMm: number): number {
   if (wind10m <= 0 || pWt <= 0) return 0;
   const vHub = wind10m * (HUB_HEIGHT_M / REF_HEIGHT_M) ** WIND_SHEAR_ALPHA * SITING_SPEEDUP;
+  if (vHub > V_CUT_OUT) return 0;
+  const rhoRatio = Math.max(0.5, Math.min(1.3, 288.15 / (tempAir + 273.15)));
+  const vEff = vHub * Math.cbrt(rhoRatio);
   let base = 0;
-  if (vHub > V_CUT_IN_LOW_WIND && vHub <= V_CUT_OUT) {
+  if (vEff > V_CUT_IN_LOW_WIND) {
     base =
-      vHub >= V_RATED_LOW_WIND
+      vEff >= V_RATED_LOW_WIND
         ? pWt
-        : (pWt * (vHub ** 3 - V_CUT_IN_LOW_WIND ** 3)) /
+        : (pWt * (vEff ** 3 - V_CUT_IN_LOW_WIND ** 3)) /
           (V_RATED_LOW_WIND ** 3 - V_CUT_IN_LOW_WIND ** 3);
   }
   let kIce = 1;
@@ -327,8 +332,8 @@ function calcLoadCalibrated(
 
   let deltaCool = 0;
   let deltaHeat = 0;
-  if (tEff > 24) deltaCool = 0.62 * cityScale * Math.tanh(((tEff - 24) / 11.5) ** 1.35);
-  else if (tEff < 10) deltaHeat = 0.38 * cityScale * Math.tanh(((10 - tEff) / 12) ** 1.3);
+  if (tEff > 24) deltaCool = 0.76 * cityScale * Math.tanh(((tEff - 24) / 9.8) ** 1.35);
+  else if (tEff < 10) deltaHeat = 0.60 * cityScale * Math.tanh(((10 - tEff) / 9.8) ** 1.3);
 
   return pL0 * DIURNAL_LOAD_PROFILE[hour % 24] * (1 + deltaCool + deltaHeat);
 }

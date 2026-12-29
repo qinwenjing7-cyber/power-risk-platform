@@ -23,6 +23,23 @@ SITING_SPEEDUP = 1.12      # 风电场选址风廊增益系数 (WAsP 郊区/山�
 V_CUT_IN_LOW_WIND = 2.5    # IEC IIIB 超低风速机型切入风速 (m/s)
 V_RATED_LOW_WIND = 10.2    # IEC IIIB 超低风速机型额定风速 (m/s)
 ARRAY_EFFICIENCY = 0.90    # 尾流损耗、变电与可用率综合折减系数
+STD_PRESSURE_HPA = 1013.25 # 标准大气压 (hPa)
+STD_TEMP_K = 288.15        # 标准温度 (15°C = 288.15 K)
+
+# 测风点地形预设: (风切变指数 α, 选址风廊增益系数)
+SITE_TERRAIN_PRESETS = {
+    'urban_met_station': (0.24, 1.12),
+    'open_wind_mast': (0.12, 1.00),
+}
+
+
+def calc_air_density_factor(
+    temp_air: float = 20.0,
+    pressure_hpa: float = STD_PRESSURE_HPA,
+) -> float:
+    """空气密度修正比 ρ / ρ₀ (IEC 61400-12-1 理想气体修正)"""
+    ratio = (pressure_hpa / STD_PRESSURE_HPA) * (STD_TEMP_K / (temp_air + 273.15))
+    return max(0.5, min(1.3, ratio))
 
 
 def calc_wind_coefficient(
@@ -135,10 +152,13 @@ def calc_wind_power_calibrated(
     v_cut_in: float = V_CUT_IN_LOW_WIND,
     v_rated: float = V_RATED_LOW_WIND,
     array_eff: float = ARRAY_EFFICIENCY,
+    pressure_hpa: float = STD_PRESSURE_HPA,
+    use_air_density: bool = True,
 ) -> float:
     """V3 区域校准风电实际出力 (MW)
 
-    流程: 10m 城区站风速 → 120m 风电场轮毂风速 → IEC IIIB 低风速立方差曲线 → 阵列效率 × 环境折减
+    流程: 10m 地面风速 → 轮毂风速 → IEC 61400-12-1 空气密度等效风速 → 立方差曲线 → 阵列效率 × 环境折减
+    说明: 强风机械切出保护仍严格按真实轮毂风速 v_hub > V_CUT_OUT 判定。
     """
     v_hub = correct_wind_height(
         wind_speed_10m,
@@ -146,7 +166,14 @@ def calc_wind_power_calibrated(
         shear_alpha=shear_alpha,
         siting_factor=siting_factor,
     )
-    p_base = calc_wind_power(p_wt, v_hub, v_cut_in=v_cut_in, v_rated=v_rated, v_cut_out=V_CUT_OUT)
+    if v_hub > V_CUT_OUT:
+        return 0.0
+    if use_air_density:
+        rho_ratio = calc_air_density_factor(temp_air=temp_air, pressure_hpa=pressure_hpa)
+        v_eff = v_hub * (rho_ratio ** (1.0 / 3.0))
+    else:
+        v_eff = v_hub
+    p_base = calc_wind_power(p_wt, v_eff, v_cut_in=v_cut_in, v_rated=v_rated, v_cut_out=V_CUT_OUT)
     k_env = calc_wind_env_factor(temp_air=temp_air, v_hub=v_hub, precip_mm=precip_mm)
     return p_base * array_eff * k_env
 

@@ -12,6 +12,8 @@ V3 修复说明：
   · 新增极端雨雪环境折减因子 calc_pv_weather_factor (对应报告图 4.1.12 的 K_PV,weather)。
 """
 
+import math
+
 # ========== 标准测试条件(STC)常量 ==========
 G_STC = 1000.0   # 额定辐照度 W/m²
 T_STC = 25.0     # 标准测试温度 °C
@@ -73,27 +75,40 @@ def calc_pv_weather_factor(
     return 1.0
 
 
+def calc_inverter_part_load_eff(g_c: float) -> float:
+    """逆变器轻载效率修正曲线 η_inv(G) = 1 - 0.12 · exp(-G / 120)
+
+    模拟低辐照时段逆变器空载损耗占比上升导致的效率折减。
+    """
+    if g_c <= 0.0:
+        return 0.0
+    return 1.0 - 0.12 * math.exp(-g_c / 120.0)
+
+
 def calc_pv_output_v2(
     p_stc: float,
     g_c: float,
     temp_air: float,
     weather_factor: float = 1.0,
+    include_part_load: bool = True,
 ) -> float:
-    """公式(2) V2/V3: 光伏系统实际有功出力 (含组件温度修正 + 系统损耗 + 极端天气修正)
+    """公式(2) V2/V3: 光伏系统实际有功出力 (含组件温度修正 + 系统损耗 + 轻载逆变器折减 + 极端天气修正)
 
-    P_v = P_STC · η_PV(T_cell) · (G_c / G_STC) · (1 - LOSS_PCT/100) · weather_factor
+    P_v = P_STC · η_PV(T_cell) · (G_c / G_STC) · (1 - LOSS_PCT/100) · η_inv(G_c) · weather_factor
 
-    p_stc         : 光伏额定功率 (MW)
-    g_c           : 实际辐照度 (W/m², 推荐传入倾角斜面 POA)
-    temp_air      : 环境气温 (°C)
-    weather_factor: 极端天气折减系数 K_PV,weather (默认 1.0)
+    p_stc            : 光伏额定功率 (MW)
+    g_c              : 实际辐照度 (W/m², 推荐传入倾角斜面 POA)
+    temp_air         : 环境气温 (°C)
+    weather_factor   : 极端天气折减系数 K_PV,weather (默认 1.0)
+    include_part_load: 是否计入低辐照逆变器轻载效率折减 (默认 True)
     """
     if g_c <= 0.0 or p_stc <= 0.0:
         return 0.0
     t_cell = calc_cell_temperature(temp_air, g_c)
     eta_pv = calc_eta_pv(t_cell)
     loss_factor = 1.0 - LOSS_PCT / 100.0
-    return p_stc * eta_pv * (g_c / G_STC) * loss_factor * weather_factor
+    part_load = calc_inverter_part_load_eff(g_c) if include_part_load else 1.0
+    return p_stc * eta_pv * (g_c / G_STC) * loss_factor * part_load * weather_factor
 
 
 def calc_gao_wen_coefficient(temp_days: dict) -> float:

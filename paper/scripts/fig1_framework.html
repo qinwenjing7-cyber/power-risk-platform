@@ -263,7 +263,7 @@
         <div class="card-title">气象实时/预报与历史</div>
         <div class="card-divider"></div>
         <ul class="bullet-list">
-          <li>和风天气 API（C2 安全代理）</li>
+          <li>和风天气 API（动静分离代理）</li>
           <li>温/风/湿/云 · 合肥辐射预报</li>
           <li>CSV 原子永久归档</li>
         </ul>
@@ -283,22 +283,22 @@
         <ul class="bullet-list">
           <li>安徽统计公报（2024–2025）</li>
           <li>16 市装机 / 基荷 / 联络线</li>
-          <li>报告图 4.4.15 温敏系数 S<span class="sub">T</span></li>
+          <li>16 市负荷温敏系数 S<span class="sub">T</span></li>
         </ul>
       </div>
     </div>
   </div>
 
-  <!-- Column 2: V3 物理精细化建模层 -->
+  <!-- Column 2: 灰箱物理精细化建模层 -->
   <div class="col col-teal">
-    <div class="col-header">② V3 物理精细化建模层</div>
+    <div class="col-header">② 灰箱物理精细化建模层</div>
     <div class="col-body">
       <div class="card card-std">
         <div class="card-title">光伏 POA 转换与修正</div>
         <div class="card-divider"></div>
         <ul class="bullet-list">
           <li>Haurwitz + 华东气溶胶 0.82</li>
-          <li>Erbs/Liu-Jordan 28° POA</li>
+          <li>Erbs/Hay-Davies 28° POA</li>
           <li>NOCT 温升 · 修复高温系数 η<span class="sub">T</span></li>
         </ul>
       </div>
@@ -315,7 +315,7 @@
         <div class="card-title">平滑饱和负荷模型</div>
         <div class="card-divider"></div>
         <ul class="bullet-list">
-          <li>24h 双峰基线（峰谷差 39.3%）</li>
+          <li>24h 双峰基线（峰谷差 26.7%）</li>
           <li>C<span class="sup">1</span> 双侧 tanh 饱和 U 型响应</li>
           <li>温湿体感修正 t<span class="sub">eff</span></li>
         </ul>
@@ -345,7 +345,7 @@
           <li>PVGIS 8,760h 消融 · 统计公报锚定</li>
           <li>5 类典型场景 · 深度调峰消融</li>
         </ul>
-        <div class="mape-badge">PV MAPE: 19.25% → 9.12%</div>
+        <div class="mape-badge">PV MAPE: 21.97% → 6.97%</div>
       </div>
     </div>
   </div>

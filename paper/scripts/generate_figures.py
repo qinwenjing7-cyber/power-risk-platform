@@ -239,22 +239,53 @@ def make_fig1() -> None:
 # 图 2: PVGIS 2023 全年光伏消融验证图
 # ============================================================
 def make_fig2() -> None:
+    from models.irradiance_model import DEFAULT_ALBEDO, SOLAR_EXTRA_W, _solar_geometry
+
+    def liu_jordan_poa(ghi, lat, lon, dt, tilt_deg=28.0, albedo=DEFAULT_ALBEDO):
+        if ghi <= 0.0:
+            return 0.0
+        decl_deg, ha_deg, elev_deg = _solar_geometry(lat, lon, dt)
+        if elev_deg <= 2.0:
+            return max(0.0, ghi)
+        cos_z = math.sin(math.radians(elev_deg))
+        lat_eff_r = math.radians(lat - tilt_deg)
+        decl_r = math.radians(decl_deg)
+        ha_r = math.radians(ha_deg)
+        cos_theta_i = max(0.0, math.sin(lat_eff_r) * math.sin(decl_r) + math.cos(lat_eff_r) * math.cos(decl_r) * math.cos(ha_r))
+        r_b = min(2.8, cos_theta_i / max(0.08, cos_z))
+        n_day = dt.timetuple().tm_yday
+        i_ext = SOLAR_EXTRA_W * (1.0 + 0.033 * math.cos(math.radians(360.0 * n_day / 365.0))) * cos_z
+        k_t = min(1.0, max(0.0, ghi / max(1.0, i_ext)))
+        if k_t <= 0.22:
+            f_d = 1.0 - 0.09 * k_t
+        elif k_t <= 0.80:
+            f_d = 0.9511 - 0.1604 * k_t + 4.388 * (k_t ** 2) - 16.638 * (k_t ** 3) + 12.336 * (k_t ** 4)
+        else:
+            f_d = 0.165
+        g_b = (1.0 - f_d) * ghi
+        g_d = f_d * ghi
+        cos_beta = math.cos(math.radians(tilt_deg))
+        return max(0.0, g_b * r_b + g_d * (1.0 + cos_beta) / 2.0 + ghi * albedo * (1.0 - cos_beta) / 2.0)
+
     tilted = json.loads(PVGIS_TILT.read_text(encoding='utf-8'))
     horiz = json.loads(PVGIS_HORIZ.read_text(encoding='utf-8'))
-    actual, pred_v2, pred_v3, months = [], [], [], []
+    actual, pred_m1, pred_lj, pred_hd, months = [], [], [], [], []
     for t_row, h_row in zip(tilted, horiz):
         if t_row['P'] < 100.0:
             continue
         dt_bj = datetime.strptime(t_row['time'], '%Y%m%d:%H%M') + timedelta(hours=8)
-        g_poa = ghi_to_poa(h_row['G_i'], 31.82, 117.23, dt_bj, tilt_deg=28.0)
+        g_poa_lj = liu_jordan_poa(h_row['G_i'], 31.82, 117.23, dt_bj, tilt_deg=28.0)
+        g_poa_hd = ghi_to_poa(h_row['G_i'], 31.82, 117.23, dt_bj, tilt_deg=28.0)
         actual.append(t_row['P'])
-        pred_v2.append(calc_pv_output(1000.0, h_row['G_i'], t_row['T2m']))
-        pred_v3.append(calc_pv_output(1000.0, g_poa, t_row['T2m']))
+        pred_m1.append(calc_pv_output(1000.0, h_row['G_i'], t_row['T2m']))
+        pred_lj.append(calc_pv_output(1000.0, g_poa_lj, t_row['T2m']))
+        pred_hd.append(calc_pv_output(1000.0, g_poa_hd, t_row['T2m']))
         months.append(t_row['time'][4:6])
 
     actual = np.array(actual)
-    pred_v2 = np.array(pred_v2)
-    pred_v3 = np.array(pred_v3)
+    pred_m1 = np.array(pred_m1)
+    pred_lj = np.array(pred_lj)
+    pred_hd = np.array(pred_hd)
     months = np.array(months)
 
     def metrics(a, p):
@@ -262,17 +293,17 @@ def make_fig2() -> None:
         r2 = 1.0 - np.sum((a - p) ** 2) / np.sum((a - np.mean(a)) ** 2)
         return mape, r2
 
-    mape_v2, r2_v2 = metrics(actual, pred_v2)
-    mape_v3, r2_v3 = metrics(actual, pred_v3)
+    mape_m1, r2_m1 = metrics(actual, pred_m1)
+    mape_hd, r2_hd = metrics(actual, pred_hd)
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.2, 4.35))
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.4, 4.35))
     fig.subplots_adjust(wspace=0.25)
 
     # (a) 散点拟合对比
-    ax1.scatter(actual, pred_v2, s=8, alpha=0.28, color=GRAY, marker='x',
-                label=f'旧版 V2 (水平 GHI 直算)\nMAPE={mape_v2:.2f}%, R²={r2_v2:.4f}')
-    ax1.scatter(actual, pred_v3, s=8, alpha=0.32, color=NAVY, marker='o', edgecolors='none',
-                label=f'新版 V3 (28° POA 转换)\nMAPE={mape_v3:.2f}%, R²={r2_v3:.4f}')
+    ax1.scatter(actual, pred_m1, s=8, alpha=0.28, color=GRAY, marker='x',
+                label=f'常规基准 M1 (水平 GHI 直算)\nMAPE={mape_m1:.2f}%, R²={r2_m1:.4f}')
+    ax1.scatter(actual, pred_hd, s=8, alpha=0.32, color=NAVY, marker='o', edgecolors='none',
+                label=f'本文模型 (Hay-Davies 28° POA)\nMAPE={mape_hd:.2f}%, R²={r2_hd:.4f}')
     lims = [0, 1000]
     ax1.plot(lims, lims, 'r--', lw=1.2, label='1:1 理想拟合线')
     ax1.set_xlim(lims)
@@ -281,39 +312,38 @@ def make_fig2() -> None:
     ax1.set_ylabel('模型预测发电功率 / (W·kWp$^{-1}$)')
     ax1.set_title('(a) 有效发电小时散点拟合对比 (n=2,969)', pad=8, fontweight='bold')
     ax1.grid(True, linestyle=':', alpha=0.5)
-    ax1.legend(loc='upper left', frameon=True, framealpha=0.92, edgecolor='#cccccc')
+    ax1.legend(loc='upper left', frameon=True, framealpha=0.93, edgecolor='#cccccc', fontsize=7.8)
 
-    # (b) 分季节 MAPE 消融对比
+    # (b) 分季节横向模型选型对比 (常规 M1 vs 经典 Liu-Jordan vs 本文 Hay-Davies)
     seasons = [('01', '冬季\n(1月)'), ('04', '春季\n(4月)'), ('07', '夏季\n(7月)'), ('10', '秋季\n(10月)')]
-    s_labels, s_v2, s_v3 = [], [], []
+    s_labels, s_m1, s_lj, s_hd = [], [], [], []
     for mm, lbl in seasons:
         mask = months == mm
         s_labels.append(lbl)
-        s_v2.append(metrics(actual[mask], pred_v2[mask])[0])
-        s_v3.append(metrics(actual[mask], pred_v3[mask])[0])
+        s_m1.append(metrics(actual[mask], pred_m1[mask])[0])
+        s_lj.append(metrics(actual[mask], pred_lj[mask])[0])
+        s_hd.append(metrics(actual[mask], pred_hd[mask])[0])
 
     x = np.arange(len(s_labels))
-    w = 0.34
-    b1 = ax2.bar(x - w / 2, s_v2, width=w, color='#999999', edgecolor='#444444', lw=0.7,
-                 hatch='//', label='旧版 V2 (水平 GHI 直算)')
-    b2 = ax2.bar(x + w / 2, s_v3, width=w, color=NAVY, edgecolor='#0d2b45', lw=0.7,
-                 label='新版 V3 (28° POA 转换)')
-    for bar in b1:
+    w = 0.255
+    b1 = ax2.bar(x - w, s_m1, width=w, color='#999999', edgecolor='#444444', lw=0.7,
+                 hatch='//', label='常规基准 M1 (水平 GHI 直算)')
+    b2 = ax2.bar(x, s_lj, width=w, color=ORANGE, edgecolor='#7a3200', lw=0.7,
+                 label='经典 Liu-Jordan (1960)')
+    b3 = ax2.bar(x + w, s_hd, width=w, color=NAVY, edgecolor='#0d2b45', lw=0.7,
+                 label='本文模型 (Hay-Davies 1980)')
+    for bar, col, bold in [(b, '#333333', False) for b in b1] + [(b, '#7a3200', False) for b in b2] + [(b, NAVY, True) for b in b3]:
         h = bar.get_height()
-        ax2.text(bar.get_x() + bar.get_width() / 2, h + 0.7, f'{h:.1f}%',
-                 ha='center', va='bottom', fontsize=8.0, color='#333333')
-    for bar in b2:
-        h = bar.get_height()
-        ax2.text(bar.get_x() + bar.get_width() / 2, h + 0.7, f'{h:.1f}%',
-                 ha='center', va='bottom', fontsize=8.0, color=NAVY, fontweight='bold')
+        ax2.text(bar.get_x() + bar.get_width() / 2, h + 0.65, f'{h:.1f}',
+                 ha='center', va='bottom', fontsize=7.0, color=col, fontweight='bold' if bold else 'normal')
 
     ax2.set_xticks(x)
     ax2.set_xticklabels(s_labels)
-    ax2.set_ylim(0, 42)
+    ax2.set_ylim(0, 43)
     ax2.set_ylabel('平均绝对百分比误差 MAPE / %')
-    ax2.set_title('(b) 分季节光伏预测误差消融对比', pad=8, fontweight='bold')
+    ax2.set_title('(b) 分季节斜面转换模型横向选型对比 (%)', pad=8, fontweight='bold')
     ax2.grid(True, axis='y', linestyle=':', alpha=0.5)
-    ax2.legend(loc='upper right', frameon=True, framealpha=0.92, edgecolor='#cccccc')
+    ax2.legend(loc='upper right', frameon=True, framealpha=0.93, edgecolor='#cccccc', fontsize=7.7)
 
     save_fig(fig, 'fig2_pv_ablation.png')
 
@@ -331,9 +361,9 @@ def make_fig3() -> None:
     p_v3 = [calc_wind_power_calibrated(1.0, float(v), temp_air=20.0, precip_mm=0.0) for v in vs]
     p_ice = [calc_wind_power_calibrated(1.0, float(v), temp_air=-3.0, precip_mm=1.0) for v in vs]
 
-    ax1.plot(vs, p_v2, color=GRAY, ls='--', lw=1.6, label='旧版 V2 (10m 地面风速直算)')
-    ax1.plot(vs, p_v3, color=TEAL, ls='-', lw=2.0, label='新版 V3 (120m 轮毂 + IEC IIIB)')
-    ax1.plot(vs, p_ice, color=ORANGE, ls='-.', lw=1.6, label='V3 覆冰折减 (-3°C, 降水 1mm)')
+    ax1.plot(vs, p_v2, color=GRAY, ls='--', lw=1.6, label='常规基准 (10m 地面风速直算)')
+    ax1.plot(vs, p_v3, color=TEAL, ls='-', lw=2.0, label='本文模型 (120m 轮毂 + IEC IIIB)')
+    ax1.plot(vs, p_ice, color=ORANGE, ls='-.', lw=1.6, label='本文覆冰折减 (-3°C, 降水 1mm)')
     ax1.axvline(2.7, color=NAVY, ls=':', lw=1.1)
     ax1.text(2.85, 0.88, '合肥 10m 年均\n风速 ≈ 2.7 m/s', fontsize=7.8, color=NAVY, va='top')
     ax1.axvline(12.3, color=RED, ls=':', lw=1.0)
@@ -348,19 +378,23 @@ def make_fig3() -> None:
     ax1.legend(loc='center left', bbox_to_anchor=(0.01, 0.52), frameon=True, framealpha=0.92, edgecolor='#cccccc')
 
     # (b) 合肥晚峰负荷响应曲线
+    from config.cities import city_info
+    hf_p0 = city_info('合肥市')['p_l0']
     ts = np.linspace(-6, 42, 200)
     # 转换为 GW
-    l_v2 = [calc_load_v2(7150.0, float(t), 2.0) / 1000.0 for t in ts]
-    l_v3 = [calc_load_calibrated(7150.0, float(t), 2.0, hour=19, humidity=65.0, city_name='合肥市') / 1000.0 for t in ts]
+    l_v2 = [calc_load_v2(hf_p0, float(t), 2.0) / 1000.0 for t in ts]
+    l_v3 = [calc_load_calibrated(hf_p0, float(t), 2.0, hour=20, humidity=65.0, city_name='合肥市') / 1000.0 for t in ts]
+    hf_40_gw = calc_load_calibrated(hf_p0, 40.0, 2.0, 20, 65.0, '合肥市') / 1000.0
+    v2_40_gw = calc_load_v2(hf_p0, 40.0, 2.0) / 1000.0
 
-    ax2.plot(ts, l_v2, color=GRAY, ls='--', lw=1.6, label='旧版 V2 (指数无界发散, 12时基线)')
-    ax2.plot(ts, l_v3, color=NAVY, ls='-', lw=2.0, label='新版 V3 (C¹ 双侧 tanh 饱和, 19时晚峰)')
+    ax2.plot(ts, l_v2, color=GRAY, ls='--', lw=1.6, label='常规基准 (无饱和指数温敏法)')
+    ax2.plot(ts, l_v3, color=NAVY, ls='-', lw=2.0, label='本文模型 (C¹ 双侧 tanh 饱和, 20时晚峰)')
     ax2.scatter([40.0], [13.71], color=RED, s=90, marker='*', zorder=6,
                 label='2025 合肥实测极值 (13.71 GW)')
-    ax2.scatter([40.0], [calc_load_calibrated(7150.0, 40.0, 2.0, 19, 65.0, '合肥市') / 1000.0],
-                color=TEAL, s=42, marker='o', zorder=5, label='V3 模型 40°C 晚峰 (13.81 GW)')
-    ax2.annotate('旧版 40°C → 31.21 GW\n(无饱和指数爆炸)',
-                 xy=(37.8, 25.0), xytext=(22.0, 20.5),
+    ax2.scatter([40.0], [hf_40_gw],
+                color=TEAL, s=42, marker='o', zorder=5, label=f'本文模型 40°C 晚峰 ({hf_40_gw:.2f} GW)')
+    ax2.annotate(f'传统指数法 40°C → {v2_40_gw:.2f} GW\n(无饱和指数爆炸)',
+                 xy=(37.8, 24.5), xytext=(20.5, 20.0),
                  arrowprops=dict(arrowstyle='->', color=GRAY, lw=1.0),
                  fontsize=7.8, color='#333333',
                  bbox=dict(boxstyle='round,pad=0.25', facecolor='white', edgecolor='#cccccc', alpha=0.92))
@@ -538,8 +572,8 @@ def make_fig5() -> None:
                  bbox=dict(boxstyle='round,pad=0.12', facecolor='white', edgecolor='none', alpha=0.82))
     ax2.set_xticks(xb)
     ax2.set_xticklabels([s[0] for s in hw_stats], fontsize=7.8)
-    ax2.set_ylim(45, 102)
-    ax2_r.set_ylim(0, 72)
+    ax2.set_ylim(44, 96)
+    ax2_r.set_ylim(0, 92)
     ax2.set_ylabel('全省平均 CRI / 分', color=RED)
     ax2_r.set_ylabel('全省减少切负荷 / GWh', color=NAVY)
     ax2.set_title('(b) 高温热浪下分项措施保供风险消融', pad=7, fontweight='bold')

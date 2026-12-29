@@ -172,7 +172,7 @@ def ghi_to_poa(
 ) -> float:
     """水平面总辐照度 GHI → 正南最佳倾角斜面总辐照度 POA (W/m²)
 
-    采用 Erbs 散射分解 + Duffie-Beckman 直射倾角因子 + Liu-Jordan 各向同性天空散射模型。
+    采用 Erbs 散射分解 + Duffie-Beckman 直射倾角因子 + Hay-Davies (1980) 各向异性天空散射模型。
     """
     if ghi <= 0.0:
         return 0.0
@@ -218,10 +218,12 @@ def ghi_to_poa(
     g_b = (1.0 - f_d) * ghi
     g_d = f_d * ghi
 
+    # Hay-Davies (1980) 各向异性指数 A_i (环日散射分量与各向同性天空散射加权)
+    a_i = min(1.0, max(0.0, g_b / max(1.0, i_ext)))
     cos_beta = math.cos(math.radians(tilt_deg))
     poa = (
         g_b * r_b
-        + g_d * (1.0 + cos_beta) / 2.0
+        + g_d * (a_i * r_b + (1.0 - a_i) * (1.0 + cos_beta) / 2.0)
         + ghi * albedo * (1.0 - cos_beta) / 2.0
     )
     return max(0.0, poa)

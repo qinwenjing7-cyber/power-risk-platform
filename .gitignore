@@ -42,3 +42,4 @@ __pycache__/
 *.sw?
 ~$*.docx
 ~$*.doc
+paper/*技术报告*.docx

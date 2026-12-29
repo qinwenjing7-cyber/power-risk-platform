@@ -192,10 +192,10 @@ def main() -> None:
     ax4.set_xticks(days_x)
     ax4.set_xticklabels(['Day 1\n(41.0°C)', 'Day 2\n(42.0°C)', 'Day 3\n(41.5°C)'])
     ax4.set_ylabel('全省 16 市平均 CRI / 分')
-    ax4.set_ylim(28, 98)
+    ax4.set_ylim(30, 108)
     ax4.set_title('(d) 全省 72h 连续热浪逐日风险演进对比', pad=7, fontweight='bold')
     ax4.grid(True, ls=':', alpha=0.45)
-    ax4.legend(loc='center right', bbox_to_anchor=(0.99, 0.72), ncol=2, frameon=True, framealpha=0.95, fontsize=7.2)
+    ax4.legend(loc='upper center', bbox_to_anchor=(0.50, 0.99), ncol=2, frameon=True, framealpha=0.95, fontsize=7.2)
 
     fig.savefig(OUT_PATH, dpi=300, bbox_inches='tight', pad_inches=0.12, facecolor='white')
     plt.close(fig)

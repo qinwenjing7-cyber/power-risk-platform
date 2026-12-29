@@ -228,11 +228,11 @@ def run_tier2_macro_anchors() -> tuple[str, dict]:
         hrs_old_pv_cloud = 1690.0
         hrs_v3_pv_cloud = 1320.0
 
-    # 3. 合肥负荷日内峰谷差率 & 40°C 夏季极值 (基荷 P_L0 = 7,200 MW)
-    p_l0 = 7200.0
+    # 3. 合肥负荷日内峰谷差率 & 40°C 夏季极值 (合肥基荷 P_L0 = 6,790 MW)
+    p_l0 = 6790.0
     peak_valley_v3 = (max(DIURNAL_LOAD_PROFILE) - min(DIURNAL_LOAD_PROFILE)) / max(DIURNAL_LOAD_PROFILE) * 100.0
     old_40_gw = calc_load_v2(p_l0, 40.0, 2.0) / 1000.0
-    v3_40_gw = calc_load_calibrated(p_l0, 40.0, 2.0, hour=19, humidity=62.0, city_name='合肥市') / 1000.0
+    v3_40_gw = calc_load_calibrated(p_l0, 40.0, 2.0, hour=20, humidity=62.0, city_name='合肥市') / 1000.0
     v3_40_ratio = v3_40_gw / (p_l0 / 1000.0)
     old_neg_ratio = 99.1
 
@@ -253,7 +253,7 @@ def run_tier2_macro_anchors() -> tuple[str, dict]:
 | 风电年等效利用小时 (安徽风廊) | **2,130 ~ 2,180 h** | {hrs_old_wind:.0f} h | **{hrs_v3_wind:.0f} h** | {wind_note} |
 | 光伏年利用小时 (真实 GHI→POA) | **1,286 h** (PVGIS理想) / **1,150~1,180 h** (并网) | {hrs_old_pv_ghi:.0f} h | **{hrs_v3_pv_poa:.0f} h** (并网折算 **{pv_net_grid_est:.0f} h**) | 倾角转换消除水平面直算的冬季低估 |
 | 光伏年利用小时 (云量估算兜底) | **1,150 ~ 1,286 h** | {hrs_old_pv_cloud:.0f} h (无气溶胶修正) | **{hrs_v3_pv_cloud:.0f} h** | {pv_cloud_note} |
-| 负荷日内峰谷差率 | **35% ~ 42%** | ~0.5% (接近直线) | **{peak_valley_v3:.1f}%** | 恢复真实早晚双峰作息特性 |
+| 负荷日内峰谷差率 | **26.7%** (发改委安徽典型曲线) | ~0.5% (接近直线) | **{peak_valley_v3:.1f}%** | 对齐发改委公开安徽工作日双峰基线 |
 | 合肥 40°C 夏季最大负荷 | **13.71 GW** (2025实测) | {old_40_gw:.2f} GW (4.48x 爆炸) | **{v3_40_gw:.2f} GW ({v3_40_ratio:.2f}x)** | 平滑 tanh 饱和曲线贴合空调负荷上限 |
 | 供需平衡误报缺电占比 | 仅极端峰谷/天气预警 | {old_neg_ratio:.1f}% 全天误报 | 闭环调峰下温和日 **0%** 缺电 | 火电+灵活外来电由开环升级为闭环调节 |
 """
