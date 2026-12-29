@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T14:10:14+08:00",
+  "generatedAt": "2026-12-28T19:28:02+08:00",
   "modelVersion": "V3-EVOLUTION",
   "factors": [
     {
@@ -9427,7 +9427,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 918,
           "rePenetrationPct": 12.2,
-          "annualCo2AvoidedWanT": 435.0,
+          "annualCo2AvoidedWanT": 409.3,
           "confidence": 92.4
         },
         {
@@ -9440,7 +9440,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 358,
           "rePenetrationPct": 11.9,
-          "annualCo2AvoidedWanT": 243.0,
+          "annualCo2AvoidedWanT": 228.6,
           "confidence": 93.6
         },
         {
@@ -9453,7 +9453,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 131,
           "rePenetrationPct": 11.0,
-          "annualCo2AvoidedWanT": 159.4,
+          "annualCo2AvoidedWanT": 149.9,
           "confidence": 91.8
         },
         {
@@ -9466,7 +9466,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 23.0,
-          "annualCo2AvoidedWanT": 356.5,
+          "annualCo2AvoidedWanT": 335.4,
           "confidence": 94.2
         },
         {
@@ -9479,7 +9479,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 26.7,
-          "annualCo2AvoidedWanT": 393.9,
+          "annualCo2AvoidedWanT": 370.7,
           "confidence": 91.8
         },
         {
@@ -9492,7 +9492,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 826,
           "rePenetrationPct": 40.6,
-          "annualCo2AvoidedWanT": 436.0,
+          "annualCo2AvoidedWanT": 410.2,
           "confidence": 93.6
         },
         {
@@ -9505,7 +9505,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 585,
           "rePenetrationPct": 37.3,
-          "annualCo2AvoidedWanT": 363.1,
+          "annualCo2AvoidedWanT": 341.6,
           "confidence": 93.6
         },
         {
@@ -9518,7 +9518,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 78,
           "rePenetrationPct": 24.8,
-          "annualCo2AvoidedWanT": 260.3,
+          "annualCo2AvoidedWanT": 245.0,
           "confidence": 92.4
         },
         {
@@ -9531,7 +9531,7 @@
           "dominantRisk": "safe",
           "supplyDemandGap": 0,
           "rePenetrationPct": 33.0,
-          "annualCo2AvoidedWanT": 304.8,
+          "annualCo2AvoidedWanT": 286.8,
           "confidence": 93.6
         },
         {
@@ -9544,7 +9544,7 @@
           "dominantRisk": "safe",
           "supplyDemandGap": 0,
           "rePenetrationPct": 29.8,
-          "annualCo2AvoidedWanT": 231.1,
+          "annualCo2AvoidedWanT": 217.4,
           "confidence": 94.2
         },
         {
@@ -9557,7 +9557,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 21.1,
-          "annualCo2AvoidedWanT": 247.2,
+          "annualCo2AvoidedWanT": 232.6,
           "confidence": 93.0
         },
         {
@@ -9570,7 +9570,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 25.7,
-          "annualCo2AvoidedWanT": 263.0,
+          "annualCo2AvoidedWanT": 247.5,
           "confidence": 94.2
         },
         {
@@ -9583,7 +9583,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 49,
           "rePenetrationPct": 19.7,
-          "annualCo2AvoidedWanT": 181.9,
+          "annualCo2AvoidedWanT": 171.1,
           "confidence": 93.6
         },
         {
@@ -9596,7 +9596,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 11.4,
-          "annualCo2AvoidedWanT": 94.2,
+          "annualCo2AvoidedWanT": 88.6,
           "confidence": 92.4
         },
         {
@@ -9609,7 +9609,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 21.9,
-          "annualCo2AvoidedWanT": 115.1,
+          "annualCo2AvoidedWanT": 108.3,
           "confidence": 91.8
         },
         {
@@ -9622,7 +9622,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 34,
           "rePenetrationPct": 16.2,
-          "annualCo2AvoidedWanT": 68.7,
+          "annualCo2AvoidedWanT": 64.7,
           "confidence": 91.8
         },
         {
@@ -9635,7 +9635,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 975,
           "rePenetrationPct": 12.8,
-          "annualCo2AvoidedWanT": 474.1,
+          "annualCo2AvoidedWanT": 446.1,
           "confidence": 90.5
         },
         {
@@ -9648,7 +9648,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 364,
           "rePenetrationPct": 12.4,
-          "annualCo2AvoidedWanT": 264.6,
+          "annualCo2AvoidedWanT": 249.0,
           "confidence": 91.7
         },
         {
@@ -9661,7 +9661,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 143,
           "rePenetrationPct": 11.5,
-          "annualCo2AvoidedWanT": 173.6,
+          "annualCo2AvoidedWanT": 163.3,
           "confidence": 89.9
         },
         {
@@ -9674,7 +9674,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 24.0,
-          "annualCo2AvoidedWanT": 386.4,
+          "annualCo2AvoidedWanT": 363.6,
           "confidence": 92.3
         },
         {
@@ -9687,7 +9687,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 28.0,
-          "annualCo2AvoidedWanT": 428.8,
+          "annualCo2AvoidedWanT": 403.5,
           "confidence": 89.9
         },
         {
@@ -9700,7 +9700,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 879,
           "rePenetrationPct": 42.2,
-          "annualCo2AvoidedWanT": 472.0,
+          "annualCo2AvoidedWanT": 444.1,
           "confidence": 91.7
         },
         {
@@ -9713,7 +9713,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 631,
           "rePenetrationPct": 38.9,
-          "annualCo2AvoidedWanT": 394.0,
+          "annualCo2AvoidedWanT": 370.7,
           "confidence": 91.7
         },
         {
@@ -9726,7 +9726,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 74,
           "rePenetrationPct": 25.9,
-          "annualCo2AvoidedWanT": 282.8,
+          "annualCo2AvoidedWanT": 266.1,
           "confidence": 90.5
         },
         {
@@ -9739,7 +9739,7 @@
           "dominantRisk": "safe",
           "supplyDemandGap": 0,
           "rePenetrationPct": 34.8,
-          "annualCo2AvoidedWanT": 334.8,
+          "annualCo2AvoidedWanT": 315.0,
           "confidence": 91.7
         },
         {
@@ -9752,7 +9752,7 @@
           "dominantRisk": "safe",
           "supplyDemandGap": 0,
           "rePenetrationPct": 31.5,
-          "annualCo2AvoidedWanT": 253.5,
+          "annualCo2AvoidedWanT": 238.5,
           "confidence": 92.3
         },
         {
@@ -9765,7 +9765,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 22.0,
-          "annualCo2AvoidedWanT": 268.4,
+          "annualCo2AvoidedWanT": 252.5,
           "confidence": 91.1
         },
         {
@@ -9778,7 +9778,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 26.8,
-          "annualCo2AvoidedWanT": 285.8,
+          "annualCo2AvoidedWanT": 268.9,
           "confidence": 92.3
         },
         {
@@ -9791,7 +9791,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 20.6,
-          "annualCo2AvoidedWanT": 198.1,
+          "annualCo2AvoidedWanT": 186.4,
           "confidence": 91.7
         },
         {
@@ -9804,7 +9804,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 12.0,
-          "annualCo2AvoidedWanT": 103.1,
+          "annualCo2AvoidedWanT": 97.0,
           "confidence": 90.5
         },
         {
@@ -9817,7 +9817,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 23.0,
-          "annualCo2AvoidedWanT": 125.5,
+          "annualCo2AvoidedWanT": 118.1,
           "confidence": 89.9
         },
         {
@@ -9830,7 +9830,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 16.9,
-          "annualCo2AvoidedWanT": 74.5,
+          "annualCo2AvoidedWanT": 70.1,
           "confidence": 89.9
         },
         {
@@ -9843,7 +9843,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 933,
           "rePenetrationPct": 13.3,
-          "annualCo2AvoidedWanT": 513.4,
+          "annualCo2AvoidedWanT": 483.1,
           "confidence": 88.6
         },
         {
@@ -9856,7 +9856,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 355,
           "rePenetrationPct": 13.0,
-          "annualCo2AvoidedWanT": 287.2,
+          "annualCo2AvoidedWanT": 270.2,
           "confidence": 89.8
         },
         {
@@ -9869,7 +9869,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 146,
           "rePenetrationPct": 12.0,
-          "annualCo2AvoidedWanT": 188.5,
+          "annualCo2AvoidedWanT": 177.3,
           "confidence": 88.0
         },
         {
@@ -9882,7 +9882,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 24.9,
-          "annualCo2AvoidedWanT": 417.4,
+          "annualCo2AvoidedWanT": 392.7,
           "confidence": 90.4
         },
         {
@@ -9895,7 +9895,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 29.2,
-          "annualCo2AvoidedWanT": 465.2,
+          "annualCo2AvoidedWanT": 437.7,
           "confidence": 88.0
         },
         {
@@ -9908,7 +9908,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 934,
           "rePenetrationPct": 43.8,
-          "annualCo2AvoidedWanT": 509.2,
+          "annualCo2AvoidedWanT": 479.1,
           "confidence": 89.8
         },
         {
@@ -9921,7 +9921,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 640,
           "rePenetrationPct": 40.4,
-          "annualCo2AvoidedWanT": 426.2,
+          "annualCo2AvoidedWanT": 401.0,
           "confidence": 89.8
         },
         {
@@ -9934,7 +9934,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 65,
           "rePenetrationPct": 27.0,
-          "annualCo2AvoidedWanT": 306.1,
+          "annualCo2AvoidedWanT": 288.0,
           "confidence": 88.6
         },
         {
@@ -9947,7 +9947,7 @@
           "dominantRisk": "safe",
           "supplyDemandGap": 0,
           "rePenetrationPct": 36.6,
-          "annualCo2AvoidedWanT": 366.2,
+          "annualCo2AvoidedWanT": 344.6,
           "confidence": 89.8
         },
         {
@@ -9960,7 +9960,7 @@
           "dominantRisk": "safe",
           "supplyDemandGap": 0,
           "rePenetrationPct": 33.1,
-          "annualCo2AvoidedWanT": 277.0,
+          "annualCo2AvoidedWanT": 260.7,
           "confidence": 90.4
         },
         {
@@ -9973,7 +9973,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 22.9,
-          "annualCo2AvoidedWanT": 290.5,
+          "annualCo2AvoidedWanT": 273.3,
           "confidence": 89.2
         },
         {
@@ -9986,7 +9986,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 28.0,
-          "annualCo2AvoidedWanT": 309.7,
+          "annualCo2AvoidedWanT": 291.4,
           "confidence": 90.4
         },
         {
@@ -9999,7 +9999,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 21.5,
-          "annualCo2AvoidedWanT": 214.6,
+          "annualCo2AvoidedWanT": 201.9,
           "confidence": 89.8
         },
         {
@@ -10012,7 +10012,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 12.6,
-          "annualCo2AvoidedWanT": 112.4,
+          "annualCo2AvoidedWanT": 105.7,
           "confidence": 88.6
         },
         {
@@ -10025,7 +10025,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 24.0,
-          "annualCo2AvoidedWanT": 136.3,
+          "annualCo2AvoidedWanT": 128.3,
           "confidence": 88.0
         },
         {
@@ -10038,7 +10038,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 17.5,
-          "annualCo2AvoidedWanT": 80.3,
+          "annualCo2AvoidedWanT": 75.5,
           "confidence": 88.0
         },
         {
@@ -10051,7 +10051,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 853,
           "rePenetrationPct": 13.8,
-          "annualCo2AvoidedWanT": 554.0,
+          "annualCo2AvoidedWanT": 521.3,
           "confidence": 86.7
         },
         {
@@ -10064,7 +10064,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 329,
           "rePenetrationPct": 13.5,
-          "annualCo2AvoidedWanT": 309.9,
+          "annualCo2AvoidedWanT": 291.6,
           "confidence": 87.9
         },
         {
@@ -10077,7 +10077,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 140,
           "rePenetrationPct": 12.5,
-          "annualCo2AvoidedWanT": 203.9,
+          "annualCo2AvoidedWanT": 191.9,
           "confidence": 86.1
         },
         {
@@ -10090,7 +10090,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 25.8,
-          "annualCo2AvoidedWanT": 449.3,
+          "annualCo2AvoidedWanT": 422.8,
           "confidence": 88.5
         },
         {
@@ -10103,7 +10103,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 30.4,
-          "annualCo2AvoidedWanT": 502.9,
+          "annualCo2AvoidedWanT": 473.2,
           "confidence": 86.1
         },
         {
@@ -10116,7 +10116,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 991,
           "rePenetrationPct": 45.4,
-          "annualCo2AvoidedWanT": 547.8,
+          "annualCo2AvoidedWanT": 515.5,
           "confidence": 87.9
         },
         {
@@ -10129,7 +10129,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 638,
           "rePenetrationPct": 42.0,
-          "annualCo2AvoidedWanT": 459.5,
+          "annualCo2AvoidedWanT": 432.4,
           "confidence": 87.9
         },
         {
@@ -10142,7 +10142,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 48,
           "rePenetrationPct": 28.0,
-          "annualCo2AvoidedWanT": 330.3,
+          "annualCo2AvoidedWanT": 310.8,
           "confidence": 86.7
         },
         {
@@ -10155,7 +10155,7 @@
           "dominantRisk": "safe",
           "supplyDemandGap": 0,
           "rePenetrationPct": 38.5,
-          "annualCo2AvoidedWanT": 399.0,
+          "annualCo2AvoidedWanT": 375.4,
           "confidence": 87.9
         },
         {
@@ -10168,7 +10168,7 @@
           "dominantRisk": "safe",
           "supplyDemandGap": 0,
           "rePenetrationPct": 34.6,
-          "annualCo2AvoidedWanT": 300.9,
+          "annualCo2AvoidedWanT": 283.1,
           "confidence": 88.5
         },
         {
@@ -10181,7 +10181,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 23.8,
-          "annualCo2AvoidedWanT": 313.5,
+          "annualCo2AvoidedWanT": 295.0,
           "confidence": 87.3
         },
         {
@@ -10194,7 +10194,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 29.1,
-          "annualCo2AvoidedWanT": 334.6,
+          "annualCo2AvoidedWanT": 314.8,
           "confidence": 88.5
         },
         {
@@ -10207,7 +10207,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 22.3,
-          "annualCo2AvoidedWanT": 231.9,
+          "annualCo2AvoidedWanT": 218.2,
           "confidence": 87.9
         },
         {
@@ -10220,7 +10220,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 13.2,
-          "annualCo2AvoidedWanT": 122.1,
+          "annualCo2AvoidedWanT": 114.8,
           "confidence": 86.7
         },
         {
@@ -10233,7 +10233,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 25.1,
-          "annualCo2AvoidedWanT": 147.6,
+          "annualCo2AvoidedWanT": 138.9,
           "confidence": 86.1
         },
         {
@@ -10246,7 +10246,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 18.1,
-          "annualCo2AvoidedWanT": 86.2,
+          "annualCo2AvoidedWanT": 81.1,
           "confidence": 86.1
         },
         {
@@ -10259,7 +10259,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 732,
           "rePenetrationPct": 14.3,
-          "annualCo2AvoidedWanT": 595.8,
+          "annualCo2AvoidedWanT": 560.6,
           "confidence": 84.8
         },
         {
@@ -10272,7 +10272,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 284,
           "rePenetrationPct": 14.0,
-          "annualCo2AvoidedWanT": 332.7,
+          "annualCo2AvoidedWanT": 313.1,
           "confidence": 86.0
         },
         {
@@ -10285,7 +10285,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 121,
           "rePenetrationPct": 13.0,
-          "annualCo2AvoidedWanT": 219.9,
+          "annualCo2AvoidedWanT": 206.9,
           "confidence": 84.2
         },
         {
@@ -10298,7 +10298,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 26.7,
-          "annualCo2AvoidedWanT": 481.7,
+          "annualCo2AvoidedWanT": 453.2,
           "confidence": 86.6
         },
         {
@@ -10311,7 +10311,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 31.6,
-          "annualCo2AvoidedWanT": 541.7,
+          "annualCo2AvoidedWanT": 509.7,
           "confidence": 84.2
         },
         {
@@ -10324,7 +10324,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 1051,
           "rePenetrationPct": 47.0,
-          "annualCo2AvoidedWanT": 587.7,
+          "annualCo2AvoidedWanT": 553.0,
           "confidence": 86.0
         },
         {
@@ -10337,7 +10337,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 629,
           "rePenetrationPct": 43.6,
-          "annualCo2AvoidedWanT": 494.0,
+          "annualCo2AvoidedWanT": 464.8,
           "confidence": 86.0
         },
         {
@@ -10350,7 +10350,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 23,
           "rePenetrationPct": 29.1,
-          "annualCo2AvoidedWanT": 355.3,
+          "annualCo2AvoidedWanT": 334.3,
           "confidence": 84.8
         },
         {
@@ -10363,7 +10363,7 @@
           "dominantRisk": "safe",
           "supplyDemandGap": 0,
           "rePenetrationPct": 40.3,
-          "annualCo2AvoidedWanT": 433.0,
+          "annualCo2AvoidedWanT": 407.4,
           "confidence": 86.0
         },
         {
@@ -10376,7 +10376,7 @@
           "dominantRisk": "safe",
           "supplyDemandGap": 0,
           "rePenetrationPct": 35.9,
-          "annualCo2AvoidedWanT": 323.7,
+          "annualCo2AvoidedWanT": 304.6,
           "confidence": 86.6
         },
         {
@@ -10389,7 +10389,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 24.7,
-          "annualCo2AvoidedWanT": 337.3,
+          "annualCo2AvoidedWanT": 317.4,
           "confidence": 85.4
         },
         {
@@ -10402,7 +10402,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 30.2,
-          "annualCo2AvoidedWanT": 360.4,
+          "annualCo2AvoidedWanT": 339.1,
           "confidence": 86.6
         },
         {
@@ -10415,7 +10415,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 23.2,
-          "annualCo2AvoidedWanT": 249.9,
+          "annualCo2AvoidedWanT": 235.1,
           "confidence": 86.0
         },
         {
@@ -10428,7 +10428,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 13.8,
-          "annualCo2AvoidedWanT": 132.1,
+          "annualCo2AvoidedWanT": 124.3,
           "confidence": 84.8
         },
         {
@@ -10441,7 +10441,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 26.1,
-          "annualCo2AvoidedWanT": 159.4,
+          "annualCo2AvoidedWanT": 150.0,
           "confidence": 84.2
         },
         {
@@ -10454,7 +10454,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 18.7,
-          "annualCo2AvoidedWanT": 92.4,
+          "annualCo2AvoidedWanT": 86.9,
           "confidence": 84.2
         },
         {
@@ -10467,7 +10467,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 561,
           "rePenetrationPct": 14.8,
-          "annualCo2AvoidedWanT": 638.6,
+          "annualCo2AvoidedWanT": 600.9,
           "confidence": 82.9
         },
         {
@@ -10480,7 +10480,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 244,
           "rePenetrationPct": 14.4,
-          "annualCo2AvoidedWanT": 356.1,
+          "annualCo2AvoidedWanT": 335.0,
           "confidence": 84.1
         },
         {
@@ -10493,7 +10493,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 118,
           "rePenetrationPct": 13.5,
-          "annualCo2AvoidedWanT": 236.3,
+          "annualCo2AvoidedWanT": 222.3,
           "confidence": 82.3
         },
         {
@@ -10506,7 +10506,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 27.6,
-          "annualCo2AvoidedWanT": 514.4,
+          "annualCo2AvoidedWanT": 484.0,
           "confidence": 84.7
         },
         {
@@ -10519,7 +10519,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 32.7,
-          "annualCo2AvoidedWanT": 581.5,
+          "annualCo2AvoidedWanT": 547.1,
           "confidence": 82.3
         },
         {
@@ -10532,7 +10532,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 1112,
           "rePenetrationPct": 48.6,
-          "annualCo2AvoidedWanT": 628.7,
+          "annualCo2AvoidedWanT": 591.6,
           "confidence": 84.1
         },
         {
@@ -10545,7 +10545,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 610,
           "rePenetrationPct": 45.1,
-          "annualCo2AvoidedWanT": 529.4,
+          "annualCo2AvoidedWanT": 498.1,
           "confidence": 84.1
         },
         {
@@ -10558,7 +10558,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 30.1,
-          "annualCo2AvoidedWanT": 380.7,
+          "annualCo2AvoidedWanT": 358.2,
           "confidence": 82.9
         },
         {
@@ -10571,7 +10571,7 @@
           "dominantRisk": "safe",
           "supplyDemandGap": 0,
           "rePenetrationPct": 42.0,
-          "annualCo2AvoidedWanT": 468.0,
+          "annualCo2AvoidedWanT": 440.4,
           "confidence": 84.1
         },
         {
@@ -10584,7 +10584,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 37.1,
-          "annualCo2AvoidedWanT": 346.5,
+          "annualCo2AvoidedWanT": 326.0,
           "confidence": 84.7
         },
         {
@@ -10597,7 +10597,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 25.6,
-          "annualCo2AvoidedWanT": 362.0,
+          "annualCo2AvoidedWanT": 340.6,
           "confidence": 83.5
         },
         {
@@ -10610,7 +10610,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 31.4,
-          "annualCo2AvoidedWanT": 387.2,
+          "annualCo2AvoidedWanT": 364.3,
           "confidence": 84.7
         },
         {
@@ -10623,7 +10623,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 24.1,
-          "annualCo2AvoidedWanT": 268.6,
+          "annualCo2AvoidedWanT": 252.7,
           "confidence": 84.1
         },
         {
@@ -10636,7 +10636,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 14.3,
-          "annualCo2AvoidedWanT": 142.5,
+          "annualCo2AvoidedWanT": 134.0,
           "confidence": 82.9
         },
         {
@@ -10649,7 +10649,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 27.2,
-          "annualCo2AvoidedWanT": 171.6,
+          "annualCo2AvoidedWanT": 161.5,
           "confidence": 82.3
         },
         {
@@ -10662,7 +10662,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 19.3,
-          "annualCo2AvoidedWanT": 98.7,
+          "annualCo2AvoidedWanT": 92.9,
           "confidence": 82.3
         },
         {
@@ -10675,7 +10675,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 532,
           "rePenetrationPct": 15.3,
-          "annualCo2AvoidedWanT": 680.2,
+          "annualCo2AvoidedWanT": 640.0,
           "confidence": 81.0
         },
         {
@@ -10688,7 +10688,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 250,
           "rePenetrationPct": 14.9,
-          "annualCo2AvoidedWanT": 379.8,
+          "annualCo2AvoidedWanT": 357.3,
           "confidence": 82.2
         },
         {
@@ -10701,7 +10701,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 128,
           "rePenetrationPct": 14.0,
-          "annualCo2AvoidedWanT": 252.4,
+          "annualCo2AvoidedWanT": 237.5,
           "confidence": 80.4
         },
         {
@@ -10714,7 +10714,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 28.4,
-          "annualCo2AvoidedWanT": 547.6,
+          "annualCo2AvoidedWanT": 515.3,
           "confidence": 82.8
         },
         {
@@ -10727,7 +10727,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 33.9,
-          "annualCo2AvoidedWanT": 622.0,
+          "annualCo2AvoidedWanT": 585.3,
           "confidence": 80.4
         },
         {
@@ -10740,7 +10740,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 1175,
           "rePenetrationPct": 50.1,
-          "annualCo2AvoidedWanT": 670.6,
+          "annualCo2AvoidedWanT": 631.0,
           "confidence": 82.2
         },
         {
@@ -10753,7 +10753,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 618,
           "rePenetrationPct": 46.6,
-          "annualCo2AvoidedWanT": 565.5,
+          "annualCo2AvoidedWanT": 532.1,
           "confidence": 82.2
         },
         {
@@ -10766,7 +10766,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 31.1,
-          "annualCo2AvoidedWanT": 406.5,
+          "annualCo2AvoidedWanT": 382.4,
           "confidence": 81.0
         },
         {
@@ -10779,7 +10779,7 @@
           "dominantRisk": "safe",
           "supplyDemandGap": 0,
           "rePenetrationPct": 43.8,
-          "annualCo2AvoidedWanT": 503.9,
+          "annualCo2AvoidedWanT": 474.1,
           "confidence": 82.2
         },
         {
@@ -10792,7 +10792,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 38.3,
-          "annualCo2AvoidedWanT": 369.9,
+          "annualCo2AvoidedWanT": 348.0,
           "confidence": 82.8
         },
         {
@@ -10805,7 +10805,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 26.5,
-          "annualCo2AvoidedWanT": 387.2,
+          "annualCo2AvoidedWanT": 364.3,
           "confidence": 81.6
         },
         {
@@ -10818,7 +10818,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 32.5,
-          "annualCo2AvoidedWanT": 414.8,
+          "annualCo2AvoidedWanT": 390.3,
           "confidence": 82.8
         },
         {
@@ -10831,7 +10831,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 25.0,
-          "annualCo2AvoidedWanT": 287.9,
+          "annualCo2AvoidedWanT": 270.9,
           "confidence": 82.2
         },
         {
@@ -10844,7 +10844,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 14.9,
-          "annualCo2AvoidedWanT": 153.1,
+          "annualCo2AvoidedWanT": 144.0,
           "confidence": 81.0
         },
         {
@@ -10857,7 +10857,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 28.2,
-          "annualCo2AvoidedWanT": 184.2,
+          "annualCo2AvoidedWanT": 173.3,
           "confidence": 80.4
         },
         {
@@ -10870,7 +10870,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 19.9,
-          "annualCo2AvoidedWanT": 105.1,
+          "annualCo2AvoidedWanT": 98.9,
           "confidence": 80.4
         },
         {
@@ -10883,7 +10883,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 506,
           "rePenetrationPct": 15.7,
-          "annualCo2AvoidedWanT": 721.5,
+          "annualCo2AvoidedWanT": 678.8,
           "confidence": 79.1
         },
         {
@@ -10896,7 +10896,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 245,
           "rePenetrationPct": 15.3,
-          "annualCo2AvoidedWanT": 403.6,
+          "annualCo2AvoidedWanT": 379.7,
           "confidence": 80.3
         },
         {
@@ -10909,7 +10909,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 111,
           "rePenetrationPct": 14.4,
-          "annualCo2AvoidedWanT": 268.5,
+          "annualCo2AvoidedWanT": 252.6,
           "confidence": 78.5
         },
         {
@@ -10922,7 +10922,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 29.2,
-          "annualCo2AvoidedWanT": 581.0,
+          "annualCo2AvoidedWanT": 546.6,
           "confidence": 80.9
         },
         {
@@ -10935,7 +10935,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 35.0,
-          "annualCo2AvoidedWanT": 663.1,
+          "annualCo2AvoidedWanT": 623.9,
           "confidence": 78.5
         },
         {
@@ -10948,7 +10948,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 1140,
           "rePenetrationPct": 51.6,
-          "annualCo2AvoidedWanT": 713.2,
+          "annualCo2AvoidedWanT": 671.0,
           "confidence": 80.3
         },
         {
@@ -10961,7 +10961,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 616,
           "rePenetrationPct": 48.0,
-          "annualCo2AvoidedWanT": 602.2,
+          "annualCo2AvoidedWanT": 566.6,
           "confidence": 80.3
         },
         {
@@ -10974,7 +10974,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 32.1,
-          "annualCo2AvoidedWanT": 432.6,
+          "annualCo2AvoidedWanT": 407.1,
           "confidence": 79.1
         },
         {
@@ -10987,7 +10987,7 @@
           "dominantRisk": "safe",
           "supplyDemandGap": 0,
           "rePenetrationPct": 45.4,
-          "annualCo2AvoidedWanT": 540.2,
+          "annualCo2AvoidedWanT": 508.3,
           "confidence": 80.3
         },
         {
@@ -11000,7 +11000,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 39.5,
-          "annualCo2AvoidedWanT": 393.7,
+          "annualCo2AvoidedWanT": 370.5,
           "confidence": 80.9
         },
         {
@@ -11013,7 +11013,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 27.3,
-          "annualCo2AvoidedWanT": 412.9,
+          "annualCo2AvoidedWanT": 388.5,
           "confidence": 79.7
         },
         {
@@ -11026,7 +11026,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 33.6,
-          "annualCo2AvoidedWanT": 442.9,
+          "annualCo2AvoidedWanT": 416.7,
           "confidence": 80.9
         },
         {
@@ -11039,7 +11039,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 25.9,
-          "annualCo2AvoidedWanT": 307.9,
+          "annualCo2AvoidedWanT": 289.7,
           "confidence": 80.3
         },
         {
@@ -11052,7 +11052,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 15.5,
-          "annualCo2AvoidedWanT": 163.9,
+          "annualCo2AvoidedWanT": 154.3,
           "confidence": 79.1
         },
         {
@@ -11065,7 +11065,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 29.2,
-          "annualCo2AvoidedWanT": 197.1,
+          "annualCo2AvoidedWanT": 185.4,
           "confidence": 78.5
         },
         {
@@ -11078,7 +11078,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 20.4,
-          "annualCo2AvoidedWanT": 111.6,
+          "annualCo2AvoidedWanT": 105.0,
           "confidence": 78.5
         },
         {
@@ -11091,7 +11091,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 153,
           "rePenetrationPct": 16.1,
-          "annualCo2AvoidedWanT": 762.8,
+          "annualCo2AvoidedWanT": 717.7,
           "confidence": 77.2
         },
         {
@@ -11104,7 +11104,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 78,
           "rePenetrationPct": 15.7,
-          "annualCo2AvoidedWanT": 426.9,
+          "annualCo2AvoidedWanT": 401.7,
           "confidence": 78.4
         },
         {
@@ -11117,7 +11117,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 27,
           "rePenetrationPct": 14.8,
-          "annualCo2AvoidedWanT": 284.7,
+          "annualCo2AvoidedWanT": 267.8,
           "confidence": 76.6
         },
         {
@@ -11130,7 +11130,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 29.9,
-          "annualCo2AvoidedWanT": 614.3,
+          "annualCo2AvoidedWanT": 578.0,
           "confidence": 79.0
         },
         {
@@ -11143,7 +11143,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 36.0,
-          "annualCo2AvoidedWanT": 704.4,
+          "annualCo2AvoidedWanT": 662.7,
           "confidence": 76.6
         },
         {
@@ -11156,7 +11156,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 1049,
           "rePenetrationPct": 53.0,
-          "annualCo2AvoidedWanT": 756.1,
+          "annualCo2AvoidedWanT": 711.4,
           "confidence": 78.4
         },
         {
@@ -11169,7 +11169,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 600,
           "rePenetrationPct": 49.4,
-          "annualCo2AvoidedWanT": 639.1,
+          "annualCo2AvoidedWanT": 601.4,
           "confidence": 78.4
         },
         {
@@ -11182,7 +11182,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 33.0,
-          "annualCo2AvoidedWanT": 459.0,
+          "annualCo2AvoidedWanT": 431.9,
           "confidence": 77.2
         },
         {
@@ -11195,7 +11195,7 @@
           "dominantRisk": "safe",
           "supplyDemandGap": 0,
           "rePenetrationPct": 47.0,
-          "annualCo2AvoidedWanT": 576.9,
+          "annualCo2AvoidedWanT": 542.8,
           "confidence": 78.4
         },
         {
@@ -11208,7 +11208,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 40.6,
-          "annualCo2AvoidedWanT": 417.3,
+          "annualCo2AvoidedWanT": 392.6,
           "confidence": 79.0
         },
         {
@@ -11221,7 +11221,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 28.2,
-          "annualCo2AvoidedWanT": 439.1,
+          "annualCo2AvoidedWanT": 413.2,
           "confidence": 77.8
         },
         {
@@ -11234,7 +11234,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 34.7,
-          "annualCo2AvoidedWanT": 471.3,
+          "annualCo2AvoidedWanT": 443.4,
           "confidence": 79.0
         },
         {
@@ -11247,7 +11247,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 26.8,
-          "annualCo2AvoidedWanT": 328.4,
+          "annualCo2AvoidedWanT": 309.0,
           "confidence": 78.4
         },
         {
@@ -11260,7 +11260,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 16.0,
-          "annualCo2AvoidedWanT": 175.0,
+          "annualCo2AvoidedWanT": 164.6,
           "confidence": 77.2
         },
         {
@@ -11273,7 +11273,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 30.2,
-          "annualCo2AvoidedWanT": 210.2,
+          "annualCo2AvoidedWanT": 197.8,
           "confidence": 76.6
         },
         {
@@ -11286,7 +11286,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 21.0,
-          "annualCo2AvoidedWanT": 118.2,
+          "annualCo2AvoidedWanT": 111.2,
           "confidence": 76.6
         },
         {
@@ -11299,7 +11299,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 16.5,
-          "annualCo2AvoidedWanT": 803.9,
+          "annualCo2AvoidedWanT": 756.4,
           "confidence": 75.3
         },
         {
@@ -11312,7 +11312,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 16.1,
-          "annualCo2AvoidedWanT": 450.2,
+          "annualCo2AvoidedWanT": 423.6,
           "confidence": 76.5
         },
         {
@@ -11325,7 +11325,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 15.2,
-          "annualCo2AvoidedWanT": 300.9,
+          "annualCo2AvoidedWanT": 283.1,
           "confidence": 74.7
         },
         {
@@ -11338,7 +11338,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 30.6,
-          "annualCo2AvoidedWanT": 647.2,
+          "annualCo2AvoidedWanT": 608.9,
           "confidence": 77.1
         },
         {
@@ -11351,7 +11351,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 37.0,
-          "annualCo2AvoidedWanT": 745.6,
+          "annualCo2AvoidedWanT": 701.6,
           "confidence": 74.7
         },
         {
@@ -11364,7 +11364,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 961,
           "rePenetrationPct": 54.4,
-          "annualCo2AvoidedWanT": 799.2,
+          "annualCo2AvoidedWanT": 752.0,
           "confidence": 76.5
         },
         {
@@ -11377,7 +11377,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 643,
           "rePenetrationPct": 50.8,
-          "annualCo2AvoidedWanT": 676.2,
+          "annualCo2AvoidedWanT": 636.2,
           "confidence": 76.5
         },
         {
@@ -11390,7 +11390,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 33.9,
-          "annualCo2AvoidedWanT": 485.4,
+          "annualCo2AvoidedWanT": 456.8,
           "confidence": 75.3
         },
         {
@@ -11403,7 +11403,7 @@
           "dominantRisk": "safe",
           "supplyDemandGap": 0,
           "rePenetrationPct": 48.6,
-          "annualCo2AvoidedWanT": 613.5,
+          "annualCo2AvoidedWanT": 577.3,
           "confidence": 76.5
         },
         {
@@ -11416,7 +11416,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 41.6,
-          "annualCo2AvoidedWanT": 440.6,
+          "annualCo2AvoidedWanT": 414.5,
           "confidence": 77.1
         },
         {
@@ -11429,7 +11429,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 29.0,
-          "annualCo2AvoidedWanT": 465.6,
+          "annualCo2AvoidedWanT": 438.1,
           "confidence": 75.9
         },
         {
@@ -11442,7 +11442,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 35.7,
-          "annualCo2AvoidedWanT": 500.1,
+          "annualCo2AvoidedWanT": 470.6,
           "confidence": 77.1
         },
         {
@@ -11455,7 +11455,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 27.7,
-          "annualCo2AvoidedWanT": 349.4,
+          "annualCo2AvoidedWanT": 328.8,
           "confidence": 76.5
         },
         {
@@ -11468,7 +11468,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 16.5,
-          "annualCo2AvoidedWanT": 186.0,
+          "annualCo2AvoidedWanT": 175.0,
           "confidence": 75.3
         },
         {
@@ -11481,7 +11481,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 31.2,
-          "annualCo2AvoidedWanT": 223.5,
+          "annualCo2AvoidedWanT": 210.3,
           "confidence": 74.7
         },
         {
@@ -11494,7 +11494,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 21.5,
-          "annualCo2AvoidedWanT": 124.7,
+          "annualCo2AvoidedWanT": 117.4,
           "confidence": 74.7
         }
       ],
@@ -11502,61 +11502,61 @@
         "2026": {
           "avgRiskScore": 64.2,
           "highRiskCount": 10,
-          "totalCo2AvoidedWanT": 4153.2,
+          "totalCo2AvoidedWanT": 3907.7,
           "avgRePenetrationPct": 22.9
         },
         "2027": {
           "avgRiskScore": 64.3,
           "highRiskCount": 10,
-          "totalCo2AvoidedWanT": 4520.0,
+          "totalCo2AvoidedWanT": 4252.9,
           "avgRePenetrationPct": 24.0
         },
         "2028": {
           "avgRiskScore": 64.5,
           "highRiskCount": 10,
-          "totalCo2AvoidedWanT": 4900.2,
+          "totalCo2AvoidedWanT": 4610.5,
           "avgRePenetrationPct": 25.0
         },
         "2029": {
           "avgRiskScore": 65.2,
           "highRiskCount": 11,
-          "totalCo2AvoidedWanT": 5293.4,
+          "totalCo2AvoidedWanT": 4980.8,
           "avgRePenetrationPct": 26.0
         },
         "2030": {
           "avgRiskScore": 66.3,
           "highRiskCount": 11,
-          "totalCo2AvoidedWanT": 5697.0,
+          "totalCo2AvoidedWanT": 5360.4,
           "avgRePenetrationPct": 27.0
         },
         "2031": {
           "avgRiskScore": 67.3,
           "highRiskCount": 11,
-          "totalCo2AvoidedWanT": 6110.8,
+          "totalCo2AvoidedWanT": 5749.6,
           "avgRePenetrationPct": 28.0
         },
         "2032": {
           "avgRiskScore": 68.7,
           "highRiskCount": 11,
-          "totalCo2AvoidedWanT": 6530.7,
+          "totalCo2AvoidedWanT": 6144.7,
           "avgRePenetrationPct": 29.0
         },
         "2033": {
           "avgRiskScore": 69.7,
           "highRiskCount": 13,
-          "totalCo2AvoidedWanT": 6955.9,
+          "totalCo2AvoidedWanT": 6544.7,
           "avgRePenetrationPct": 29.9
         },
         "2034": {
           "avgRiskScore": 70.4,
           "highRiskCount": 13,
-          "totalCo2AvoidedWanT": 7383.7,
+          "totalCo2AvoidedWanT": 6947.2,
           "avgRePenetrationPct": 30.8
         },
         "2035": {
           "avgRiskScore": 70.5,
           "highRiskCount": 13,
-          "totalCo2AvoidedWanT": 7812.0,
+          "totalCo2AvoidedWanT": 7350.6,
           "avgRePenetrationPct": 31.6
         }
       }
@@ -11576,7 +11576,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 1030,
           "rePenetrationPct": 12.2,
-          "annualCo2AvoidedWanT": 435.0,
+          "annualCo2AvoidedWanT": 409.3,
           "confidence": 92.4
         },
         {
@@ -11589,7 +11589,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 476,
           "rePenetrationPct": 11.9,
-          "annualCo2AvoidedWanT": 243.0,
+          "annualCo2AvoidedWanT": 228.6,
           "confidence": 93.6
         },
         {
@@ -11602,7 +11602,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 221,
           "rePenetrationPct": 11.0,
-          "annualCo2AvoidedWanT": 159.4,
+          "annualCo2AvoidedWanT": 149.9,
           "confidence": 91.8
         },
         {
@@ -11615,7 +11615,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 23.0,
-          "annualCo2AvoidedWanT": 356.5,
+          "annualCo2AvoidedWanT": 335.4,
           "confidence": 94.2
         },
         {
@@ -11628,7 +11628,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 26.7,
-          "annualCo2AvoidedWanT": 393.9,
+          "annualCo2AvoidedWanT": 370.7,
           "confidence": 91.8
         },
         {
@@ -11641,7 +11641,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 858,
           "rePenetrationPct": 40.6,
-          "annualCo2AvoidedWanT": 436.0,
+          "annualCo2AvoidedWanT": 410.2,
           "confidence": 93.6
         },
         {
@@ -11654,7 +11654,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 614,
           "rePenetrationPct": 37.3,
-          "annualCo2AvoidedWanT": 363.1,
+          "annualCo2AvoidedWanT": 341.6,
           "confidence": 93.6
         },
         {
@@ -11667,7 +11667,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 111,
           "rePenetrationPct": 24.8,
-          "annualCo2AvoidedWanT": 260.3,
+          "annualCo2AvoidedWanT": 245.0,
           "confidence": 92.4
         },
         {
@@ -11680,7 +11680,7 @@
           "dominantRisk": "safe",
           "supplyDemandGap": 0,
           "rePenetrationPct": 33.0,
-          "annualCo2AvoidedWanT": 304.8,
+          "annualCo2AvoidedWanT": 286.8,
           "confidence": 93.6
         },
         {
@@ -11693,7 +11693,7 @@
           "dominantRisk": "safe",
           "supplyDemandGap": 0,
           "rePenetrationPct": 29.8,
-          "annualCo2AvoidedWanT": 231.1,
+          "annualCo2AvoidedWanT": 217.4,
           "confidence": 94.2
         },
         {
@@ -11706,7 +11706,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 116,
           "rePenetrationPct": 21.1,
-          "annualCo2AvoidedWanT": 247.2,
+          "annualCo2AvoidedWanT": 232.6,
           "confidence": 93.0
         },
         {
@@ -11719,7 +11719,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 25.7,
-          "annualCo2AvoidedWanT": 263.0,
+          "annualCo2AvoidedWanT": 247.5,
           "confidence": 94.2
         },
         {
@@ -11732,7 +11732,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 147,
           "rePenetrationPct": 19.7,
-          "annualCo2AvoidedWanT": 181.9,
+          "annualCo2AvoidedWanT": 171.1,
           "confidence": 93.6
         },
         {
@@ -11745,7 +11745,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 11.4,
-          "annualCo2AvoidedWanT": 94.2,
+          "annualCo2AvoidedWanT": 88.6,
           "confidence": 92.4
         },
         {
@@ -11758,7 +11758,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 21.9,
-          "annualCo2AvoidedWanT": 115.1,
+          "annualCo2AvoidedWanT": 108.3,
           "confidence": 91.8
         },
         {
@@ -11771,7 +11771,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 63,
           "rePenetrationPct": 16.2,
-          "annualCo2AvoidedWanT": 68.7,
+          "annualCo2AvoidedWanT": 64.7,
           "confidence": 91.8
         },
         {
@@ -11784,7 +11784,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 1309,
           "rePenetrationPct": 13.2,
-          "annualCo2AvoidedWanT": 492.2,
+          "annualCo2AvoidedWanT": 463.1,
           "confidence": 90.5
         },
         {
@@ -11797,7 +11797,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 651,
           "rePenetrationPct": 12.9,
-          "annualCo2AvoidedWanT": 274.9,
+          "annualCo2AvoidedWanT": 258.7,
           "confidence": 91.7
         },
         {
@@ -11810,7 +11810,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 396,
           "rePenetrationPct": 12.0,
-          "annualCo2AvoidedWanT": 180.4,
+          "annualCo2AvoidedWanT": 169.8,
           "confidence": 89.9
         },
         {
@@ -11823,7 +11823,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 24.9,
-          "annualCo2AvoidedWanT": 401.8,
+          "annualCo2AvoidedWanT": 378.1,
           "confidence": 92.3
         },
         {
@@ -11836,7 +11836,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 29.1,
-          "annualCo2AvoidedWanT": 446.1,
+          "annualCo2AvoidedWanT": 419.7,
           "confidence": 89.9
         },
         {
@@ -11849,7 +11849,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 993,
           "rePenetrationPct": 43.6,
-          "annualCo2AvoidedWanT": 487.4,
+          "annualCo2AvoidedWanT": 458.6,
           "confidence": 91.7
         },
         {
@@ -11862,7 +11862,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 723,
           "rePenetrationPct": 40.2,
-          "annualCo2AvoidedWanT": 407.4,
+          "annualCo2AvoidedWanT": 383.4,
           "confidence": 91.7
         },
         {
@@ -11875,7 +11875,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 216,
           "rePenetrationPct": 26.8,
-          "annualCo2AvoidedWanT": 293.1,
+          "annualCo2AvoidedWanT": 275.7,
           "confidence": 90.5
         },
         {
@@ -11888,7 +11888,7 @@
           "dominantRisk": "safe",
           "supplyDemandGap": 0,
           "rePenetrationPct": 36.3,
-          "annualCo2AvoidedWanT": 349.2,
+          "annualCo2AvoidedWanT": 328.5,
           "confidence": 91.7
         },
         {
@@ -11901,7 +11901,7 @@
           "dominantRisk": "safe",
           "supplyDemandGap": 0,
           "rePenetrationPct": 32.8,
-          "annualCo2AvoidedWanT": 264.2,
+          "annualCo2AvoidedWanT": 248.6,
           "confidence": 92.3
         },
         {
@@ -11914,7 +11914,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 97,
           "rePenetrationPct": 22.7,
-          "annualCo2AvoidedWanT": 277.6,
+          "annualCo2AvoidedWanT": 261.2,
           "confidence": 91.1
         },
         {
@@ -11927,7 +11927,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 0,
           "rePenetrationPct": 27.7,
-          "annualCo2AvoidedWanT": 295.4,
+          "annualCo2AvoidedWanT": 278.0,
           "confidence": 92.3
         },
         {
@@ -11940,7 +11940,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 162,
           "rePenetrationPct": 21.3,
-          "annualCo2AvoidedWanT": 204.5,
+          "annualCo2AvoidedWanT": 192.4,
           "confidence": 91.7
         },
         {
@@ -11953,7 +11953,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 12.5,
-          "annualCo2AvoidedWanT": 107.2,
+          "annualCo2AvoidedWanT": 100.9,
           "confidence": 90.5
         },
         {
@@ -11966,7 +11966,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 23.9,
-          "annualCo2AvoidedWanT": 130.3,
+          "annualCo2AvoidedWanT": 122.6,
           "confidence": 89.9
         },
         {
@@ -11979,7 +11979,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 95,
           "rePenetrationPct": 17.4,
-          "annualCo2AvoidedWanT": 77.1,
+          "annualCo2AvoidedWanT": 72.5,
           "confidence": 89.9
         },
         {
@@ -11992,7 +11992,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 1600,
           "rePenetrationPct": 14.3,
-          "annualCo2AvoidedWanT": 552.4,
+          "annualCo2AvoidedWanT": 519.8,
           "confidence": 88.6
         },
         {
@@ -12005,7 +12005,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 835,
           "rePenetrationPct": 14.0,
-          "annualCo2AvoidedWanT": 309.4,
+          "annualCo2AvoidedWanT": 291.1,
           "confidence": 89.8
         },
         {
@@ -12018,7 +12018,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 537,
           "rePenetrationPct": 13.0,
-          "annualCo2AvoidedWanT": 203.4,
+          "annualCo2AvoidedWanT": 191.4,
           "confidence": 88.0
         },
         {
@@ -12031,7 +12031,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 132,
           "rePenetrationPct": 26.9,
-          "annualCo2AvoidedWanT": 450.8,
+          "annualCo2AvoidedWanT": 424.2,
           "confidence": 90.4
         },
         {
@@ -12044,7 +12044,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 105,
           "rePenetrationPct": 31.5,
-          "annualCo2AvoidedWanT": 502.6,
+          "annualCo2AvoidedWanT": 472.9,
           "confidence": 88.0
         },
         {
@@ -12057,7 +12057,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 1213,
           "rePenetrationPct": 46.7,
-          "annualCo2AvoidedWanT": 542.9,
+          "annualCo2AvoidedWanT": 510.8,
           "confidence": 89.8
         },
         {
@@ -12070,7 +12070,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 840,
           "rePenetrationPct": 43.2,
-          "annualCo2AvoidedWanT": 455.6,
+          "annualCo2AvoidedWanT": 428.7,
           "confidence": 89.8
         },
         {
@@ -12083,7 +12083,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 409,
           "rePenetrationPct": 29.0,
-          "annualCo2AvoidedWanT": 328.6,
+          "annualCo2AvoidedWanT": 309.2,
           "confidence": 88.6
         },
         {
@@ -12096,7 +12096,7 @@
           "dominantRisk": "safe",
           "supplyDemandGap": 0,
           "rePenetrationPct": 39.8,
-          "annualCo2AvoidedWanT": 398.1,
+          "annualCo2AvoidedWanT": 374.6,
           "confidence": 89.8
         },
         {
@@ -12109,7 +12109,7 @@
           "dominantRisk": "safe",
           "supplyDemandGap": 0,
           "rePenetrationPct": 35.8,
-          "annualCo2AvoidedWanT": 300.2,
+          "annualCo2AvoidedWanT": 282.5,
           "confidence": 90.4
         },
         {
@@ -12122,7 +12122,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 263,
           "rePenetrationPct": 24.5,
-          "annualCo2AvoidedWanT": 310.6,
+          "annualCo2AvoidedWanT": 292.2,
           "confidence": 89.2
         },
         {
@@ -12135,7 +12135,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 147,
           "rePenetrationPct": 29.9,
-          "annualCo2AvoidedWanT": 330.7,
+          "annualCo2AvoidedWanT": 311.1,
           "confidence": 90.4
         },
         {
@@ -12148,7 +12148,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 179,
           "rePenetrationPct": 22.9,
-          "annualCo2AvoidedWanT": 228.7,
+          "annualCo2AvoidedWanT": 215.2,
           "confidence": 89.8
         },
         {
@@ -12161,7 +12161,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 135,
           "rePenetrationPct": 13.6,
-          "annualCo2AvoidedWanT": 121.4,
+          "annualCo2AvoidedWanT": 114.3,
           "confidence": 88.6
         },
         {
@@ -12174,7 +12174,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 25.9,
-          "annualCo2AvoidedWanT": 146.8,
+          "annualCo2AvoidedWanT": 138.1,
           "confidence": 88.0
         },
         {
@@ -12187,7 +12187,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 73,
           "rePenetrationPct": 18.7,
-          "annualCo2AvoidedWanT": 85.9,
+          "annualCo2AvoidedWanT": 80.8,
           "confidence": 88.0
         },
         {
@@ -12200,7 +12200,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 1902,
           "rePenetrationPct": 15.4,
-          "annualCo2AvoidedWanT": 617.7,
+          "annualCo2AvoidedWanT": 581.2,
           "confidence": 86.7
         },
         {
@@ -12213,7 +12213,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 1028,
           "rePenetrationPct": 15.0,
-          "annualCo2AvoidedWanT": 345.1,
+          "annualCo2AvoidedWanT": 324.7,
           "confidence": 87.9
         },
         {
@@ -12226,7 +12226,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 686,
           "rePenetrationPct": 14.0,
-          "annualCo2AvoidedWanT": 228.3,
+          "annualCo2AvoidedWanT": 214.8,
           "confidence": 86.1
         },
         {
@@ -12239,7 +12239,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 307,
           "rePenetrationPct": 28.9,
-          "annualCo2AvoidedWanT": 502.8,
+          "annualCo2AvoidedWanT": 473.1,
           "confidence": 88.5
         },
         {
@@ -12252,7 +12252,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 346,
           "rePenetrationPct": 34.0,
-          "annualCo2AvoidedWanT": 563.2,
+          "annualCo2AvoidedWanT": 529.9,
           "confidence": 86.1
         },
         {
@@ -12265,7 +12265,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 1271,
           "rePenetrationPct": 50.0,
-          "annualCo2AvoidedWanT": 602.8,
+          "annualCo2AvoidedWanT": 567.2,
           "confidence": 87.9
         },
         {
@@ -12278,7 +12278,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 963,
           "rePenetrationPct": 46.4,
-          "annualCo2AvoidedWanT": 507.6,
+          "annualCo2AvoidedWanT": 477.6,
           "confidence": 87.9
         },
         {
@@ -12291,7 +12291,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 537,
           "rePenetrationPct": 31.1,
-          "annualCo2AvoidedWanT": 366.6,
+          "annualCo2AvoidedWanT": 345.0,
           "confidence": 86.7
         },
         {
@@ -12304,7 +12304,7 @@
           "dominantRisk": "safe",
           "supplyDemandGap": 0,
           "rePenetrationPct": 43.5,
-          "annualCo2AvoidedWanT": 451.7,
+          "annualCo2AvoidedWanT": 425.0,
           "confidence": 87.9
         },
         {
@@ -12317,7 +12317,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 0,
           "rePenetrationPct": 38.7,
-          "annualCo2AvoidedWanT": 336.1,
+          "annualCo2AvoidedWanT": 316.3,
           "confidence": 88.5
         },
         {
@@ -12330,7 +12330,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 450,
           "rePenetrationPct": 26.3,
-          "annualCo2AvoidedWanT": 346.2,
+          "annualCo2AvoidedWanT": 325.7,
           "confidence": 87.3
         },
         {
@@ -12343,7 +12343,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 346,
           "rePenetrationPct": 32.1,
-          "annualCo2AvoidedWanT": 368.8,
+          "annualCo2AvoidedWanT": 347.0,
           "confidence": 88.5
         },
         {
@@ -12356,7 +12356,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 0,
           "rePenetrationPct": 24.6,
-          "annualCo2AvoidedWanT": 254.8,
+          "annualCo2AvoidedWanT": 239.7,
           "confidence": 87.9
         },
         {
@@ -12369,7 +12369,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 325,
           "rePenetrationPct": 14.8,
-          "annualCo2AvoidedWanT": 136.9,
+          "annualCo2AvoidedWanT": 128.8,
           "confidence": 86.7
         },
         {
@@ -12382,7 +12382,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 28.0,
-          "annualCo2AvoidedWanT": 164.6,
+          "annualCo2AvoidedWanT": 154.9,
           "confidence": 86.1
         },
         {
@@ -12395,7 +12395,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 116,
           "rePenetrationPct": 20.0,
-          "annualCo2AvoidedWanT": 95.5,
+          "annualCo2AvoidedWanT": 89.8,
           "confidence": 86.1
         },
         {
@@ -12408,7 +12408,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 2212,
           "rePenetrationPct": 16.5,
-          "annualCo2AvoidedWanT": 686.7,
+          "annualCo2AvoidedWanT": 646.1,
           "confidence": 84.8
         },
         {
@@ -12421,7 +12421,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 1229,
           "rePenetrationPct": 16.1,
-          "annualCo2AvoidedWanT": 383.4,
+          "annualCo2AvoidedWanT": 360.8,
           "confidence": 86.0
         },
         {
@@ -12434,7 +12434,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 842,
           "rePenetrationPct": 15.1,
-          "annualCo2AvoidedWanT": 254.6,
+          "annualCo2AvoidedWanT": 239.6,
           "confidence": 84.2
         },
         {
@@ -12447,7 +12447,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 490,
           "rePenetrationPct": 31.0,
-          "annualCo2AvoidedWanT": 558.1,
+          "annualCo2AvoidedWanT": 525.2,
           "confidence": 86.6
         },
         {
@@ -12460,7 +12460,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 604,
           "rePenetrationPct": 36.6,
-          "annualCo2AvoidedWanT": 628.1,
+          "annualCo2AvoidedWanT": 590.9,
           "confidence": 84.2
         },
         {
@@ -12473,7 +12473,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 1427,
           "rePenetrationPct": 53.4,
-          "annualCo2AvoidedWanT": 667.3,
+          "annualCo2AvoidedWanT": 627.8,
           "confidence": 86.0
         },
         {
@@ -12486,7 +12486,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 1094,
           "rePenetrationPct": 49.7,
-          "annualCo2AvoidedWanT": 563.5,
+          "annualCo2AvoidedWanT": 530.2,
           "confidence": 86.0
         },
         {
@@ -12499,7 +12499,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 665,
           "rePenetrationPct": 33.3,
-          "annualCo2AvoidedWanT": 407.2,
+          "annualCo2AvoidedWanT": 383.1,
           "confidence": 84.8
         },
         {
@@ -12512,7 +12512,7 @@
           "dominantRisk": "safe",
           "supplyDemandGap": 0,
           "rePenetrationPct": 47.4,
-          "annualCo2AvoidedWanT": 510.1,
+          "annualCo2AvoidedWanT": 480.0,
           "confidence": 86.0
         },
         {
@@ -12525,7 +12525,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 214,
           "rePenetrationPct": 41.5,
-          "annualCo2AvoidedWanT": 373.6,
+          "annualCo2AvoidedWanT": 351.5,
           "confidence": 86.6
         },
         {
@@ -12538,7 +12538,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 658,
           "rePenetrationPct": 28.1,
-          "annualCo2AvoidedWanT": 384.4,
+          "annualCo2AvoidedWanT": 361.7,
           "confidence": 85.4
         },
         {
@@ -12551,7 +12551,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 492,
           "rePenetrationPct": 34.4,
-          "annualCo2AvoidedWanT": 409.7,
+          "annualCo2AvoidedWanT": 385.5,
           "confidence": 86.6
         },
         {
@@ -12564,7 +12564,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 79,
           "rePenetrationPct": 26.3,
-          "annualCo2AvoidedWanT": 282.9,
+          "annualCo2AvoidedWanT": 266.2,
           "confidence": 86.0
         },
         {
@@ -12577,7 +12577,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 450,
           "rePenetrationPct": 16.0,
-          "annualCo2AvoidedWanT": 153.5,
+          "annualCo2AvoidedWanT": 144.4,
           "confidence": 84.8
         },
         {
@@ -12590,7 +12590,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 30.1,
-          "annualCo2AvoidedWanT": 183.9,
+          "annualCo2AvoidedWanT": 173.0,
           "confidence": 84.2
         },
         {
@@ -12603,7 +12603,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 151,
           "rePenetrationPct": 21.4,
-          "annualCo2AvoidedWanT": 105.7,
+          "annualCo2AvoidedWanT": 99.4,
           "confidence": 84.2
         },
         {
@@ -12616,7 +12616,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 2529,
           "rePenetrationPct": 17.6,
-          "annualCo2AvoidedWanT": 757.3,
+          "annualCo2AvoidedWanT": 712.6,
           "confidence": 82.9
         },
         {
@@ -12629,7 +12629,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 1436,
           "rePenetrationPct": 17.2,
-          "annualCo2AvoidedWanT": 423.7,
+          "annualCo2AvoidedWanT": 398.7,
           "confidence": 84.1
         },
         {
@@ -12642,7 +12642,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 1004,
           "rePenetrationPct": 16.1,
-          "annualCo2AvoidedWanT": 281.9,
+          "annualCo2AvoidedWanT": 265.2,
           "confidence": 82.3
         },
         {
@@ -12655,7 +12655,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 665,
           "rePenetrationPct": 33.1,
-          "annualCo2AvoidedWanT": 616.9,
+          "annualCo2AvoidedWanT": 580.5,
           "confidence": 84.7
         },
         {
@@ -12668,7 +12668,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 802,
           "rePenetrationPct": 39.3,
-          "annualCo2AvoidedWanT": 697.2,
+          "annualCo2AvoidedWanT": 656.0,
           "confidence": 82.3
         },
         {
@@ -12681,7 +12681,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 1590,
           "rePenetrationPct": 56.9,
-          "annualCo2AvoidedWanT": 736.0,
+          "annualCo2AvoidedWanT": 692.5,
           "confidence": 84.1
         },
         {
@@ -12694,7 +12694,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 1230,
           "rePenetrationPct": 53.1,
-          "annualCo2AvoidedWanT": 623.3,
+          "annualCo2AvoidedWanT": 586.4,
           "confidence": 84.1
         },
         {
@@ -12707,7 +12707,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 799,
           "rePenetrationPct": 35.6,
-          "annualCo2AvoidedWanT": 450.5,
+          "annualCo2AvoidedWanT": 423.8,
           "confidence": 82.9
         },
         {
@@ -12720,7 +12720,7 @@
           "dominantRisk": "safe",
           "supplyDemandGap": 0,
           "rePenetrationPct": 51.5,
-          "annualCo2AvoidedWanT": 573.3,
+          "annualCo2AvoidedWanT": 539.5,
           "confidence": 84.1
         },
         {
@@ -12733,7 +12733,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 409,
           "rePenetrationPct": 44.3,
-          "annualCo2AvoidedWanT": 413.4,
+          "annualCo2AvoidedWanT": 388.9,
           "confidence": 84.7
         },
         {
@@ -12746,7 +12746,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 900,
           "rePenetrationPct": 30.1,
-          "annualCo2AvoidedWanT": 425.3,
+          "annualCo2AvoidedWanT": 400.1,
           "confidence": 83.5
         },
         {
@@ -12759,7 +12759,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 517,
           "rePenetrationPct": 36.7,
-          "annualCo2AvoidedWanT": 452.6,
+          "annualCo2AvoidedWanT": 425.9,
           "confidence": 84.7
         },
         {
@@ -12772,7 +12772,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 183,
           "rePenetrationPct": 28.1,
-          "annualCo2AvoidedWanT": 313.0,
+          "annualCo2AvoidedWanT": 294.5,
           "confidence": 84.1
         },
         {
@@ -12785,7 +12785,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 582,
           "rePenetrationPct": 17.2,
-          "annualCo2AvoidedWanT": 171.1,
+          "annualCo2AvoidedWanT": 160.9,
           "confidence": 82.9
         },
         {
@@ -12798,7 +12798,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 2,
           "rePenetrationPct": 32.3,
-          "annualCo2AvoidedWanT": 204.5,
+          "annualCo2AvoidedWanT": 192.4,
           "confidence": 82.3
         },
         {
@@ -12811,7 +12811,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 177,
           "rePenetrationPct": 22.8,
-          "annualCo2AvoidedWanT": 116.6,
+          "annualCo2AvoidedWanT": 109.7,
           "confidence": 82.3
         },
         {
@@ -12824,7 +12824,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 2851,
           "rePenetrationPct": 18.7,
-          "annualCo2AvoidedWanT": 832.1,
+          "annualCo2AvoidedWanT": 782.9,
           "confidence": 81.0
         },
         {
@@ -12837,7 +12837,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 1649,
           "rePenetrationPct": 18.3,
-          "annualCo2AvoidedWanT": 465.9,
+          "annualCo2AvoidedWanT": 438.4,
           "confidence": 82.2
         },
         {
@@ -12850,7 +12850,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 1171,
           "rePenetrationPct": 17.2,
-          "annualCo2AvoidedWanT": 310.8,
+          "annualCo2AvoidedWanT": 292.5,
           "confidence": 80.4
         },
         {
@@ -12863,7 +12863,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 802,
           "rePenetrationPct": 35.2,
-          "annualCo2AvoidedWanT": 679.0,
+          "annualCo2AvoidedWanT": 638.9,
           "confidence": 82.8
         },
         {
@@ -12876,7 +12876,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 987,
           "rePenetrationPct": 41.9,
-          "annualCo2AvoidedWanT": 770.3,
+          "annualCo2AvoidedWanT": 724.8,
           "confidence": 80.4
         },
         {
@@ -12889,7 +12889,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 1761,
           "rePenetrationPct": 60.5,
-          "annualCo2AvoidedWanT": 809.1,
+          "annualCo2AvoidedWanT": 761.3,
           "confidence": 82.2
         },
         {
@@ -12902,7 +12902,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 1371,
           "rePenetrationPct": 56.6,
-          "annualCo2AvoidedWanT": 686.7,
+          "annualCo2AvoidedWanT": 646.1,
           "confidence": 82.2
         },
         {
@@ -12915,7 +12915,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 939,
           "rePenetrationPct": 38.0,
-          "annualCo2AvoidedWanT": 496.3,
+          "annualCo2AvoidedWanT": 467.0,
           "confidence": 81.0
         },
         {
@@ -12928,7 +12928,7 @@
           "dominantRisk": "safe",
           "supplyDemandGap": 0,
           "rePenetrationPct": 55.7,
-          "annualCo2AvoidedWanT": 641.3,
+          "annualCo2AvoidedWanT": 603.4,
           "confidence": 82.2
         },
         {
@@ -12941,7 +12941,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 621,
           "rePenetrationPct": 47.1,
-          "annualCo2AvoidedWanT": 454.1,
+          "annualCo2AvoidedWanT": 427.3,
           "confidence": 82.8
         },
         {
@@ -12954,7 +12954,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 1144,
           "rePenetrationPct": 32.0,
-          "annualCo2AvoidedWanT": 468.6,
+          "annualCo2AvoidedWanT": 440.9,
           "confidence": 81.6
         },
         {
@@ -12967,7 +12967,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 490,
           "rePenetrationPct": 39.0,
-          "annualCo2AvoidedWanT": 498.1,
+          "annualCo2AvoidedWanT": 468.7,
           "confidence": 82.8
         },
         {
@@ -12980,7 +12980,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 296,
           "rePenetrationPct": 30.0,
-          "annualCo2AvoidedWanT": 345.0,
+          "annualCo2AvoidedWanT": 324.6,
           "confidence": 82.2
         },
         {
@@ -12993,7 +12993,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 722,
           "rePenetrationPct": 18.4,
-          "annualCo2AvoidedWanT": 189.4,
+          "annualCo2AvoidedWanT": 178.2,
           "confidence": 81.0
         },
         {
@@ -13006,7 +13006,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 201,
           "rePenetrationPct": 34.6,
-          "annualCo2AvoidedWanT": 226.4,
+          "annualCo2AvoidedWanT": 213.0,
           "confidence": 80.4
         },
         {
@@ -13019,7 +13019,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 191,
           "rePenetrationPct": 24.2,
-          "annualCo2AvoidedWanT": 128.2,
+          "annualCo2AvoidedWanT": 120.6,
           "confidence": 80.4
         },
         {
@@ -13032,7 +13032,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 3176,
           "rePenetrationPct": 19.8,
-          "annualCo2AvoidedWanT": 909.8,
+          "annualCo2AvoidedWanT": 856.0,
           "confidence": 79.1
         },
         {
@@ -13045,7 +13045,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 1866,
           "rePenetrationPct": 19.4,
-          "annualCo2AvoidedWanT": 510.4,
+          "annualCo2AvoidedWanT": 480.2,
           "confidence": 80.3
         },
         {
@@ -13058,7 +13058,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 1343,
           "rePenetrationPct": 18.3,
-          "annualCo2AvoidedWanT": 341.0,
+          "annualCo2AvoidedWanT": 320.9,
           "confidence": 78.5
         },
         {
@@ -13071,7 +13071,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 942,
           "rePenetrationPct": 37.4,
-          "annualCo2AvoidedWanT": 744.3,
+          "annualCo2AvoidedWanT": 700.3,
           "confidence": 80.9
         },
         {
@@ -13084,7 +13084,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 1178,
           "rePenetrationPct": 44.7,
-          "annualCo2AvoidedWanT": 847.0,
+          "annualCo2AvoidedWanT": 797.0,
           "confidence": 78.5
         },
         {
@@ -13097,7 +13097,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 1938,
           "rePenetrationPct": 64.1,
-          "annualCo2AvoidedWanT": 886.3,
+          "annualCo2AvoidedWanT": 833.9,
           "confidence": 80.3
         },
         {
@@ -13110,7 +13110,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 1518,
           "rePenetrationPct": 60.1,
-          "annualCo2AvoidedWanT": 753.6,
+          "annualCo2AvoidedWanT": 709.1,
           "confidence": 80.3
         },
         {
@@ -13123,7 +13123,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 1084,
           "rePenetrationPct": 40.4,
-          "annualCo2AvoidedWanT": 544.7,
+          "annualCo2AvoidedWanT": 512.5,
           "confidence": 79.1
         },
         {
@@ -13136,7 +13136,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 285,
           "rePenetrationPct": 60.0,
-          "annualCo2AvoidedWanT": 713.8,
+          "annualCo2AvoidedWanT": 671.6,
           "confidence": 80.3
         },
         {
@@ -13149,7 +13149,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 851,
           "rePenetrationPct": 49.9,
-          "annualCo2AvoidedWanT": 497.0,
+          "annualCo2AvoidedWanT": 467.6,
           "confidence": 80.9
         },
         {
@@ -13162,7 +13162,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 1353,
           "rePenetrationPct": 34.1,
-          "annualCo2AvoidedWanT": 514.4,
+          "annualCo2AvoidedWanT": 484.0,
           "confidence": 79.7
         },
         {
@@ -13175,7 +13175,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 473,
           "rePenetrationPct": 41.5,
-          "annualCo2AvoidedWanT": 546.3,
+          "annualCo2AvoidedWanT": 514.0,
           "confidence": 80.9
         },
         {
@@ -13188,7 +13188,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 391,
           "rePenetrationPct": 31.9,
-          "annualCo2AvoidedWanT": 379.0,
+          "annualCo2AvoidedWanT": 356.6,
           "confidence": 80.3
         },
         {
@@ -13201,7 +13201,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 867,
           "rePenetrationPct": 19.7,
-          "annualCo2AvoidedWanT": 208.8,
+          "annualCo2AvoidedWanT": 196.4,
           "confidence": 79.1
         },
         {
@@ -13214,7 +13214,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 297,
           "rePenetrationPct": 37.0,
-          "annualCo2AvoidedWanT": 249.6,
+          "annualCo2AvoidedWanT": 234.9,
           "confidence": 78.5
         },
         {
@@ -13227,7 +13227,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 192,
           "rePenetrationPct": 25.7,
-          "annualCo2AvoidedWanT": 140.4,
+          "annualCo2AvoidedWanT": 132.1,
           "confidence": 78.5
         },
         {
@@ -13240,7 +13240,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 3500,
           "rePenetrationPct": 20.9,
-          "annualCo2AvoidedWanT": 989.6,
+          "annualCo2AvoidedWanT": 931.1,
           "confidence": 77.2
         },
         {
@@ -13253,7 +13253,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 2085,
           "rePenetrationPct": 20.5,
-          "annualCo2AvoidedWanT": 556.9,
+          "annualCo2AvoidedWanT": 524.0,
           "confidence": 78.4
         },
         {
@@ -13266,7 +13266,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 1518,
           "rePenetrationPct": 19.4,
-          "annualCo2AvoidedWanT": 372.1,
+          "annualCo2AvoidedWanT": 350.1,
           "confidence": 76.6
         },
         {
@@ -13279,7 +13279,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 1082,
           "rePenetrationPct": 39.5,
-          "annualCo2AvoidedWanT": 812.5,
+          "annualCo2AvoidedWanT": 764.5,
           "confidence": 79.0
         },
         {
@@ -13292,7 +13292,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 1375,
           "rePenetrationPct": 47.4,
-          "annualCo2AvoidedWanT": 927.3,
+          "annualCo2AvoidedWanT": 872.5,
           "confidence": 76.6
         },
         {
@@ -13305,7 +13305,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 2122,
           "rePenetrationPct": 67.9,
-          "annualCo2AvoidedWanT": 967.2,
+          "annualCo2AvoidedWanT": 910.0,
           "confidence": 78.4
         },
         {
@@ -13318,7 +13318,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 1668,
           "rePenetrationPct": 63.7,
-          "annualCo2AvoidedWanT": 823.9,
+          "annualCo2AvoidedWanT": 775.2,
           "confidence": 78.4
         },
         {
@@ -13331,7 +13331,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 1234,
           "rePenetrationPct": 42.8,
-          "annualCo2AvoidedWanT": 595.3,
+          "annualCo2AvoidedWanT": 560.1,
           "confidence": 77.2
         },
         {
@@ -13344,7 +13344,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 875,
           "rePenetrationPct": 64.5,
-          "annualCo2AvoidedWanT": 790.6,
+          "annualCo2AvoidedWanT": 743.9,
           "confidence": 78.4
         },
         {
@@ -13357,7 +13357,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 1096,
           "rePenetrationPct": 52.7,
-          "annualCo2AvoidedWanT": 541.8,
+          "annualCo2AvoidedWanT": 509.8,
           "confidence": 79.0
         },
         {
@@ -13370,7 +13370,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 1528,
           "rePenetrationPct": 36.1,
-          "annualCo2AvoidedWanT": 562.6,
+          "annualCo2AvoidedWanT": 529.3,
           "confidence": 77.8
         },
         {
@@ -13383,7 +13383,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 592,
           "rePenetrationPct": 43.9,
-          "annualCo2AvoidedWanT": 596.9,
+          "annualCo2AvoidedWanT": 561.6,
           "confidence": 79.0
         },
         {
@@ -13396,7 +13396,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 504,
           "rePenetrationPct": 33.8,
-          "annualCo2AvoidedWanT": 414.8,
+          "annualCo2AvoidedWanT": 390.3,
           "confidence": 78.4
         },
         {
@@ -13409,7 +13409,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 1018,
           "rePenetrationPct": 20.9,
-          "annualCo2AvoidedWanT": 229.1,
+          "annualCo2AvoidedWanT": 215.5,
           "confidence": 77.2
         },
         {
@@ -13422,7 +13422,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 413,
           "rePenetrationPct": 39.4,
-          "annualCo2AvoidedWanT": 274.1,
+          "annualCo2AvoidedWanT": 257.9,
           "confidence": 76.6
         },
         {
@@ -13435,7 +13435,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 192,
           "rePenetrationPct": 27.2,
-          "annualCo2AvoidedWanT": 153.1,
+          "annualCo2AvoidedWanT": 144.0,
           "confidence": 76.6
         },
         {
@@ -13448,7 +13448,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 3822,
           "rePenetrationPct": 22.0,
-          "annualCo2AvoidedWanT": 1072.4,
+          "annualCo2AvoidedWanT": 1009.0,
           "confidence": 75.3
         },
         {
@@ -13461,7 +13461,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 2085,
           "rePenetrationPct": 21.6,
-          "annualCo2AvoidedWanT": 603.9,
+          "annualCo2AvoidedWanT": 568.2,
           "confidence": 76.5
         },
         {
@@ -13474,7 +13474,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 1695,
           "rePenetrationPct": 20.4,
-          "annualCo2AvoidedWanT": 404.5,
+          "annualCo2AvoidedWanT": 380.6,
           "confidence": 74.7
         },
         {
@@ -13487,7 +13487,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 1200,
           "rePenetrationPct": 41.7,
-          "annualCo2AvoidedWanT": 883.3,
+          "annualCo2AvoidedWanT": 831.1,
           "confidence": 77.1
         },
         {
@@ -13500,7 +13500,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 1577,
           "rePenetrationPct": 50.2,
-          "annualCo2AvoidedWanT": 1010.9,
+          "annualCo2AvoidedWanT": 951.2,
           "confidence": 74.7
         },
         {
@@ -13513,7 +13513,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 2310,
           "rePenetrationPct": 71.6,
-          "annualCo2AvoidedWanT": 1051.4,
+          "annualCo2AvoidedWanT": 989.2,
           "confidence": 76.5
         },
         {
@@ -13526,7 +13526,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 1823,
           "rePenetrationPct": 67.4,
-          "annualCo2AvoidedWanT": 897.0,
+          "annualCo2AvoidedWanT": 844.0,
           "confidence": 76.5
         },
         {
@@ -13539,7 +13539,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 1386,
           "rePenetrationPct": 45.2,
-          "annualCo2AvoidedWanT": 648.0,
+          "annualCo2AvoidedWanT": 609.7,
           "confidence": 75.3
         },
         {
@@ -13552,7 +13552,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 1379,
           "rePenetrationPct": 68.8,
-          "annualCo2AvoidedWanT": 869.2,
+          "annualCo2AvoidedWanT": 817.8,
           "confidence": 76.5
         },
         {
@@ -13565,7 +13565,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 1354,
           "rePenetrationPct": 55.5,
-          "annualCo2AvoidedWanT": 587.8,
+          "annualCo2AvoidedWanT": 553.0,
           "confidence": 77.1
         },
         {
@@ -13578,7 +13578,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 1584,
           "rePenetrationPct": 38.2,
-          "annualCo2AvoidedWanT": 612.7,
+          "annualCo2AvoidedWanT": 576.5,
           "confidence": 75.9
         },
         {
@@ -13591,7 +13591,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 715,
           "rePenetrationPct": 46.4,
-          "annualCo2AvoidedWanT": 649.7,
+          "annualCo2AvoidedWanT": 611.3,
           "confidence": 77.1
         },
         {
@@ -13604,7 +13604,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 621,
           "rePenetrationPct": 35.8,
-          "annualCo2AvoidedWanT": 452.3,
+          "annualCo2AvoidedWanT": 425.6,
           "confidence": 76.5
         },
         {
@@ -13617,7 +13617,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 1174,
           "rePenetrationPct": 22.2,
-          "annualCo2AvoidedWanT": 250.3,
+          "annualCo2AvoidedWanT": 235.5,
           "confidence": 75.3
         },
         {
@@ -13630,7 +13630,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 537,
           "rePenetrationPct": 41.8,
-          "annualCo2AvoidedWanT": 299.3,
+          "annualCo2AvoidedWanT": 281.6,
           "confidence": 74.7
         },
         {
@@ -13643,7 +13643,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 226,
           "rePenetrationPct": 28.6,
-          "annualCo2AvoidedWanT": 166.3,
+          "annualCo2AvoidedWanT": 156.5,
           "confidence": 74.7
         }
       ],
@@ -13651,61 +13651,61 @@
         "2026": {
           "avgRiskScore": 64.7,
           "highRiskCount": 10,
-          "totalCo2AvoidedWanT": 4153.2,
+          "totalCo2AvoidedWanT": 3907.7,
           "avgRePenetrationPct": 22.9
         },
         "2027": {
           "avgRiskScore": 67.3,
           "highRiskCount": 12,
-          "totalCo2AvoidedWanT": 4688.8,
+          "totalCo2AvoidedWanT": 4411.8,
           "avgRePenetrationPct": 24.8
         },
         "2028": {
           "avgRiskScore": 70.7,
           "highRiskCount": 13,
-          "totalCo2AvoidedWanT": 5268.1,
+          "totalCo2AvoidedWanT": 4956.9,
           "avgRePenetrationPct": 26.9
         },
         "2029": {
           "avgRiskScore": 75.7,
           "highRiskCount": 14,
-          "totalCo2AvoidedWanT": 5888.7,
+          "totalCo2AvoidedWanT": 5540.7,
           "avgRePenetrationPct": 28.9
         },
         "2030": {
           "avgRiskScore": 79.4,
           "highRiskCount": 15,
-          "totalCo2AvoidedWanT": 6552.7,
+          "totalCo2AvoidedWanT": 6165.4,
           "avgRePenetrationPct": 31.1
         },
         "2031": {
           "avgRiskScore": 82.2,
           "highRiskCount": 15,
-          "totalCo2AvoidedWanT": 7256.6,
+          "totalCo2AvoidedWanT": 6827.6,
           "avgRePenetrationPct": 33.2
         },
         "2032": {
           "avgRiskScore": 84.9,
           "highRiskCount": 15,
-          "totalCo2AvoidedWanT": 8001.3,
+          "totalCo2AvoidedWanT": 7528.6,
           "avgRePenetrationPct": 35.5
         },
         "2033": {
           "avgRiskScore": 91.3,
           "highRiskCount": 16,
-          "totalCo2AvoidedWanT": 8786.4,
+          "totalCo2AvoidedWanT": 8267.1,
           "avgRePenetrationPct": 37.8
         },
         "2034": {
           "avgRiskScore": 94.7,
           "highRiskCount": 16,
-          "totalCo2AvoidedWanT": 9607.8,
+          "totalCo2AvoidedWanT": 9039.8,
           "avgRePenetrationPct": 40.0
         },
         "2035": {
           "avgRiskScore": 95.5,
           "highRiskCount": 16,
-          "totalCo2AvoidedWanT": 10459.0,
+          "totalCo2AvoidedWanT": 9840.8,
           "avgRePenetrationPct": 42.3
         }
       }
@@ -13725,7 +13725,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 535,
           "rePenetrationPct": 12.2,
-          "annualCo2AvoidedWanT": 435.0,
+          "annualCo2AvoidedWanT": 409.3,
           "confidence": 92.4
         },
         {
@@ -13738,7 +13738,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 103,
           "rePenetrationPct": 11.9,
-          "annualCo2AvoidedWanT": 243.0,
+          "annualCo2AvoidedWanT": 228.6,
           "confidence": 93.6
         },
         {
@@ -13751,7 +13751,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 0,
           "rePenetrationPct": 11.0,
-          "annualCo2AvoidedWanT": 159.4,
+          "annualCo2AvoidedWanT": 149.9,
           "confidence": 91.8
         },
         {
@@ -13764,7 +13764,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 23.0,
-          "annualCo2AvoidedWanT": 356.5,
+          "annualCo2AvoidedWanT": 335.4,
           "confidence": 94.2
         },
         {
@@ -13777,7 +13777,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 26.7,
-          "annualCo2AvoidedWanT": 393.9,
+          "annualCo2AvoidedWanT": 370.7,
           "confidence": 91.8
         },
         {
@@ -13790,7 +13790,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 762,
           "rePenetrationPct": 40.6,
-          "annualCo2AvoidedWanT": 436.0,
+          "annualCo2AvoidedWanT": 410.2,
           "confidence": 93.6
         },
         {
@@ -13803,7 +13803,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 527,
           "rePenetrationPct": 37.3,
-          "annualCo2AvoidedWanT": 363.1,
+          "annualCo2AvoidedWanT": 341.6,
           "confidence": 93.6
         },
         {
@@ -13816,7 +13816,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 13,
           "rePenetrationPct": 24.8,
-          "annualCo2AvoidedWanT": 260.3,
+          "annualCo2AvoidedWanT": 245.0,
           "confidence": 92.4
         },
         {
@@ -13829,7 +13829,7 @@
           "dominantRisk": "safe",
           "supplyDemandGap": 0,
           "rePenetrationPct": 33.0,
-          "annualCo2AvoidedWanT": 304.8,
+          "annualCo2AvoidedWanT": 286.8,
           "confidence": 93.6
         },
         {
@@ -13842,7 +13842,7 @@
           "dominantRisk": "safe",
           "supplyDemandGap": 0,
           "rePenetrationPct": 29.8,
-          "annualCo2AvoidedWanT": 231.1,
+          "annualCo2AvoidedWanT": 217.4,
           "confidence": 94.2
         },
         {
@@ -13855,7 +13855,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 21.1,
-          "annualCo2AvoidedWanT": 247.2,
+          "annualCo2AvoidedWanT": 232.6,
           "confidence": 93.0
         },
         {
@@ -13868,7 +13868,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 25.7,
-          "annualCo2AvoidedWanT": 263.0,
+          "annualCo2AvoidedWanT": 247.5,
           "confidence": 94.2
         },
         {
@@ -13881,7 +13881,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 19.7,
-          "annualCo2AvoidedWanT": 181.9,
+          "annualCo2AvoidedWanT": 171.1,
           "confidence": 93.6
         },
         {
@@ -13894,7 +13894,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 11.4,
-          "annualCo2AvoidedWanT": 94.2,
+          "annualCo2AvoidedWanT": 88.6,
           "confidence": 92.4
         },
         {
@@ -13907,7 +13907,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 21.9,
-          "annualCo2AvoidedWanT": 115.1,
+          "annualCo2AvoidedWanT": 108.3,
           "confidence": 91.8
         },
         {
@@ -13920,7 +13920,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 16.2,
-          "annualCo2AvoidedWanT": 68.7,
+          "annualCo2AvoidedWanT": 64.7,
           "confidence": 91.8
         },
         {
@@ -13933,7 +13933,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 0,
           "rePenetrationPct": 13.2,
-          "annualCo2AvoidedWanT": 489.5,
+          "annualCo2AvoidedWanT": 460.5,
           "confidence": 90.5
         },
         {
@@ -13946,7 +13946,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 12.8,
-          "annualCo2AvoidedWanT": 273.8,
+          "annualCo2AvoidedWanT": 257.6,
           "confidence": 91.7
         },
         {
@@ -13959,7 +13959,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 11.9,
-          "annualCo2AvoidedWanT": 179.8,
+          "annualCo2AvoidedWanT": 169.2,
           "confidence": 89.9
         },
         {
@@ -13972,7 +13972,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 24.7,
-          "annualCo2AvoidedWanT": 397.5,
+          "annualCo2AvoidedWanT": 374.0,
           "confidence": 92.3
         },
         {
@@ -13985,7 +13985,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 29.0,
-          "annualCo2AvoidedWanT": 444.4,
+          "annualCo2AvoidedWanT": 418.1,
           "confidence": 89.9
         },
         {
@@ -13998,7 +13998,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 777,
           "rePenetrationPct": 43.7,
-          "annualCo2AvoidedWanT": 488.4,
+          "annualCo2AvoidedWanT": 459.6,
           "confidence": 91.7
         },
         {
@@ -14011,7 +14011,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 387,
           "rePenetrationPct": 40.2,
-          "annualCo2AvoidedWanT": 407.8,
+          "annualCo2AvoidedWanT": 383.7,
           "confidence": 91.7
         },
         {
@@ -14024,7 +14024,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 26.8,
-          "annualCo2AvoidedWanT": 292.6,
+          "annualCo2AvoidedWanT": 275.3,
           "confidence": 90.5
         },
         {
@@ -14037,7 +14037,7 @@
           "dominantRisk": "safe",
           "supplyDemandGap": 0,
           "rePenetrationPct": 36.3,
-          "annualCo2AvoidedWanT": 349.2,
+          "annualCo2AvoidedWanT": 328.5,
           "confidence": 91.7
         },
         {
@@ -14050,7 +14050,7 @@
           "dominantRisk": "safe",
           "supplyDemandGap": 0,
           "rePenetrationPct": 32.8,
-          "annualCo2AvoidedWanT": 264.2,
+          "annualCo2AvoidedWanT": 248.6,
           "confidence": 92.3
         },
         {
@@ -14063,7 +14063,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 22.7,
-          "annualCo2AvoidedWanT": 277.7,
+          "annualCo2AvoidedWanT": 261.3,
           "confidence": 91.1
         },
         {
@@ -14076,7 +14076,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 27.8,
-          "annualCo2AvoidedWanT": 295.8,
+          "annualCo2AvoidedWanT": 278.4,
           "confidence": 92.3
         },
         {
@@ -14089,7 +14089,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 21.3,
-          "annualCo2AvoidedWanT": 205.0,
+          "annualCo2AvoidedWanT": 192.9,
           "confidence": 91.7
         },
         {
@@ -14102,7 +14102,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 12.5,
-          "annualCo2AvoidedWanT": 107.4,
+          "annualCo2AvoidedWanT": 101.1,
           "confidence": 90.5
         },
         {
@@ -14115,7 +14115,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 24.0,
-          "annualCo2AvoidedWanT": 130.9,
+          "annualCo2AvoidedWanT": 123.2,
           "confidence": 89.9
         },
         {
@@ -14128,7 +14128,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 17.3,
-          "annualCo2AvoidedWanT": 76.4,
+          "annualCo2AvoidedWanT": 71.9,
           "confidence": 89.9
         },
         {
@@ -14141,7 +14141,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 14.2,
-          "annualCo2AvoidedWanT": 546.9,
+          "annualCo2AvoidedWanT": 514.6,
           "confidence": 88.6
         },
         {
@@ -14154,7 +14154,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 13.8,
-          "annualCo2AvoidedWanT": 305.4,
+          "annualCo2AvoidedWanT": 287.4,
           "confidence": 89.8
         },
         {
@@ -14167,7 +14167,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 12.9,
-          "annualCo2AvoidedWanT": 202.1,
+          "annualCo2AvoidedWanT": 190.1,
           "confidence": 88.0
         },
         {
@@ -14180,7 +14180,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 26.3,
-          "annualCo2AvoidedWanT": 441.3,
+          "annualCo2AvoidedWanT": 415.2,
           "confidence": 90.4
         },
         {
@@ -14193,7 +14193,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 31.3,
-          "annualCo2AvoidedWanT": 499.0,
+          "annualCo2AvoidedWanT": 469.6,
           "confidence": 88.0
         },
         {
@@ -14206,7 +14206,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 791,
           "rePenetrationPct": 46.9,
-          "annualCo2AvoidedWanT": 545.1,
+          "annualCo2AvoidedWanT": 512.9,
           "confidence": 89.8
         },
         {
@@ -14219,7 +14219,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 250,
           "rePenetrationPct": 43.3,
-          "annualCo2AvoidedWanT": 456.3,
+          "annualCo2AvoidedWanT": 429.3,
           "confidence": 89.8
         },
         {
@@ -14232,7 +14232,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 28.9,
-          "annualCo2AvoidedWanT": 327.6,
+          "annualCo2AvoidedWanT": 308.3,
           "confidence": 88.6
         },
         {
@@ -14245,7 +14245,7 @@
           "dominantRisk": "safe",
           "supplyDemandGap": 0,
           "rePenetrationPct": 39.8,
-          "annualCo2AvoidedWanT": 398.1,
+          "annualCo2AvoidedWanT": 374.6,
           "confidence": 89.8
         },
         {
@@ -14258,7 +14258,7 @@
           "dominantRisk": "safe",
           "supplyDemandGap": 0,
           "rePenetrationPct": 35.9,
-          "annualCo2AvoidedWanT": 300.8,
+          "annualCo2AvoidedWanT": 283.0,
           "confidence": 90.4
         },
         {
@@ -14271,7 +14271,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 24.5,
-          "annualCo2AvoidedWanT": 311.0,
+          "annualCo2AvoidedWanT": 292.7,
           "confidence": 89.2
         },
         {
@@ -14284,7 +14284,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 29.9,
-          "annualCo2AvoidedWanT": 331.8,
+          "annualCo2AvoidedWanT": 312.2,
           "confidence": 90.4
         },
         {
@@ -14297,7 +14297,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 23.0,
-          "annualCo2AvoidedWanT": 229.9,
+          "annualCo2AvoidedWanT": 216.3,
           "confidence": 89.8
         },
         {
@@ -14310,7 +14310,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 13.7,
-          "annualCo2AvoidedWanT": 121.9,
+          "annualCo2AvoidedWanT": 114.7,
           "confidence": 88.6
         },
         {
@@ -14323,7 +14323,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 26.1,
-          "annualCo2AvoidedWanT": 148.1,
+          "annualCo2AvoidedWanT": 139.3,
           "confidence": 88.0
         },
         {
@@ -14336,7 +14336,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 18.4,
-          "annualCo2AvoidedWanT": 84.6,
+          "annualCo2AvoidedWanT": 79.6,
           "confidence": 88.0
         },
         {
@@ -14349,7 +14349,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 15.1,
-          "annualCo2AvoidedWanT": 606.3,
+          "annualCo2AvoidedWanT": 570.5,
           "confidence": 86.7
         },
         {
@@ -14362,7 +14362,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 14.7,
-          "annualCo2AvoidedWanT": 338.9,
+          "annualCo2AvoidedWanT": 318.9,
           "confidence": 87.9
         },
         {
@@ -14375,7 +14375,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 13.9,
-          "annualCo2AvoidedWanT": 225.6,
+          "annualCo2AvoidedWanT": 212.2,
           "confidence": 86.1
         },
         {
@@ -14388,7 +14388,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 28.0,
-          "annualCo2AvoidedWanT": 487.7,
+          "annualCo2AvoidedWanT": 458.8,
           "confidence": 88.5
         },
         {
@@ -14401,7 +14401,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 33.7,
-          "annualCo2AvoidedWanT": 558.0,
+          "annualCo2AvoidedWanT": 525.0,
           "confidence": 86.1
         },
         {
@@ -14414,7 +14414,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 569,
           "rePenetrationPct": 50.3,
-          "annualCo2AvoidedWanT": 606.3,
+          "annualCo2AvoidedWanT": 570.5,
           "confidence": 87.9
         },
         {
@@ -14427,7 +14427,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 226,
           "rePenetrationPct": 46.5,
-          "annualCo2AvoidedWanT": 508.8,
+          "annualCo2AvoidedWanT": 478.7,
           "confidence": 87.9
         },
         {
@@ -14440,7 +14440,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 31.0,
-          "annualCo2AvoidedWanT": 365.0,
+          "annualCo2AvoidedWanT": 343.4,
           "confidence": 86.7
         },
         {
@@ -14453,7 +14453,7 @@
           "dominantRisk": "safe",
           "supplyDemandGap": 0,
           "rePenetrationPct": 43.5,
-          "annualCo2AvoidedWanT": 451.7,
+          "annualCo2AvoidedWanT": 425.0,
           "confidence": 87.9
         },
         {
@@ -14466,7 +14466,7 @@
           "dominantRisk": "safe",
           "supplyDemandGap": 0,
           "rePenetrationPct": 39.1,
-          "annualCo2AvoidedWanT": 340.1,
+          "annualCo2AvoidedWanT": 320.0,
           "confidence": 88.5
         },
         {
@@ -14479,7 +14479,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 26.3,
-          "annualCo2AvoidedWanT": 347.1,
+          "annualCo2AvoidedWanT": 326.6,
           "confidence": 87.3
         },
         {
@@ -14492,7 +14492,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 32.3,
-          "annualCo2AvoidedWanT": 371.0,
+          "annualCo2AvoidedWanT": 349.0,
           "confidence": 88.5
         },
         {
@@ -14505,7 +14505,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 24.8,
-          "annualCo2AvoidedWanT": 257.1,
+          "annualCo2AvoidedWanT": 241.9,
           "confidence": 87.9
         },
         {
@@ -14518,7 +14518,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 14.9,
-          "annualCo2AvoidedWanT": 137.6,
+          "annualCo2AvoidedWanT": 129.4,
           "confidence": 86.7
         },
         {
@@ -14531,7 +14531,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 28.3,
-          "annualCo2AvoidedWanT": 166.8,
+          "annualCo2AvoidedWanT": 156.9,
           "confidence": 86.1
         },
         {
@@ -14544,7 +14544,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 19.6,
-          "annualCo2AvoidedWanT": 93.5,
+          "annualCo2AvoidedWanT": 87.9,
           "confidence": 86.1
         },
         {
@@ -14557,7 +14557,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 16.0,
-          "annualCo2AvoidedWanT": 667.2,
+          "annualCo2AvoidedWanT": 627.7,
           "confidence": 84.8
         },
         {
@@ -14570,7 +14570,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 15.7,
-          "annualCo2AvoidedWanT": 373.7,
+          "annualCo2AvoidedWanT": 351.7,
           "confidence": 86.0
         },
         {
@@ -14583,7 +14583,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 14.8,
-          "annualCo2AvoidedWanT": 249.9,
+          "annualCo2AvoidedWanT": 235.1,
           "confidence": 84.2
         },
         {
@@ -14596,7 +14596,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 29.8,
-          "annualCo2AvoidedWanT": 536.9,
+          "annualCo2AvoidedWanT": 505.1,
           "confidence": 86.6
         },
         {
@@ -14609,7 +14609,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 36.2,
-          "annualCo2AvoidedWanT": 621.2,
+          "annualCo2AvoidedWanT": 584.5,
           "confidence": 84.2
         },
         {
@@ -14622,7 +14622,7 @@
           "dominantRisk": "supply",
           "supplyDemandGap": 459,
           "rePenetrationPct": 53.8,
-          "annualCo2AvoidedWanT": 672.2,
+          "annualCo2AvoidedWanT": 632.5,
           "confidence": 86.0
         },
         {
@@ -14635,7 +14635,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 215,
           "rePenetrationPct": 49.9,
-          "annualCo2AvoidedWanT": 565.3,
+          "annualCo2AvoidedWanT": 531.9,
           "confidence": 86.0
         },
         {
@@ -14648,7 +14648,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 33.2,
-          "annualCo2AvoidedWanT": 405.0,
+          "annualCo2AvoidedWanT": 381.1,
           "confidence": 84.8
         },
         {
@@ -14661,7 +14661,7 @@
           "dominantRisk": "safe",
           "supplyDemandGap": 0,
           "rePenetrationPct": 47.4,
-          "annualCo2AvoidedWanT": 510.1,
+          "annualCo2AvoidedWanT": 480.0,
           "confidence": 86.0
         },
         {
@@ -14674,7 +14674,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 42.2,
-          "annualCo2AvoidedWanT": 379.9,
+          "annualCo2AvoidedWanT": 357.5,
           "confidence": 86.6
         },
         {
@@ -14687,7 +14687,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 28.3,
-          "annualCo2AvoidedWanT": 386.2,
+          "annualCo2AvoidedWanT": 363.3,
           "confidence": 85.4
         },
         {
@@ -14700,7 +14700,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 34.6,
-          "annualCo2AvoidedWanT": 412.9,
+          "annualCo2AvoidedWanT": 388.5,
           "confidence": 86.6
         },
         {
@@ -14713,7 +14713,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 26.7,
-          "annualCo2AvoidedWanT": 286.8,
+          "annualCo2AvoidedWanT": 269.8,
           "confidence": 86.0
         },
         {
@@ -14726,7 +14726,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 16.1,
-          "annualCo2AvoidedWanT": 154.6,
+          "annualCo2AvoidedWanT": 145.4,
           "confidence": 84.8
         },
         {
@@ -14739,7 +14739,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 30.6,
-          "annualCo2AvoidedWanT": 187.0,
+          "annualCo2AvoidedWanT": 176.0,
           "confidence": 84.2
         },
         {
@@ -14752,7 +14752,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 20.8,
-          "annualCo2AvoidedWanT": 103.0,
+          "annualCo2AvoidedWanT": 96.9,
           "confidence": 84.2
         },
         {
@@ -14765,7 +14765,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 16.9,
-          "annualCo2AvoidedWanT": 729.3,
+          "annualCo2AvoidedWanT": 686.2,
           "confidence": 82.9
         },
         {
@@ -14778,7 +14778,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 16.6,
-          "annualCo2AvoidedWanT": 410.6,
+          "annualCo2AvoidedWanT": 386.4,
           "confidence": 84.1
         },
         {
@@ -14791,7 +14791,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 15.8,
-          "annualCo2AvoidedWanT": 275.6,
+          "annualCo2AvoidedWanT": 259.3,
           "confidence": 82.3
         },
         {
@@ -14804,7 +14804,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 31.5,
-          "annualCo2AvoidedWanT": 588.7,
+          "annualCo2AvoidedWanT": 553.9,
           "confidence": 84.7
         },
         {
@@ -14817,7 +14817,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 38.8,
-          "annualCo2AvoidedWanT": 688.6,
+          "annualCo2AvoidedWanT": 647.9,
           "confidence": 82.3
         },
         {
@@ -14830,7 +14830,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 459,
           "rePenetrationPct": 57.4,
-          "annualCo2AvoidedWanT": 742.9,
+          "annualCo2AvoidedWanT": 699.0,
           "confidence": 84.1
         },
         {
@@ -14843,7 +14843,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 53.3,
-          "annualCo2AvoidedWanT": 625.8,
+          "annualCo2AvoidedWanT": 588.9,
           "confidence": 84.1
         },
         {
@@ -14856,7 +14856,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 35.4,
-          "annualCo2AvoidedWanT": 447.8,
+          "annualCo2AvoidedWanT": 421.3,
           "confidence": 82.9
         },
         {
@@ -14869,7 +14869,7 @@
           "dominantRisk": "safe",
           "supplyDemandGap": 0,
           "rePenetrationPct": 51.5,
-          "annualCo2AvoidedWanT": 573.3,
+          "annualCo2AvoidedWanT": 539.5,
           "confidence": 84.1
         },
         {
@@ -14882,7 +14882,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 45.3,
-          "annualCo2AvoidedWanT": 422.3,
+          "annualCo2AvoidedWanT": 397.3,
           "confidence": 84.7
         },
         {
@@ -14895,7 +14895,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 30.3,
-          "annualCo2AvoidedWanT": 428.2,
+          "annualCo2AvoidedWanT": 402.9,
           "confidence": 83.5
         },
         {
@@ -14908,7 +14908,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 37.1,
-          "annualCo2AvoidedWanT": 457.8,
+          "annualCo2AvoidedWanT": 430.7,
           "confidence": 84.7
         },
         {
@@ -14921,7 +14921,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 28.7,
-          "annualCo2AvoidedWanT": 319.1,
+          "annualCo2AvoidedWanT": 300.2,
           "confidence": 84.1
         },
         {
@@ -14934,7 +14934,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 17.4,
-          "annualCo2AvoidedWanT": 172.6,
+          "annualCo2AvoidedWanT": 162.4,
           "confidence": 82.9
         },
         {
@@ -14947,7 +14947,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 33.0,
-          "annualCo2AvoidedWanT": 208.9,
+          "annualCo2AvoidedWanT": 196.5,
           "confidence": 82.3
         },
         {
@@ -14960,7 +14960,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 22.1,
-          "annualCo2AvoidedWanT": 113.0,
+          "annualCo2AvoidedWanT": 106.3,
           "confidence": 82.3
         },
         {
@@ -14973,7 +14973,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 17.8,
-          "annualCo2AvoidedWanT": 792.2,
+          "annualCo2AvoidedWanT": 745.4,
           "confidence": 81.0
         },
         {
@@ -14986,7 +14986,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 17.6,
-          "annualCo2AvoidedWanT": 448.5,
+          "annualCo2AvoidedWanT": 422.0,
           "confidence": 82.2
         },
         {
@@ -14999,7 +14999,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 16.7,
-          "annualCo2AvoidedWanT": 302.2,
+          "annualCo2AvoidedWanT": 284.3,
           "confidence": 80.4
         },
         {
@@ -15012,7 +15012,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 33.3,
-          "annualCo2AvoidedWanT": 643.5,
+          "annualCo2AvoidedWanT": 605.4,
           "confidence": 82.8
         },
         {
@@ -15025,7 +15025,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 41.4,
-          "annualCo2AvoidedWanT": 760.2,
+          "annualCo2AvoidedWanT": 715.3,
           "confidence": 80.4
         },
         {
@@ -15038,7 +15038,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 122,
           "rePenetrationPct": 61.1,
-          "annualCo2AvoidedWanT": 818.2,
+          "annualCo2AvoidedWanT": 769.8,
           "confidence": 82.2
         },
         {
@@ -15051,7 +15051,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 56.9,
-          "annualCo2AvoidedWanT": 690.4,
+          "annualCo2AvoidedWanT": 649.6,
           "confidence": 82.2
         },
         {
@@ -15064,7 +15064,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 37.7,
-          "annualCo2AvoidedWanT": 493.3,
+          "annualCo2AvoidedWanT": 464.1,
           "confidence": 81.0
         },
         {
@@ -15077,7 +15077,7 @@
           "dominantRisk": "safe",
           "supplyDemandGap": 0,
           "rePenetrationPct": 55.7,
-          "annualCo2AvoidedWanT": 641.3,
+          "annualCo2AvoidedWanT": 603.4,
           "confidence": 82.2
         },
         {
@@ -15090,7 +15090,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 48.5,
-          "annualCo2AvoidedWanT": 467.5,
+          "annualCo2AvoidedWanT": 439.9,
           "confidence": 82.8
         },
         {
@@ -15103,7 +15103,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 32.4,
-          "annualCo2AvoidedWanT": 473.3,
+          "annualCo2AvoidedWanT": 445.4,
           "confidence": 81.6
         },
         {
@@ -15116,7 +15116,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 39.7,
-          "annualCo2AvoidedWanT": 506.3,
+          "annualCo2AvoidedWanT": 476.4,
           "confidence": 82.8
         },
         {
@@ -15129,7 +15129,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 30.8,
-          "annualCo2AvoidedWanT": 354.2,
+          "annualCo2AvoidedWanT": 333.3,
           "confidence": 82.2
         },
         {
@@ -15142,7 +15142,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 18.7,
-          "annualCo2AvoidedWanT": 191.6,
+          "annualCo2AvoidedWanT": 180.3,
           "confidence": 81.0
         },
         {
@@ -15155,7 +15155,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 35.5,
-          "annualCo2AvoidedWanT": 232.3,
+          "annualCo2AvoidedWanT": 218.6,
           "confidence": 80.4
         },
         {
@@ -15168,7 +15168,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 23.4,
-          "annualCo2AvoidedWanT": 123.7,
+          "annualCo2AvoidedWanT": 116.4,
           "confidence": 80.4
         },
         {
@@ -15181,7 +15181,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 18.6,
-          "annualCo2AvoidedWanT": 853.8,
+          "annualCo2AvoidedWanT": 803.3,
           "confidence": 79.1
         },
         {
@@ -15194,7 +15194,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 18.5,
-          "annualCo2AvoidedWanT": 486.9,
+          "annualCo2AvoidedWanT": 458.1,
           "confidence": 80.3
         },
         {
@@ -15207,7 +15207,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 17.7,
-          "annualCo2AvoidedWanT": 330.3,
+          "annualCo2AvoidedWanT": 310.8,
           "confidence": 78.5
         },
         {
@@ -15220,7 +15220,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 35.2,
-          "annualCo2AvoidedWanT": 700.9,
+          "annualCo2AvoidedWanT": 659.4,
           "confidence": 80.9
         },
         {
@@ -15233,7 +15233,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 44.1,
-          "annualCo2AvoidedWanT": 835.9,
+          "annualCo2AvoidedWanT": 786.5,
           "confidence": 78.5
         },
         {
@@ -15246,7 +15246,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 65.0,
-          "annualCo2AvoidedWanT": 898.0,
+          "annualCo2AvoidedWanT": 844.9,
           "confidence": 80.3
         },
         {
@@ -15259,7 +15259,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 60.5,
-          "annualCo2AvoidedWanT": 758.8,
+          "annualCo2AvoidedWanT": 713.9,
           "confidence": 80.3
         },
         {
@@ -15272,7 +15272,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 40.1,
-          "annualCo2AvoidedWanT": 541.5,
+          "annualCo2AvoidedWanT": 509.5,
           "confidence": 79.1
         },
         {
@@ -15285,7 +15285,7 @@
           "dominantRisk": "safe",
           "supplyDemandGap": 0,
           "rePenetrationPct": 60.0,
-          "annualCo2AvoidedWanT": 713.8,
+          "annualCo2AvoidedWanT": 671.6,
           "confidence": 80.3
         },
         {
@@ -15298,7 +15298,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 51.7,
-          "annualCo2AvoidedWanT": 514.8,
+          "annualCo2AvoidedWanT": 484.3,
           "confidence": 80.9
         },
         {
@@ -15311,7 +15311,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 34.5,
-          "annualCo2AvoidedWanT": 521.6,
+          "annualCo2AvoidedWanT": 490.8,
           "confidence": 79.7
         },
         {
@@ -15324,7 +15324,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 42.4,
-          "annualCo2AvoidedWanT": 558.5,
+          "annualCo2AvoidedWanT": 525.5,
           "confidence": 80.9
         },
         {
@@ -15337,7 +15337,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 33.0,
-          "annualCo2AvoidedWanT": 392.4,
+          "annualCo2AvoidedWanT": 369.2,
           "confidence": 80.3
         },
         {
@@ -15350,7 +15350,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 20.0,
-          "annualCo2AvoidedWanT": 211.8,
+          "annualCo2AvoidedWanT": 199.3,
           "confidence": 79.1
         },
         {
@@ -15363,7 +15363,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 38.1,
-          "annualCo2AvoidedWanT": 257.4,
+          "annualCo2AvoidedWanT": 242.2,
           "confidence": 78.5
         },
         {
@@ -15376,7 +15376,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 24.7,
-          "annualCo2AvoidedWanT": 135.1,
+          "annualCo2AvoidedWanT": 127.1,
           "confidence": 78.5
         },
         {
@@ -15389,7 +15389,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 19.3,
-          "annualCo2AvoidedWanT": 916.2,
+          "annualCo2AvoidedWanT": 862.1,
           "confidence": 77.2
         },
         {
@@ -15402,7 +15402,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 19.4,
-          "annualCo2AvoidedWanT": 527.0,
+          "annualCo2AvoidedWanT": 495.9,
           "confidence": 78.4
         },
         {
@@ -15415,7 +15415,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 18.7,
-          "annualCo2AvoidedWanT": 359.1,
+          "annualCo2AvoidedWanT": 337.9,
           "confidence": 76.6
         },
         {
@@ -15428,7 +15428,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 37.3,
-          "annualCo2AvoidedWanT": 766.7,
+          "annualCo2AvoidedWanT": 721.4,
           "confidence": 79.0
         },
         {
@@ -15441,7 +15441,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 46.8,
-          "annualCo2AvoidedWanT": 915.6,
+          "annualCo2AvoidedWanT": 861.5,
           "confidence": 76.6
         },
         {
@@ -15454,7 +15454,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 68.9,
-          "annualCo2AvoidedWanT": 982.2,
+          "annualCo2AvoidedWanT": 924.2,
           "confidence": 78.4
         },
         {
@@ -15467,7 +15467,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 64.3,
-          "annualCo2AvoidedWanT": 830.9,
+          "annualCo2AvoidedWanT": 781.8,
           "confidence": 78.4
         },
         {
@@ -15480,7 +15480,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 42.5,
-          "annualCo2AvoidedWanT": 592.2,
+          "annualCo2AvoidedWanT": 557.2,
           "confidence": 77.2
         },
         {
@@ -15493,7 +15493,7 @@
           "dominantRisk": "safe",
           "supplyDemandGap": 0,
           "rePenetrationPct": 64.5,
-          "annualCo2AvoidedWanT": 790.6,
+          "annualCo2AvoidedWanT": 743.9,
           "confidence": 78.4
         },
         {
@@ -15506,7 +15506,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 54.9,
-          "annualCo2AvoidedWanT": 563.8,
+          "annualCo2AvoidedWanT": 530.5,
           "confidence": 79.0
         },
         {
@@ -15519,7 +15519,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 36.8,
-          "annualCo2AvoidedWanT": 573.2,
+          "annualCo2AvoidedWanT": 539.3,
           "confidence": 77.8
         },
         {
@@ -15532,7 +15532,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 45.2,
-          "annualCo2AvoidedWanT": 614.7,
+          "annualCo2AvoidedWanT": 578.4,
           "confidence": 79.0
         },
         {
@@ -15545,7 +15545,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 35.4,
-          "annualCo2AvoidedWanT": 433.8,
+          "annualCo2AvoidedWanT": 408.1,
           "confidence": 78.4
         },
         {
@@ -15558,7 +15558,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 21.3,
-          "annualCo2AvoidedWanT": 233.3,
+          "annualCo2AvoidedWanT": 219.5,
           "confidence": 77.2
         },
         {
@@ -15571,7 +15571,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 40.8,
-          "annualCo2AvoidedWanT": 284.2,
+          "annualCo2AvoidedWanT": 267.4,
           "confidence": 76.6
         },
         {
@@ -15584,7 +15584,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 26.1,
-          "annualCo2AvoidedWanT": 146.9,
+          "annualCo2AvoidedWanT": 138.2,
           "confidence": 76.6
         },
         {
@@ -15597,7 +15597,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 20.0,
-          "annualCo2AvoidedWanT": 977.9,
+          "annualCo2AvoidedWanT": 920.1,
           "confidence": 75.3
         },
         {
@@ -15610,7 +15610,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 20.3,
-          "annualCo2AvoidedWanT": 568.9,
+          "annualCo2AvoidedWanT": 535.3,
           "confidence": 76.5
         },
         {
@@ -15623,7 +15623,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 19.6,
-          "annualCo2AvoidedWanT": 388.0,
+          "annualCo2AvoidedWanT": 365.1,
           "confidence": 74.7
         },
         {
@@ -15636,7 +15636,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 39.8,
-          "annualCo2AvoidedWanT": 842.6,
+          "annualCo2AvoidedWanT": 792.8,
           "confidence": 77.1
         },
         {
@@ -15649,7 +15649,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 49.6,
-          "annualCo2AvoidedWanT": 998.8,
+          "annualCo2AvoidedWanT": 939.8,
           "confidence": 74.7
         },
         {
@@ -15662,7 +15662,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 72.9,
-          "annualCo2AvoidedWanT": 1070.5,
+          "annualCo2AvoidedWanT": 1007.2,
           "confidence": 76.5
         },
         {
@@ -15675,7 +15675,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 68.1,
-          "annualCo2AvoidedWanT": 906.6,
+          "annualCo2AvoidedWanT": 853.1,
           "confidence": 76.5
         },
         {
@@ -15688,7 +15688,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 45.0,
-          "annualCo2AvoidedWanT": 645.3,
+          "annualCo2AvoidedWanT": 607.2,
           "confidence": 75.3
         },
         {
@@ -15701,7 +15701,7 @@
           "dominantRisk": "safe",
           "supplyDemandGap": 0,
           "rePenetrationPct": 69.0,
-          "annualCo2AvoidedWanT": 871.4,
+          "annualCo2AvoidedWanT": 819.9,
           "confidence": 76.5
         },
         {
@@ -15714,7 +15714,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 58.2,
-          "annualCo2AvoidedWanT": 615.6,
+          "annualCo2AvoidedWanT": 579.2,
           "confidence": 77.1
         },
         {
@@ -15727,7 +15727,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 39.1,
-          "annualCo2AvoidedWanT": 627.0,
+          "annualCo2AvoidedWanT": 590.0,
           "confidence": 75.9
         },
         {
@@ -15740,7 +15740,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 48.2,
-          "annualCo2AvoidedWanT": 675.1,
+          "annualCo2AvoidedWanT": 635.3,
           "confidence": 77.1
         },
         {
@@ -15753,7 +15753,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 37.9,
-          "annualCo2AvoidedWanT": 478.3,
+          "annualCo2AvoidedWanT": 450.1,
           "confidence": 76.5
         },
         {
@@ -15766,7 +15766,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 22.7,
-          "annualCo2AvoidedWanT": 255.9,
+          "annualCo2AvoidedWanT": 240.7,
           "confidence": 75.3
         },
         {
@@ -15779,7 +15779,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 43.6,
-          "annualCo2AvoidedWanT": 312.6,
+          "annualCo2AvoidedWanT": 294.2,
           "confidence": 74.7
         },
         {
@@ -15792,7 +15792,7 @@
           "dominantRisk": "curtailment",
           "supplyDemandGap": 0,
           "rePenetrationPct": 27.4,
-          "annualCo2AvoidedWanT": 159.1,
+          "annualCo2AvoidedWanT": 149.7,
           "confidence": 74.7
         }
       ],
@@ -15800,61 +15800,61 @@
         "2026": {
           "avgRiskScore": 62.2,
           "highRiskCount": 10,
-          "totalCo2AvoidedWanT": 4153.2,
+          "totalCo2AvoidedWanT": 3907.7,
           "avgRePenetrationPct": 22.9
         },
         "2027": {
           "avgRiskScore": 62.1,
           "highRiskCount": 10,
-          "totalCo2AvoidedWanT": 4680.4,
+          "totalCo2AvoidedWanT": 4403.9,
           "avgRePenetrationPct": 24.8
         },
         "2028": {
           "avgRiskScore": 64.3,
           "highRiskCount": 11,
-          "totalCo2AvoidedWanT": 5249.9,
+          "totalCo2AvoidedWanT": 4939.8,
           "avgRePenetrationPct": 26.8
         },
         "2029": {
           "avgRiskScore": 66.3,
           "highRiskCount": 12,
-          "totalCo2AvoidedWanT": 5861.5,
+          "totalCo2AvoidedWanT": 5514.7,
           "avgRePenetrationPct": 28.9
         },
         "2030": {
           "avgRiskScore": 68.2,
           "highRiskCount": 13,
-          "totalCo2AvoidedWanT": 6511.9,
+          "totalCo2AvoidedWanT": 6127.0,
           "avgRePenetrationPct": 31.0
         },
         "2031": {
           "avgRiskScore": 69.3,
           "highRiskCount": 13,
-          "totalCo2AvoidedWanT": 7204.5,
+          "totalCo2AvoidedWanT": 6778.7,
           "avgRePenetrationPct": 33.2
         },
         "2032": {
           "avgRiskScore": 70.8,
           "highRiskCount": 13,
-          "totalCo2AvoidedWanT": 7938.7,
+          "totalCo2AvoidedWanT": 7469.6,
           "avgRePenetrationPct": 35.5
         },
         "2033": {
           "avgRiskScore": 72.4,
           "highRiskCount": 13,
-          "totalCo2AvoidedWanT": 8711.5,
+          "totalCo2AvoidedWanT": 8196.4,
           "avgRePenetrationPct": 37.8
         },
         "2034": {
           "avgRiskScore": 73.6,
           "highRiskCount": 13,
-          "totalCo2AvoidedWanT": 9530.4,
+          "totalCo2AvoidedWanT": 8967.3,
           "avgRePenetrationPct": 40.1
         },
         "2035": {
           "avgRiskScore": 74.4,
           "highRiskCount": 15,
-          "totalCo2AvoidedWanT": 10393.6,
+          "totalCo2AvoidedWanT": 9779.7,
           "avgRePenetrationPct": 42.6
         }
       }

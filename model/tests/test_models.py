@@ -37,6 +37,7 @@ from models.supply_balance import (
     evaluate_alarp_day_risk,
 )
 from models.thermal_model import dispatch_thermal_storage_24h
+from models.milp_dispatch import dispatch_milp_optimal, simulate_72h_heatwave_series
 from models.wind_model import (
     calc_wind_env_factor,
     calc_wind_power_calibrated,
@@ -192,6 +193,58 @@ class TestArchiveManager(unittest.TestCase):
                 rows = list(csv.DictReader(f))
             self.assertEqual(len(rows), 1)
             self.assertEqual(rows[0]['temp_max'], '12.5')
+
+
+class TestMilpDispatch(unittest.TestCase):
+    def test_milp_energy_conservation_and_bounds(self):
+        hf = city_info('合肥市')
+        loads, solars, winds, _ = simulate_72h_heatwave_series(
+            hf, dr=False, day_profiles=[(41.0, 1.3, 12.0, 66.0)]
+        )
+        p_max = hf['thermal_capacity'] * 0.90
+        ramp_max = p_max * 0.30
+        e_max = hf['storage_capacity'] * 2.0
+        recs, meta = dispatch_milp_optimal(
+            loads, solars, winds,
+            thermal_capacity=hf['thermal_capacity'],
+            tie_line_mw=hf['tie_line_mw'],
+            storage_power_mw=hf['storage_capacity'],
+        )
+        self.assertEqual(len(recs), 24)
+        self.assertEqual(meta['status'], 'optimal')
+        for t, r in enumerate(recs):
+            bal = r['solar'] + r['wind'] + r['thermal'] + r['tie_line'] + r['storage'] + r['shedding_mw'] - r['curtailment_mw']
+            self.assertAlmostEqual(bal, r['load'], delta=0.8)
+            self.assertGreaterEqual(r['soc_mwh'], -0.1)
+            self.assertLessEqual(r['soc_mwh'], e_max + 0.1)
+            if t > 0:
+                self.assertLessEqual(abs(r['thermal'] - recs[t - 1]['thermal']), ramp_max + 1.0)
+
+    def test_milp_beats_or_equals_greedy_on_72h_heatwave(self):
+        hf = city_info('合肥市')
+        loads, solars, winds, _ = simulate_72h_heatwave_series(hf, dr=False)
+        rec_g = dispatch_thermal_storage_24h(
+            loads, solars, winds,
+            thermal_capacity=hf['thermal_capacity'],
+            tie_line_mw=hf['tie_line_mw'],
+            storage_power_mw=hf['storage_capacity'],
+        )
+        rec_m, meta = dispatch_milp_optimal(
+            loads, solars, winds,
+            thermal_capacity=hf['thermal_capacity'],
+            tie_line_mw=hf['tie_line_mw'],
+            storage_power_mw=hf['storage_capacity'],
+        )
+        self.assertEqual(len(rec_m), 72)
+        self.assertEqual(meta['status'], 'optimal')
+        shed_g = sum(r['shedding_mw'] for r in rec_g)
+        shed_m = sum(r['shedding_mw'] for r in rec_m)
+        peak_g = max(r['shedding_mw'] / max(1.0, r['load']) for r in rec_g)
+        peak_m = max(r['shedding_mw'] / max(1.0, r['load']) for r in rec_m)
+        self.assertLessEqual(shed_m, shed_g + 1.0)
+        self.assertLessEqual(peak_m, peak_g + 1e-4)
+        # MILP pre-charges overnight before Day 2/3 evening peaks
+        self.assertGreater(rec_m[24 + 12]['soc_mwh'], rec_g[24 + 12]['soc_mwh'])
 
 
 if __name__ == '__main__':

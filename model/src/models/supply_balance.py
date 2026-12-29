@@ -20,7 +20,7 @@ R_NEC_HIGH = 5.98e-6          # 弃风光不可接受线 (弃率 10%)
 
 # ========== 双碳核算系数 (全国煤电平均水平) ==========
 COAL_FACTOR_TCE_PER_MWH = 0.302     # 标准煤耗 302 gce/kWh = 0.302 tce/MWh
-CO2_FACTOR_T_PER_MWH = 0.5703       # 区域电网平均碳排放因子 0.5703 tCO2/MWh
+CO2_FACTOR_T_PER_MWH = 0.5366       # 生态环境部&国家统计局公告(2024年第33号)2022年全国电力平均碳排放因子 0.5366 tCO2/MWh
 
 
 def calc_supply(solar: float, wind: float, thermal: float) -> float:

@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>Fig 1 Framework</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    background: #FFFFFF;
+    font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", "SimHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: geometricPrecision;
+  }
+  .canvas {
+    position: relative;
+    width: 1280px;
+    height: 720px;
+    background: #FFFFFF;
+  }
+  .main-title {
+    position: absolute;
+    top: 24px;
+    left: 0;
+    width: 1280px;
+    text-align: center;
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    color: #111827;
+    line-height: 1.2;
+  }
+  .col {
+    position: absolute;
+    top: 84px;
+    height: 544px;
+    border-radius: 13px;
+    overflow: hidden;
+    border-width: 1.8px;
+    border-style: solid;
+    display: flex;
+    flex-direction: column;
+  }
+  .col-header {
+    height: 44px;
+    flex: 0 0 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFFFFF;
+    font-size: 16.5px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  .col-body {
+    flex: 1;
+    padding: 16px 13px 16px 13px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .col-navy {
+    left: 36px; width: 266px;
+    border-color: #1F4E79; background: #F2F6FA;
+  }
+  .col-navy .col-header { background: #1F4E79; }
+  .col-navy .card { border-color: #2B6294; }
+  .col-navy .card-title { color: #163A5C; }
+  .col-navy .card-divider { background: #C7D7E8; }
+
+  .col-teal {
+    left: 350px; width: 268px;
+    border-color: #169672; background: #EFF9F5;
+  }
+  .col-teal .col-header { background: #169672; }
+  .col-teal .card { border-color: #25A480; }
+  .col-teal .card-title { color: #0F6A50; }
+  .col-teal .card-divider { background: #BFE6D9; }
+
+  .col-orange {
+    left: 668px; width: 266px;
+    border-color: #D46008; background: #FDF6EE;
+  }
+  .col-orange .col-header { background: #D46008; }
+  .col-orange .card { border-color: #DC7422; }
+  .col-orange .card-title { color: #A64602; }
+  .col-orange .card-divider { background: #F2D2B4; }
+
+  .col-purple {
+    left: 984px; width: 260px;
+    border-color: #5A5CA8; background: #F4F4FB;
+  }
+  .col-purple .col-header { background: #5A5CA8; }
+  .col-purple .card { border-color: #6D70B8; }
+  .col-purple .card-title { color: #404286; }
+  .col-purple .card-divider { background: #D3D4EE; }
+
+  .card {
+    background: #FFFFFF;
+    border-width: 1.5px;
+    border-style: solid;
+    border-radius: 10px;
+    padding: 13px 13px 12px 13px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+  .card-std {
+    height: 142px;
+  }
+  .card-top-tall {
+    height: 266px;
+  }
+  .card-bottom-val {
+    height: 162px;
+  }
+  .card-title {
+    font-size: 15.5px;
+    font-weight: 700;
+    line-height: 1.25;
+    text-align: center;
+    margin-bottom: 8px;
+    letter-spacing: 0.2px;
+  }
+  .card-divider {
+    height: 1px;
+    width: 100%;
+    margin-bottom: 10px;
+  }
+  .bullet-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6.5px;
+    font-size: 12.6px;
+    color: #1F2937;
+    line-height: 1.38;
+  }
+  .bullet-list li {
+    position: relative;
+    padding-left: 11px;
+    white-space: nowrap;
+  }
+  .bullet-list li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    top: -0.5px;
+    font-weight: 700;
+    color: #4B5563;
+  }
+  .step-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10.5px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #1F2937;
+    line-height: 1.35;
+    margin-top: 2px;
+    padding-left: 2px;
+  }
+  .step-list li {
+    white-space: nowrap;
+  }
+  .step-num {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    line-height: 16px;
+    text-align: center;
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: 700;
+    color: #A64602;
+    border: 1.3px solid #D46008;
+    background: #FFF7EE;
+    margin-right: 6px;
+    vertical-align: 1px;
+  }
+  .output-pill {
+    margin-top: auto;
+    background: #FCEAD7;
+    border: 1px solid #E5A770;
+    border-radius: 6px;
+    padding: 6px 8px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: #8E3C00;
+    letter-spacing: 0.1px;
+  }
+  .mape-badge {
+    margin-top: auto;
+    background: #FCE8D5;
+    border: 1.5px solid #D46008;
+    border-radius: 7px;
+    padding: 6px 10px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: #9A3B00;
+    letter-spacing: 0.2px;
+  }
+  .col-orange .bullet-list {
+    font-size: 12px;
+    gap: 7px;
+  }
+  .sub {
+    font-size: 9.5px;
+    vertical-align: -2.2px;
+    line-height: 0;
+  }
+  .sup {
+    font-size: 9.5px;
+    vertical-align: 4px;
+    line-height: 0;
+  }
+  /* Bottom subtle labels */
+  .route-label-gray {
+    position: absolute;
+    left: 320px;
+    width: 320px;
+    top: 672px;
+    text-align: center;
+    font-size: 12.2px;
+    font-weight: 600;
+    color: #526071;
+  }
+  .route-label-red {
+    position: absolute;
+    left: 745px;
+    width: 430px;
+    top: 672px;
+    text-align: center;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #B2182B;
+    letter-spacing: 0.2px;
+  }
+  svg.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1280px;
+    height: 720px;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="main-title">考虑极端气象耦合的源-网-荷-储闭环建模与 ALARP 双维风险评估框架</div>
+
+  <!-- Column 1: 多源公开数据层 -->
+  <div class="col col-navy">
+    <div class="col-header">① 多源公开数据层</div>
+    <div class="col-body">
+      <div class="card card-std">
+        <div class="card-title">气象实时/预报与历史</div>
+        <div class="card-divider"></div>
+        <ul class="bullet-list">
+          <li>和风天气 API（C2 安全代理）</li>
+          <li>温/风/湿/云 · 合肥辐射预报</li>
+          <li>CSV 原子永久归档</li>
+        </ul>
+      </div>
+      <div class="card card-std">
+        <div class="card-title">卫星辐射基准数据</div>
+        <div class="card-divider"></div>
+        <ul class="bullet-list">
+          <li>JRC PVGIS 2023</li>
+          <li>合肥全年 8,760 h 序列</li>
+          <li>水平 GHI 与 28° 倾角基准</li>
+        </ul>
+      </div>
+      <div class="card card-std">
+        <div class="card-title">省级宏观与地市参数</div>
+        <div class="card-divider"></div>
+        <ul class="bullet-list">
+          <li>安徽统计公报（2024–2025）</li>
+          <li>16 市装机 / 基荷 / 联络线</li>
+          <li>报告图 4.4.15 温敏系数 S<span class="sub">T</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Column 2: V3 物理精细化建模层 -->
+  <div class="col col-teal">
+    <div class="col-header">② V3 物理精细化建模层</div>
+    <div class="col-body">
+      <div class="card card-std">
+        <div class="card-title">光伏 POA 转换与修正</div>
+        <div class="card-divider"></div>
+        <ul class="bullet-list">
+          <li>Haurwitz + 华东气溶胶 0.82</li>
+          <li>Erbs/Liu-Jordan 28° POA</li>
+          <li>NOCT 温升 · 修复高温系数 η<span class="sub">T</span></li>
+        </ul>
+      </div>
+      <div class="card card-std">
+        <div class="card-title">风电区域校准模型</div>
+        <div class="card-divider"></div>
+        <ul class="bullet-list">
+          <li>10m→120m 风切变（2.033×）</li>
+          <li>IEC IIIB 低风速立方差曲线</li>
+          <li>低温覆冰与强风渐进切出</li>
+        </ul>
+      </div>
+      <div class="card card-std">
+        <div class="card-title">平滑饱和负荷模型</div>
+        <div class="card-divider"></div>
+        <ul class="bullet-list">
+          <li>24h 双峰基线（峰谷差 39.3%）</li>
+          <li>C<span class="sup">1</span> 双侧 tanh 饱和 U 型响应</li>
+          <li>温湿体感修正 t<span class="sub">eff</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Column 3: 闭环调度与四重验证层 -->
+  <div class="col col-orange">
+    <div class="col-header">③ 闭环调度与四重验证层</div>
+    <div class="col-body">
+      <div class="card card-top-tall">
+        <div class="card-title">24h 源-网-荷-储闭环调度</div>
+        <div class="card-divider"></div>
+        <ul class="step-list">
+          <li><span class="step-num">1</span>风光优先全额消纳</li>
+          <li><span class="step-num">2</span>受送端联络线弹性调减</li>
+          <li><span class="step-num">3</span>火电深调（45%→30%）与爬坡</li>
+          <li><span class="step-num">4</span>储能 SOC 削峰填谷</li>
+        </ul>
+        <div class="output-pill">输出：切负荷 / 弃风光 / 备用率</div>
+      </div>
+      <div class="card card-bottom-val">
+        <div class="card-title">四重有效性交叉验证</div>
+        <div class="card-divider"></div>
+        <ul class="bullet-list">
+          <li>PVGIS 8,760h 消融 · 统计公报锚定</li>
+          <li>5 类典型场景 · 深度调峰消融</li>
+        </ul>
+        <div class="mape-badge">PV MAPE: 19.25% → 9.12%</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Column 4: 双维评估与决策输出层 -->
+  <div class="col col-purple">
+    <div class="col-header">④ 双维评估与决策输出层</div>
+    <div class="col-body">
+      <div class="card card-std">
+        <div class="card-title">ALARP 双维风险（CRI）</div>
+        <div class="card-divider"></div>
+        <ul class="bullet-list">
+          <li>保供 R<span class="sub">cut</span>（4% / 30%）</li>
+          <li>消纳 R<span class="sub">NEC</span>（2% / 10%）</li>
+          <li>0–100 综合分与五级预警</li>
+        </ul>
+      </div>
+      <div class="card card-std">
+        <div class="card-title">双碳核算与分级处方</div>
+        <div class="card-divider"></div>
+        <ul class="bullet-list">
+          <li>节煤 0.302 tce/MWh</li>
+          <li>减碳 0.5366 tCO<span class="sub">2</span>/MWh</li>
+          <li>一 / 二 / 三级四侧调控处方</li>
+        </ul>
+      </div>
+      <div class="card card-std">
+        <div class="card-title">多时空应用推演平台</div>
+        <div class="card-divider"></div>
+        <ul class="bullet-list">
+          <li>5 类极端场景交互沙盘</li>
+          <li>2026–2035 三路径演化</li>
+          <li>在线预警大屏（4 模块）</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom route labels -->
+  <div class="route-label-gray">卫星基准校验</div>
+  <div class="route-label-red">协同调控参数反馈闭环（源侧深调 / 荷侧错峰 / 网储增容）</div>
+
+  <!-- Vector SVG Arrows Overlay -->
+  <svg class="overlay" viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="arr-navy" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#1F4E79"/>
+      </marker>
+      <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#169672"/>
+      </marker>
+      <marker id="arr-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#D46008"/>
+      </marker>
+      <marker id="arr-gray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#5F6B7A"/>
+      </marker>
+      <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#B2182B"/>
+      </marker>
+    </defs>
+
+    <!--
+      Exact vertical card center coordinates:
+      Col header bottom: 84 + 44 = 128; Col body padding-top = 16 -> Card 1 top = 144
+      Col body height = 544 - 44 = 500; usable = 500 - 32 = 468
+      3 cards * 142 = 426; gap between cards = (468 - 426) / 2 = 21
+      Card 1: [144, 286], center y = 215
+      Card 2: [307, 449], center y = 378
+      Card 3: [470, 612], center y = 541
+
+      Col 3 cards:
+      Top card: [144, 410], center y = 277
+      Bottom card: [450, 612], center y = 531 (gap = 40px -> clean room for dashed arrow!)
+      MAPE badge sits inside bottom ~42px of bottom card -> [558, 600]
+      Left-middle entry strictly above MAPE badge: y = 515
+
+      Column x boundaries:
+      Col 1 outer: [36, 302], inner card: [49, 289]
+      Col 2 outer: [350, 618], inner card: [363, 605]
+      Col 3 outer: [668, 934], inner card: [681, 921]
+      Col 4 outer: [984, 1244], inner card: [997, 1231]
+      Gap 1-2: [302, 350] (width 48, center 326)
+      Gap 2-3: [618, 668] (width 50, center 643)
+      Gap 3-4: [934, 984] (width 50, center 959)
+    -->
+
+    <!-- 1. Straight horizontal Navy arrows: Col 1 -> Col 2 -->
+    <line x1="289" y1="215" x2="361" y2="215" stroke="#1F4E79" stroke-width="2" marker-end="url(#arr-navy)"/>
+    <line x1="289" y1="378" x2="361" y2="378" stroke="#1F4E79" stroke-width="2" marker-end="url(#arr-navy)"/>
+    <line x1="289" y1="541" x2="361" y2="541" stroke="#1F4E79" stroke-width="2" marker-end="url(#arr-navy)"/>
+
+    <!-- 2. Orthogonal Teal bus: Col 2 (3 cards) -> Col 3 Top Card -->
+    <path d="M 605 215 L 633 215 Q 641 215 641 223 L 641 277" fill="none" stroke="#169672" stroke-width="2"/>
+    <path d="M 605 378 L 633 378 Q 641 378 641 370 L 641 277" fill="none" stroke="#169672" stroke-width="2"/>
+    <path d="M 605 541 L 633 541 Q 641 541 641 533 L 641 277" fill="none" stroke="#169672" stroke-width="2"/>
+    <line x1="641" y1="277" x2="679" y2="277" stroke="#169672" stroke-width="2" marker-end="url(#arr-teal)"/>
+    <circle cx="641" cy="277" r="3" fill="#169672"/>
+
+    <!-- 3. Short vertical dashed Amber arrow: Col 3 Top -> Bottom -->
+    <line x1="801" y1="410" x2="801" y2="447" stroke="#D46008" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arr-orange)"/>
+
+    <!-- 4. Slate-gray dashed benchmark route: Col 1 Card 2 lower-right -> bottom margin -> Col 3 Bottom Card left-middle (strictly ABOVE MAPE badge!) -->
+    <path d="M 289 418
+             L 312 418 Q 320 418 320 426
+             L 320 652 Q 320 660 328 660
+             L 643 660 Q 651 660 651 652
+             L 651 523 Q 651 515 659 515
+             L 679 515"
+          fill="none" stroke="#5F6B7A" stroke-width="1.75" stroke-dasharray="6,4" marker-end="url(#arr-gray)"/>
+
+    <!-- 5. Orthogonal Amber diverging bus: Col 3 Top Card -> Col 4 (3 cards) -->
+    <line x1="921" y1="277" x2="959" y2="277" stroke="#D46008" stroke-width="2"/>
+    <circle cx="959" cy="277" r="3" fill="#D46008"/>
+    <path d="M 959 277 L 959 223 Q 959 215 967 215 L 995 215" fill="none" stroke="#D46008" stroke-width="2" marker-end="url(#arr-orange)"/>
+    <path d="M 959 277 L 959 370 Q 959 378 967 378 L 995 378" fill="none" stroke="#D46008" stroke-width="2" marker-end="url(#arr-orange)"/>
+    <path d="M 959 277 L 959 533 Q 959 541 967 541 L 995 541" fill="none" stroke="#D46008" stroke-width="2" marker-end="url(#arr-orange)"/>
+
+    <!-- 6. Crimson-red dash-dot feedback loop: Col 4 bottom -> Col 3 bottom -->
+    <path d="M 1114 628
+             L 1114 652 Q 1114 660 1106 660
+             L 809 660 Q 801 660 801 652
+             L 801 631"
+          fill="none" stroke="#B2182B" stroke-width="2.1" stroke-dasharray="9,4,2.5,4" marker-end="url(#arr-red)"/>
+  </svg>
+</div>
+</body>
+</html>

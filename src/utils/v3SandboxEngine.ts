@@ -43,7 +43,8 @@ const R_NEC_LOW = 1.2e-6;
 const R_NEC_HIGH = 5.98e-6;
 
 export const COAL_FACTOR_TCE_PER_MWH = 0.302;
-export const CO2_FACTOR_T_PER_MWH = 0.5703;
+// 生态环境部&国家统计局公告（2024 年第 33 号）：2022 年全国电力平均碳排放因子 0.5366 kgCO₂/kWh
+export const CO2_FACTOR_T_PER_MWH = 0.5366;
 
 const DIURNAL_LOAD_PROFILE = [
   0.82, 0.78, 0.75, 0.74, 0.74, 0.77,

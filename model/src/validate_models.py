@@ -36,7 +36,7 @@ from models.pv_model import (
     calc_pv_output,
     calc_pv_weather_factor,
 )
-from models.supply_balance import calc_carbon_metrics, evaluate_alarp_day_risk
+from models.supply_balance import CO2_FACTOR_T_PER_MWH, calc_carbon_metrics, evaluate_alarp_day_risk
 from models.thermal_model import dispatch_thermal_storage_24h
 from models.wind_model import (
     calc_wind_power,
@@ -370,7 +370,7 @@ def run_tier4_low_carbon_sensitivity() -> str:
         if base_lost is None:
             base_lost = carbon['curtailed_mwh']
         saved_mwh = max(0.0, base_lost - carbon['curtailed_mwh'])
-        extra_co2 = saved_mwh * 0.5703
+        extra_co2 = saved_mwh * CO2_FACTOR_T_PER_MWH
         rows_md.append(
             f"| {label} | {risk['curt_ratio']*100:.1f}% (`{risk['nec_zone']}`) | "
             f"{carbon['curtailed_mwh']:.0f} MWh | **+{saved_mwh:.0f} MWh** | **+{extra_co2:.0f} tCO₂** |"
