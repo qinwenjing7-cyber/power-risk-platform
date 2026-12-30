@@ -290,6 +290,13 @@ class TestMilpDispatch(unittest.TestCase):
         # MILP pre-charges overnight before Day 2/3 evening peaks
         self.assertGreater(rec_m[24 + 12]['soc_mwh'], rec_g[24 + 12]['soc_mwh'])
 
+    def test_validation_report_matches_unified_m0_and_hay_davies_baseline(self):
+        report_path = Path(__file__).resolve().parent.parent / 'VALIDATION_REPORT.md'
+        text = report_path.read_text(encoding='utf-8')
+        self.assertIn('21.97%', text)
+        self.assertIn('6.97%', text)
+        self.assertNotIn('19.09%', text)
+
 
 if __name__ == '__main__':
     unittest.main()

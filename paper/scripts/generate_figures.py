@@ -38,8 +38,11 @@ from models.wind_model import calc_wind_power, calc_wind_power_calibrated
 OUT_DIR = REPO_ROOT / 'paper' / 'figures'
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
-PVGIS_TILT = Path(r'C:\Users\21014\power-risk-model\data\pvgis_hefei_2023.json')
-PVGIS_HORIZ = Path(r'C:\Users\21014\power-risk-model\data\pvgis_hefei_2023_horizontal.json')
+_PVGIS_BUNDLE = REPO_ROOT / 'external_validation' / 'raw'
+_PVGIS_LOCAL = Path(r'C:\Users\21014\power-risk-model\data')
+_PVGIS_DIR = _PVGIS_BUNDLE if (_PVGIS_BUNDLE / 'pvgis_hefei_2023.json').exists() else _PVGIS_LOCAL
+PVGIS_TILT = _PVGIS_DIR / 'pvgis_hefei_2023.json'
+PVGIS_HORIZ = _PVGIS_DIR / 'pvgis_hefei_2023_horizontal.json'
 FACTORS_JSON = REPO_ROOT / 'public' / 'data' / 'factors-longterm.json'
 
 # 全局学术绘图样式

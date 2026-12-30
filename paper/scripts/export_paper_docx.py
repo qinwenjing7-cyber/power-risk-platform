@@ -28,7 +28,7 @@ from docx.shared import Cm, Pt, RGBColor
 sys.stdout.reconfigure(encoding='utf-8')
 
 PAPER_DIR = Path(__file__).resolve().parent.parent
-MD_PATH = PAPER_DIR / '学术论文初稿.md'
+MD_PATH = PAPER_DIR / 'EI期刊投稿论文_完整稿.md'
 DOCX_PATH = PAPER_DIR / '极端气象下高比例新能源电力系统供需双维风险评估与源网荷储低碳协同策略研究.docx'
 PDF_PATH = PAPER_DIR / '极端气象下高比例新能源电力系统供需双维风险评估与源网荷储低碳协同策略研究.pdf'
 

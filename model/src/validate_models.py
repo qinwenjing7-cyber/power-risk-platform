@@ -23,7 +23,14 @@ SRC_DIR = Path(__file__).resolve().parent
 MODEL_DIR = SRC_DIR.parent
 sys.path.insert(0, str(SRC_DIR))
 
-from models.irradiance_model import estimate_ghi, estimate_poa, ghi_to_poa
+from models.irradiance_model import (
+    DEFAULT_ALBEDO,
+    SOLAR_EXTRA_W,
+    _solar_geometry,
+    estimate_ghi,
+    estimate_poa,
+    ghi_to_poa,
+)
 from models.load_model import (
     DIURNAL_LOAD_PROFILE,
     calc_climate_load_multiplier,
@@ -87,10 +94,23 @@ EMBEDDED_PVGIS_SAMPLE = [
 ]
 
 
+def _resolve_pvgis_paths() -> tuple[Path, Path]:
+    """优先读取随仓库/审核包打包的 external_validation/raw 路径，否则回退本地目录"""
+    candidates = [
+        MODEL_DIR.parent / 'external_validation' / 'raw',
+        Path(r'C:\Users\21014\power-risk-model\data'),
+    ]
+    for base in candidates:
+        tp = base / 'pvgis_hefei_2023.json'
+        hp = base / 'pvgis_hefei_2023_horizontal.json'
+        if tp.exists() and hp.exists():
+            return tp, hp
+    return candidates[0] / 'pvgis_hefei_2023.json', candidates[0] / 'pvgis_hefei_2023_horizontal.json'
+
+
 def load_pvgis_dataset() -> tuple[list[tuple], str]:
     """优先读取本地完整 8760h PVGIS 文件; 受限环境自动回退至四季实测抽样集"""
-    tilted_p = Path(r'C:\Users\21014\power-risk-model\data\pvgis_hefei_2023.json')
-    horiz_p = Path(r'C:\Users\21014\power-risk-model\data\pvgis_hefei_2023_horizontal.json')
+    tilted_p, horiz_p = _resolve_pvgis_paths()
     try:
         tilted = json.loads(tilted_p.read_text(encoding='utf-8'))
         horiz = json.loads(horiz_p.read_text(encoding='utf-8'))
@@ -121,36 +141,112 @@ def calc_metrics(actual: list[float], pred: list[float]) -> dict:
     return {'n': n, 'mape': mape, 'rmse': rmse, 'bias': bias, 'r2': r2}
 
 
+def _erbs_components(ghi: float, lat: float, lon: float, dt: datetime, tilt_deg: float = 28.0):
+    decl_deg, ha_deg, elev_deg = _solar_geometry(lat, lon, dt)
+    if elev_deg <= 2.0 or ghi <= 0:
+        return 0.0, 0.0, 1.0, 1.0, 1.0
+    cos_z = math.sin(math.radians(elev_deg))
+    lat_eff_r = math.radians(lat - tilt_deg)
+    cos_ti = max(
+        0.0,
+        math.sin(lat_eff_r) * math.sin(math.radians(decl_deg))
+        + math.cos(lat_eff_r) * math.cos(math.radians(decl_deg)) * math.cos(math.radians(ha_deg)),
+    )
+    r_b = min(2.8, cos_ti / max(0.08, cos_z))
+    n_day = dt.timetuple().tm_yday
+    i_ext = SOLAR_EXTRA_W * (1.0 + 0.033 * math.cos(math.radians(360.0 * n_day / 365.0))) * cos_z
+    k_t = min(1.0, max(0.0, ghi / max(1.0, i_ext)))
+    if k_t <= 0.22:
+        f_d = 1.0 - 0.09 * k_t
+    elif k_t <= 0.80:
+        f_d = 0.9511 - 0.1604 * k_t + 4.388 * k_t**2 - 16.638 * k_t**3 + 12.336 * k_t**4
+    else:
+        f_d = 0.165
+    return (1.0 - f_d) * ghi, f_d * ghi, r_b, cos_ti, cos_z
+
+
+def _poa_liu_jordan(ghi: float, lat: float, lon: float, dt: datetime, tilt_deg: float = 28.0) -> float:
+    g_b, g_d, r_b, _, _ = _erbs_components(ghi, lat, lon, dt, tilt_deg)
+    cb = math.cos(math.radians(tilt_deg))
+    return max(0.0, g_b * r_b + g_d * (1.0 + cb) / 2.0 + ghi * DEFAULT_ALBEDO * (1.0 - cb) / 2.0)
+
+
+def _poa_klucher(ghi: float, lat: float, lon: float, dt: datetime, tilt_deg: float = 28.0) -> float:
+    if ghi <= 0:
+        return 0.0
+    g_b, g_d, r_b, cos_ti, cos_z = _erbs_components(ghi, lat, lon, dt, tilt_deg)
+    beta = math.radians(tilt_deg)
+    cb = math.cos(beta)
+    f_k = 1.0 - (g_d / ghi) ** 2
+    iso = (1.0 + cb) / 2.0
+    hor_bright = 1.0 + f_k * (math.sin(beta / 2.0) ** 3)
+    circ = 1.0 + f_k * (cos_ti ** 2) * (max(0.0, 1.0 - cos_z ** 2) ** 1.5)
+    return max(0.0, g_b * r_b + g_d * iso * hor_bright * circ + ghi * DEFAULT_ALBEDO * (1.0 - cb) / 2.0)
+
+
 def run_tier1_pv() -> tuple[str, dict]:
     rows, source_desc = load_pvgis_dataset()
     actual_tilt = []
-    pred_horiz_direct = []
-    pred_poa_v3 = []
+    pred_m0 = []
+    pred_m1 = []
+    pred_m2 = []
+    pred_lj = []
+    pred_kl = []
+    pred_hd_nopl = []
+    pred_hd_pl = []
     pred_tilt_oracle = []
 
     for time_utc, t2m, _ws10, g_h, _p_h, g_t, p_t in rows:
         dt_utc = datetime.strptime(time_utc, '%Y%m%d:%H%M')
         dt_bj = dt_utc + timedelta(hours=8)
-        g_poa = ghi_to_poa(g_h, HEFEI_LAT, HEFEI_LON, dt_bj, tilt_deg=28.0)
+        g_lj = _poa_liu_jordan(g_h, HEFEI_LAT, HEFEI_LON, dt_bj, tilt_deg=28.0)
+        g_kl = _poa_klucher(g_h, HEFEI_LAT, HEFEI_LON, dt_bj, tilt_deg=28.0)
+        g_hd = ghi_to_poa(g_h, HEFEI_LAT, HEFEI_LON, dt_bj, tilt_deg=28.0)
 
         actual_tilt.append(p_t)
-        pred_horiz_direct.append(calc_pv_output(1000.0, g_h, t2m))
-        pred_poa_v3.append(calc_pv_output(1000.0, g_poa, t2m))
-        pred_tilt_oracle.append(calc_pv_output(1000.0, g_t, t2m))
+        pred_m0.append(min(1000.0, g_h * 0.86))
+        pred_m1.append(calc_pv_output(1000.0, g_h, t2m, include_part_load=False))
+        pred_m2.append(min(1000.0, g_lj * 0.86))
+        pred_lj.append(calc_pv_output(1000.0, g_lj, t2m, include_part_load=False))
+        pred_kl.append(calc_pv_output(1000.0, g_kl, t2m, include_part_load=False))
+        pred_hd_nopl.append(calc_pv_output(1000.0, g_hd, t2m, include_part_load=False))
+        pred_hd_pl.append(calc_pv_output(1000.0, g_hd, t2m, include_part_load=True))
+        pred_tilt_oracle.append(calc_pv_output(1000.0, g_t, t2m, include_part_load=True))
 
-    m_old = calc_metrics(actual_tilt, pred_horiz_direct)
-    m_v3 = calc_metrics(actual_tilt, pred_poa_v3)
-    m_oracle = calc_metrics(actual_tilt, pred_tilt_oracle)
+    models = [
+        ('M0（传统水平直算，无 NOCT）', pred_m0, False),
+        ('M1（水平 GHI + NOCT，无轻载）', pred_m1, False),
+        ('M2（Liu-Jordan 28° POA，无 NOCT）', pred_m2, False),
+        ('经典 Liu-Jordan (1960) + NOCT', pred_lj, False),
+        ('经典 Klucher (1979) + NOCT', pred_kl, False),
+        ('Hay-Davies (1980) + NOCT（无轻载修正）', pred_hd_nopl, False),
+        ('本文择优：Hay-Davies + NOCT + 轻载效率', pred_hd_pl, True),
+        ('物理上限（输入真实斜面 $G_i$ + 轻载效率）', pred_tilt_oracle, False),
+    ]
+    model_rows_md = []
+    for label, preds, is_bold in models:
+        mm = calc_metrics(actual_tilt, preds)
+        if is_bold:
+            model_rows_md.append(
+                f"| **{label}** | {mm['n']} | **{mm['mape']:.2f}%** | **{mm['rmse']:.1f}** | **{mm['bias']:+.2f}%** | **{mm['r2']:.4f}** |"
+            )
+        else:
+            model_rows_md.append(
+                f"| {label} | {mm['n']} | {mm['mape']:.2f}% | {mm['rmse']:.1f} | {mm['bias']:+.2f}% | {mm['r2']:.4f} |"
+            )
 
-    # 分季节偏差对比 (仅抽样日或按月份聚合)
+    m_m0 = calc_metrics(actual_tilt, pred_m0)
+    m_v3 = calc_metrics(actual_tilt, pred_hd_pl)
+
+    # 分季节偏差对比（与论文表 2 统一：M0 vs Hay-Davies + NOCT + 轻载）
     season_map = {'01': '冬季(1月)', '04': '春季(4月)', '07': '夏季(7月)', '10': '秋季(10月)'}
     season_lines = []
     for mm, label in season_map.items():
         s_idx = [i for i, r in enumerate(rows) if r[0][4:6] == mm]
         if not s_idx:
             continue
-        ms_old = calc_metrics([actual_tilt[i] for i in s_idx], [pred_horiz_direct[i] for i in s_idx])
-        ms_v3 = calc_metrics([actual_tilt[i] for i in s_idx], [pred_poa_v3[i] for i in s_idx])
+        ms_old = calc_metrics([actual_tilt[i] for i in s_idx], [pred_m0[i] for i in s_idx])
+        ms_v3 = calc_metrics([actual_tilt[i] for i in s_idx], [pred_hd_pl[i] for i in s_idx])
         season_lines.append(
             f"| {label} | {ms_old['n']} | {ms_old['mape']:.2f}% ({ms_old['bias']:+.1f}%) | "
             f"**{ms_v3['mape']:.2f}% ({ms_v3['bias']:+.1f}%)** |"
@@ -162,31 +258,28 @@ def run_tier1_pv() -> tuple[str, dict]:
     gw40 = calc_gao_wen_coefficient({40: 30})
     mono_ok = gw30 < gw35 < gw40
 
-    md = f"""## 一、第一重：PVGIS 2023 卫星基准对标与光伏修正消融实验
+    md = f"""## 一、第一重：PVGIS 2023 卫星基准对标与光伏 7 模型横向选型/消融实验
 
 - **数据源**：{source_desc}
-- **对比口径**：真实光伏电站按最佳倾角（约 28° 朝南）安装，而公开天气接口只提供**水平面辐照度 GHI**。
+- **对比口径**：与论文表 2 及 `external_validation/compute_master_metrics.py` 完全一致，真实光伏电站按最佳倾角（约 28° 朝南）安装，而公开天气接口只提供**水平面辐照度 GHI**。
 
 | 模型方案 | 样本数 n | MAPE | RMSE (W/kWp) | 电量总偏差 Bias | $R^2$ |
 |---|---:|---:|---:|---:|---:|
-| 旧版 V2（水平 GHI 直算倾角电站） | {m_old['n']} | {m_old['mape']:.2f}% | {m_old['rmse']:.1f} | {m_old['bias']:+.2f}% | {m_old['r2']:.4f} |
-| **新版 V3（GHI → 28° POA 转换 + NOCT）** | {m_v3['n']} | **{m_v3['mape']:.2f}%** | **{m_v3['rmse']:.1f}** | **{m_v3['bias']:+.2f}%** | **{m_v3['r2']:.4f}** |
-| 理论上限（直接输入 PVGIS 真实斜面 $G_i$） | {m_oracle['n']} | {m_oracle['mape']:.2f}% | {m_oracle['rmse']:.1f} | {m_oracle['bias']:+.2f}% | {m_oracle['r2']:.4f} |
+{chr(10).join(model_rows_md)}
 
 ### 分季节消融对比（MAPE / 电量偏差）
 
-| 季节 | 样本数 | 旧版 V2 (水平直算) | 新版 V3 (28° POA 转换) |
+| 季节 | 样本数 | M0（传统水平直算） | 本文择优（Hay-Davies + NOCT + 轻载） |
 |---|---:|---:|---:|
 {chr(10).join(season_lines)}
 
 - **光伏高温影响系数公式(1-19) Bug 修复校验**（持续 30 天）：`30°C → {gw30:.5f}` < `35°C → {gw35:.5f}` < `40°C → {gw40:.5f}`（单调递增校验：{'✅ 通过' if mono_ok else '❌ 失败'}；修复前 40°C 反而小于 30°C）。
 """
-    return md, {'old_mape': m_old['mape'], 'v3_mape': m_v3['mape'], 'v3_r2': m_v3['r2'], 'mono_ok': mono_ok}
+    return md, {'old_mape': m_m0['mape'], 'v3_mape': m_v3['mape'], 'v3_r2': m_v3['r2'], 'mono_ok': mono_ok}
 
 
 def run_tier2_macro_anchors() -> tuple[str, dict]:
-    tilted_p = Path(r'C:\Users\21014\power-risk-model\data\pvgis_hefei_2023.json')
-    horiz_p = Path(r'C:\Users\21014\power-risk-model\data\pvgis_hefei_2023_horizontal.json')
+    tilted_p, horiz_p = _resolve_pvgis_paths()
 
     data_note = ''
     if tilted_p.exists() and horiz_p.exists():

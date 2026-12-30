@@ -28,7 +28,7 @@ from docx.shared import Cm, Pt, RGBColor
 sys.stdout.reconfigure(encoding='utf-8')
 
 PAPER_DIR = Path(__file__).resolve().parent.parent
-MD_PATH = PAPER_DIR / '节能减排竞赛_科技作品说明书.md'
+MD_PATH = PAPER_DIR / '第十九届节能减排国赛_科技作品说明书_盲审稿.md'
 DOCX_PATH = PAPER_DIR / '全国大学生节能减排竞赛_科技作品说明书.docx'
 
 NAVY = (20, 56, 100)

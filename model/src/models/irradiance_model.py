@@ -3,20 +3,21 @@
 
 背景：
   · 和风太阳辐射接口按次收费，只给合肥调用真实水平面总辐照度 GHI；其余城市用本模型估算。
-  · 实际光伏电站通常按最佳倾角（安徽约 28° 朝南）安装，因此 V3 新增
-    Erbs 散射分解 + Liu-Jordan 各向同性斜面转换（GHI → POA），消除“水平面直算倾角电站”的系统偏差。
+  · 实际光伏电站通常按最佳倾角（安徽约 28° 朝南）安装，因此采用
+    Erbs 散射分解 + Hay-Davies (1980) 各向异性斜面转换（GHI → POA），消除“水平面直算倾角电站”的系统偏差。
 
 核心模块：
   ① 太阳几何与时差方程 (_solar_geometry / solar_elevation)
   ② 晴空辐照度 —— Haurwitz 模型 (clear_sky_ghi)
   ③ 云量衰减   —— Kasten-Czeplak 模型 (cloud_attenuation)
-  ④ 斜面转换   —— Erbs 分解 + Liu-Jordan 模型 (ghi_to_poa / estimate_poa)
+  ④ 斜面转换   —— Erbs 分解 + Hay-Davies (1980) 各向异性模型 (ghi_to_poa / estimate_poa)
 
 参考文献：
   Haurwitz, B. (1945). Insolation in relation to cloudiness and cloud density.
   Kasten, F. & Czeplak, G. (1980). Solar and terrestrial radiation dependent on cloud.
   Erbs, D. G., Klein, S. A. & Duffie, J. A. (1982). Estimation of the diffuse radiation fraction.
   Liu, B. Y. H. & Jordan, R. C. (1960). Interrelationship and characteristic distribution of radiation.
+  Hay, J. E. & Davies, J. A. (1980). Calculation of the solar radiation incident on an inclined surface.
 """
 import math
 from datetime import datetime

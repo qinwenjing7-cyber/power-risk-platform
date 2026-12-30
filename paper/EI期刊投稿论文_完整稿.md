@@ -13,7 +13,7 @@
 
 ## 摘要
 
-**目的**：针对“双碳”转型背景下高比例新能源渗透与极端气象频发叠加引发的省级电网“保供缺电”与“弃风光消纳”并存难题，以及缺乏私有调度数据时开源模型物理失真严重、贪心规则调度跨日储能耗竭等问题，提出一种极端气象耦合的供需闭环校准建模、ALARP 双维风险评估与全局低碳协同优化方法。**方法**：首先，针对公开气象接口仅含水平辐照与 10 m 风速的局限，构建集成华东气溶胶修正（0.82）的 Hay-Davies (1980) 28° 斜面辐照转换与逆变器轻载效率折减、10 m→120 m 边界层风切变与 IEC 61400-12-1 空气密度修正曲线、基于国家发改委安徽工作日典型曲线（峰谷差 26.7%）与法定节假日系数（春节 0.75）的 C¹ 平滑饱和 tanh 温湿负荷模型，修复光伏高温影响系数符号反转缺陷，并建立计及火电最小技术出力、爬坡、弹性联络线与储能荷电状态（SOC）的 24 h 闭环调度模型；其次，基于 ALARP 准则将失负荷风险 R_cut 与弃风光风险 R_NEC 统一映射为 0~100 分综合风险指数（CRI），耦合生态环境部与国家统计局公告 2024 年第 33 号全国平均碳排放因子（0.5366 tCO₂/MWh）量化减排收益；进一步构建计及化石能源碳交易成本（0.8325 tCO₂/MWh × 90 元/tCO₂）、深度调峰附加煤耗及极值削峰比的全局混合整数线性规划（MILP）低碳优化调度模型（HiGHS 求解器），拓展至 72 h 连续复合高温热浪跨日推演；最后联合欧盟 PVGIS 2023 全年 8 760 h 卫星基准、国家电网真实并网风电场/光伏电站 15 min 实测（Nature Scientific Data 2022）、2024—2025 安徽真实创纪录高温日 ERA5 复盘与 2023 全年月度用电开展多维度独立验证。**结果**：经物理校准与 7 模型横向选型后，光伏出力预测 MAPE 由传统水平直算法（M0）的 21.97% 降至 **6.97%**（Bias = -0.31%，R² = 0.9842），全面优于各向同性 Liu-Jordan (9.12%) 与 Klucher (8.60%) 模型；风电年等效利用小时由 84 h 修正至 2 001 h，合肥 40 °C 晚峰锚定在 13.49 GW（2025 年实测 13.71 GW）。在外部真实数据验证中：国网 99 MW 真实风电场引入空气密度修正后剔除限电 NMAE 由 9.53% 降至 8.48%、R² 由 0.5490 升至 0.6226（r = 0.8962），50 MW 光伏电站 NMAE 由 8.79% 降至 6.79%、R² 升至 0.7653；复盘 2025 年 8 月 21 日安徽创历史新高日（官方 68.57 GW / 1 405 GWh），模型预测日峰 **69.71 GW（+1.66%）**、日用电量 **1 363.3 GWh（-2.97%）**；2023 全年 12 个月用电占比相关性达 **r = 0.9457（MAPE = 3.40%）**。安徽省 16 市实证表明：41 °C 高温热浪下全套源-网-荷-储协同可使全省平均 CRI 由 77.3 降至 49.9，单日减少切负荷 74 759 MWh、减碳 35 255 tCO₂；春季风光大发日单开煤电深度调峰可纯增纳绿电 63 804 MWh（减碳 34 237 tCO₂），并证实机械叠加午间荷侧削峰将反向加剧弃电（CRI 由 53.3 回弹至 61.2）；相比确定性优先级规则，全局 MILP（单市 24 h 协同耗时 34.4 ms、72 h 耗时 74.1 ms）使 24 h 与 72 h 连续热浪切负荷再降 25.0% 与 24.3%（120 697 → 91 371 MWh），彻底消除规则调度 Day 2—3 储能 SOC 锁零缺陷；2035 年“源网荷储协同路径”可在保持 46.2% 高绿电渗透率与 9 509.9 万 tCO₂/年减排（潜在碳市场价值 76.1~95.1 亿元/年）的同时将保供风险由 89.1 压降至 6.1。**结论**：所提物理校准、ALARP 双维判据与全局低碳 MILP 框架在无私有调度数据条件下具有高可信度、跨数据源泛化洞察与毫秒级求解效率，可为高比例新能源省级电网应对极端气象保供与双碳协同转型提供定量决策依据。
+**目的**：针对“双碳”转型背景下高比例新能源渗透与极端气象频发叠加引发的省级电网“保供缺电”与“弃风光消纳”并存难题，以及缺乏私有调度数据时开源模型物理失真严重、贪心规则调度跨日储能耗竭等问题，提出一种极端气象耦合的供需闭环校准建模、ALARP 双维风险评估与全局低碳协同优化方法。**方法**：首先，针对公开气象接口仅含水平辐照与 10 m 风速的局限，构建集成华东气溶胶修正（0.82）的 Hay-Davies (1980) 28° 斜面辐照转换与逆变器轻载效率折减、10 m→120 m 边界层风切变与 IEC 61400-12-1 空气密度修正曲线、基于国家发改委安徽工作日典型曲线（峰谷差 26.7%）与法定节假日系数（春节 0.75）的 C¹ 平滑饱和 tanh 温湿负荷模型，修复光伏高温影响系数符号反转缺陷，并建立计及火电最小技术出力、爬坡、弹性联络线与储能荷电状态（SOC）的 24 h 闭环调度模型；其次，基于 ALARP 准则将失负荷风险 R_cut 与弃风光风险 R_NEC 统一映射为 0~100 分综合风险指数（CRI），耦合生态环境部与国家统计局公告 2024 年第 33 号全国平均碳排放因子（0.5366 tCO₂/MWh）量化减排收益；进一步构建计及化石能源碳交易成本（0.8325 tCO₂/MWh × 90 元/tCO₂）、深度调峰附加煤耗及极值削峰比的全局混合整数线性规划（MILP）低碳优化调度模型（HiGHS 求解器），拓展至 72 h 连续复合高温热浪跨日推演；最后联合欧盟 PVGIS 2023 全年 8 760 h 卫星基准、国家电网真实并网风电场/光伏电站 15 min 实测（Nature Scientific Data 2022）、2024—2025 安徽真实创纪录高温日 ERA5 复盘与 2023 全年月度用电开展多维度独立验证。**结果**：经物理校准与 7 模型横向选型后，光伏出力预测 MAPE 由传统水平直算法（M0）的 21.97% 降至 **6.97%**（Bias = -0.31%，R² = 0.9842），全面优于各向同性 Liu-Jordan (9.12%) 与 Klucher (8.60%) 模型；典型 120 m IEC IIIB 风电与区域风廊参数校准下年等效利用小时由 84 h 修正至 2 001 h，合肥 40 °C 晚峰锚定在 13.49 GW（2025 年实测 13.71 GW）。在外部真实数据验证中，场站级功率转化与密度修正检验表明：国网 99 MW 风电场（实测轮毂风速）引入空气密度修正后剔除限电 NMAE 由 9.53% 降至 8.48%、R² 由 0.5490 升至 0.6226（r = 0.8962），50 MW 光伏电站（站内总辐照 TSI 驱动功率转化模块）NMAE 由 8.79% 降至 6.79%、R² 升至 0.7653；宏观复盘 2025 年 8 月 21 日安徽创历史新高日（官方 68.57 GW / 1 405 GWh），模型预测日峰 **69.71 GW（+1.66%）**、日用电量 **1 363.3 GWh（-2.97%）**；2023 全年 12 个月用电占比相关性达 **r = 0.9457（MAPE = 3.40%）**。安徽省 16 市实证表明：41 °C 高温热浪下全套源-网-荷-储协同可使全省平均 CRI 由 77.3 降至 49.9，单日减少切负荷 74 759 MWh、减碳 35 255 tCO₂；春季风光大发日单开煤电深度调峰可纯增纳绿电 63 804 MWh（减碳 34 237 tCO₂），并证实机械叠加午间荷侧削峰将反向加剧弃电（CRI 由 53.3 回弹至 61.2）；相比确定性优先级规则，全局 MILP（本机测试亚百毫秒级，桌面基准 24 h 34.4 ms、72 h 74.1 ms）使 24 h 与 72 h 连续热浪切负荷再降 25.0% 与 24.3%（120 697 → 91 371 MWh），彻底消除规则调度 Day 2—3 储能 SOC 锁零缺陷；2035 年“源网荷储协同路径”**情景模拟**可在保持 46.2% 高绿电渗透率与 9 509.9 万 tCO₂/年避免排放基准（潜在碳市场参考价值 76.1~95.1 亿元/年）的同时将保供风险由 89.1 压降至 6.1。**结论**：所提物理校准、ALARP 双维判据与全局低碳 MILP 框架在无私有调度数据条件下具有高可信度、跨数据源泛化洞察与毫秒级求解效率，可为高比例新能源省级电网应对极端气象保供与双碳协同转型提供定量决策依据。
 
 **关键词**：新型电力系统；极端气象；源-网-荷-储闭环调度；ALARP 准则；双维风险评估；混合整数线性规划（MILP）；低碳协同
 
@@ -21,7 +21,7 @@
 
 ## Abstract
 
-**Objective**: Under the dual pressures of carbon neutrality targets and intensifying extreme weather events, provincial power systems with high renewable penetration simultaneously face power-supply shortages and renewable-energy curtailment. Moreover, the unavailability of proprietary grid dispatch data commonly causes severe physical bias in open-data models, while myopic greedy dispatch rules suffer from inter-day storage depletion during multi-day disasters. To address these issues, a grey-box calibrated modeling, ALARP dual-dimensional risk assessment, and global low-carbon optimal coordination framework is proposed using Anhui Province as an empirical case. **Methods**: First, to overcome public weather data limitations (horizontal irradiance and 10 m wind speed only), an East-China-aerosol-corrected (0.82) Hay-Davies (1980) GHI-to-28° POA transposition model with low-irradiance inverter part-load efficiency, a 10 m-to-120 m wind-shear and IEC 61400-12-1 air-density-normalized IEC IIIB wind model, and a C¹-smooth saturated tanh thermo-hygrometric load model calibrated against the official Anhui workday profile (peak-valley ratio 26.7%) with statutory holiday factors (Spring Festival 0.75) are established, correcting a sign-inversion defect in the conventional PV high-temperature impact coefficient. Second, load-shedding risk (R_cut) and curtailment risk (R_NEC) derived from a 24 h closed-loop source-grid-load-storage dispatch are unified into a 0–100 Composite Risk Index (CRI) under the ALARP principle, coupled with the official 2022 national grid average emission factor (0.5366 tCO₂/MWh, Announcement No. 33 of 2024). Third, a global mixed-integer linear programming (MILP) dispatch model incorporating fossil carbon trading costs (0.8325 tCO₂/MWh × 90 CNY/tCO₂), deep-peaking coal penalties, binary storage exclusivity, and minimax peak-shedding ratios is solved via HiGHS across both 24 h and 72 h continuous compound heatwaves. Multi-source validation is conducted against full-year 8,760 h PVGIS 2023 satellite benchmarks, real State Grid wind/solar plant measurements (Nature Scientific Data 2022), ERA5-driven 2024–2025 Anhui record-heatwave backtests, and full-year 2023 provincial monthly consumption. **Results**: Through systematic model selection and calibration, PV output MAPE drops from 21.97% (conventional horizontal baseline M0) to **6.97%** (Bias = -0.31%, R² = 0.9842), strictly outperforming isotropic Liu-Jordan (9.12%) and Klucher (8.60%) models; wind equivalent utilization hours recover from 84 h to 2,001 h; and Hefei's 40 °C peak load is anchored at 13.49 GW (versus the 2025 observed peak of 13.71 GW). On independent real-world benchmarks, air-density correction lowers State Grid 99 MW wind-farm non-curtailed NMAE from 9.53% to 8.48% (R² from 0.5490 to 0.6226), while 50 MW solar-plant NMAE drops from 8.79% to 6.79% (R² = 0.7653). Backtesting Anhui's August 21, 2025 record heatwave (official 68.57 GW / 1,405 GWh) yields **69.71 GW (+1.66%)** and **1,363.3 GWh (-2.97%)**, and 2023 full-year monthly share correlation reaches **r = 0.9457 (MAPE = 3.40%)**. Across Anhui's 16 cities, full coordination under a 41 °C heatwave lowers provincial average CRI from 77.3 to 49.9, avoiding 74,759 MWh of load shedding and 35,255 tCO₂ in a single day, whereas deep coal flexibility alone during spring renewable surpluses absorbs an extra 63,804 MWh of clean electricity (34,237 tCO₂ avoided) and confirms that indiscriminate demand shedding worsens curtailment (rebounding CRI from 53.3 to 61.2). Compared with the greedy rule, global MILP (34.4 ms/city for 24 h coordinated; 74.1 ms/city for 72 h) further cuts coordinated load shedding by 25.0% (24 h) and 24.3% (72 h, from 120,697 to 91,371 MWh) by pre-charging storage overnight and eliminating Day 2–3 SOC depletion collapse. Over 2026–2035, the coordinated pathway sustains 46.2% green penetration and 95.10 MtCO₂/yr emission reduction (7.61–9.51 billion CNY/yr carbon-market value) while suppressing supply-shortage risk from 89.1 to 6.1. **Conclusions**: The proposed framework achieves high physical fidelity, transparent cross-region applicability, strong weight robustness (Spearman ρ_s = 1.0000), and millisecond-level optimization efficiency without proprietary grid data.
+**Objective**: Under the dual pressures of carbon neutrality targets and intensifying extreme weather events, provincial power systems with high renewable penetration simultaneously face power-supply shortages and renewable-energy curtailment. Moreover, the unavailability of proprietary grid dispatch data commonly causes severe physical bias in open-data models, while myopic greedy dispatch rules suffer from inter-day storage depletion during multi-day disasters. To address these issues, a grey-box calibrated modeling, ALARP dual-dimensional risk assessment, and global low-carbon optimal coordination framework is proposed using Anhui Province as an empirical case. **Methods**: First, to overcome public weather data limitations (horizontal irradiance and 10 m wind speed only), an East-China-aerosol-corrected (0.82) Hay-Davies (1980) GHI-to-28° POA transposition model with low-irradiance inverter part-load efficiency, a 10 m-to-120 m wind-shear and IEC 61400-12-1 air-density-normalized IEC IIIB wind model, and a C¹-smooth saturated tanh thermo-hygrometric load model calibrated against the official Anhui workday profile (peak-valley ratio 26.7%) with statutory holiday factors (Spring Festival 0.75) are established, correcting a sign-inversion defect in the conventional PV high-temperature impact coefficient. Second, load-shedding risk (R_cut) and curtailment risk (R_NEC) derived from a 24 h closed-loop source-grid-load-storage dispatch are unified into a 0–100 Composite Risk Index (CRI) under the ALARP principle, coupled with the official 2022 national grid average emission factor (0.5366 tCO₂/MWh, Announcement No. 33 of 2024). Third, a global mixed-integer linear programming (MILP) dispatch model incorporating fossil carbon trading costs (0.8325 tCO₂/MWh × 90 CNY/tCO₂), deep-peaking coal penalties, binary storage exclusivity, and minimax peak-shedding ratios is solved via HiGHS across both 24 h and 72 h continuous compound heatwaves. Multi-source validation is conducted against full-year 8,760 h PVGIS 2023 satellite benchmarks, real State Grid wind/solar plant measurements (Nature Scientific Data 2022), ERA5-driven 2024–2025 Anhui record-heatwave backtests, and full-year 2023 provincial monthly consumption. **Results**: Through systematic model selection and calibration, PV output MAPE drops from 21.97% (conventional horizontal baseline M0) to **6.97%** (Bias = -0.31%, R² = 0.9842), strictly outperforming isotropic Liu-Jordan (9.12%) and Klucher (8.60%) models; under typical 120 m IEC IIIB turbine and wind-corridor assumptions, wind equivalent utilization hours recover from 84 h to 2,001 h; and Hefei's 40 °C peak load is anchored at 13.49 GW (versus the 2025 observed peak of 13.71 GW). In external station-level power-conversion tests, air-density correction lowers State Grid 99 MW wind-farm non-curtailed NMAE from 9.53% to 8.48% (R² from 0.5490 to 0.6226, using measured hub wind speed), while 50 MW solar-plant irradiance-to-power conversion driven by on-site TSI drops NMAE from 8.79% to 6.79% (R² = 0.7653). Backtesting Anhui's August 21, 2025 record heatwave (official 68.57 GW / 1,405 GWh) yields **69.71 GW (+1.66%)** and **1,363.3 GWh (-2.97%)**, and 2023 full-year monthly share correlation reaches **r = 0.9457 (MAPE = 3.40%)**. Across Anhui's 16 cities, full coordination under a 41 °C heatwave lowers provincial average CRI from 77.3 to 49.9, avoiding 74,759 MWh of load shedding and 35,255 tCO₂ in a single day, whereas deep coal flexibility alone during spring renewable surpluses absorbs an extra 63,804 MWh of clean electricity (34,237 tCO₂ avoided) and confirms that indiscriminate demand shedding worsens curtailment (rebounding CRI from 53.3 to 61.2). Compared with the greedy rule, global MILP (sub-100 ms/city on test machines; desktop reference 34.4 ms for 24 h coordinated and 74.1 ms for 72 h) further cuts coordinated load shedding by 25.0% (24 h) and 24.3% (72 h, from 120,697 to 91,371 MWh) by pre-charging storage overnight and eliminating Day 2–3 SOC depletion collapse. Over 2026–2035 **scenario simulations**, the coordinated pathway sustains 46.2% green penetration and 95.10 MtCO₂/yr avoided-emission baseline (7.61–9.51 billion CNY/yr reference carbon-market value) while suppressing supply-shortage risk from 89.1 to 6.1. **Conclusions**: The proposed framework achieves high physical fidelity, transparent cross-region applicability, strong weight robustness (Spearman ρ_s = 1.0000), and millisecond-level optimization efficiency without proprietary grid data.
 
 **Keywords**: new power system; extreme weather; closed-loop source-grid-load-storage dispatch; ALARP principle; dual-dimensional risk assessment; mixed-integer linear programming (MILP); low-carbon coordination
 
@@ -65,7 +65,7 @@
 
 1. **提出面向公开气象数据的灰箱物理精细化校准与四重交叉验证框架**：集成 Erbs + Hay-Davies (1980) 各向异性 28° POA 斜面转换与华东气溶胶修正（0.82）、10 m→120 m 边界层风切变与风廊加速曲线、日内双峰 C¹ 平滑饱和 tanh 负荷模型，修复光伏高温影响系数符号反转缺陷，并以“PVGIS 8 760 h 卫星横向模型选型与逐级消融 + 省统计公报锚定 + 典型场景回溯 + 灵活性消融”确立工程可信度。
 2. **建立 ALARP 保供-消纳双维统一风险指数（CRI）并揭示分型调控边界规律**：将 $R_{\text{cut}}$ 与 $R_{\text{NEC}}$ 映射为 0~100 分 CRI 指数并耦合国家最新碳排放因子（0.5366 tCO₂/MWh），通过权重扰动敏感性检验验证排序高度稳健（$\rho_s = 1.0000$）；实证揭示了弃风光主导日机械叠加荷侧削峰将反向加剧弃电的调控边界法则。
-3. **构建计及碳交易与深度调峰惩罚的全局低碳 MILP 模型并完成 72 h 跨日推演**：基于 HiGHS 求解器实现单市 24 h 热浪/寒潮 34~45 ms / 72 h 74~80 ms 求解，通过夜间低谷跨日预充彻底消除规则调度 Day 2—3 储能耗竭锁零缺陷，量化极端保供期边际煤耗与失负荷间的真实权衡，并与 2026—2035 三路径长期演化贯通。
+3. **构建计及碳交易与深度调峰惩罚的全局低碳 MILP 模型并完成 72 h 跨日推演**：基于 HiGHS 求解器实现单市亚百毫秒级求解（桌面测试基准 24 h 热浪/寒潮 34~45 ms、72 h 74~80 ms；Linux 容器复测约 5~15 ms，随硬件与求解器版本变化），通过夜间低谷跨日预充彻底消除规则调度 Day 2—3 储能耗竭锁零缺陷，量化极端保供期边际煤耗与失负荷间的真实权衡，并与 2026—2035 三路径长期情景模拟贯通。
 
 本文总体技术路线如图 1 所示。
 
@@ -165,7 +165,7 @@ $$S_{\text{curtail}} = \begin{cases} 18 \cdot (r_{\text{curt}} / 0.02), & r_{\te
 
 ### 3.2 双碳减排核算与源-网-荷-储协同策略参数
 
-采用全国煤电平均供电标准煤耗 $e_{\text{coal}} = 0.302\,\text{tce/MWh}$ 及生态环境部、国家统计局《关于发布 2022 年电力二氧化碳排放因子的公告》（公告 2024 年第 33 号）发布的全国电力平均二氧化碳排放因子 $e_{\text{CO}_2} = 0.5366\,\text{tCO}_2/\text{MWh}$[20]，单日额外绿电增纳量 $\Delta E_{\text{curt}}$ 与零碳需求响应节电量 $\Delta E_{\text{DR}}$ 折算的节煤量 $\Delta M_{\text{coal}}$ 与减碳量 $\Delta M_{\text{CO}_2}$ 为：
+采用全国煤电平均供电标准煤耗 $e_{\text{coal}} = 0.302\,\text{tce/MWh}$ 及生态环境部、国家统计局《关于发布 2022 年电力二氧化碳排放因子的公告》（公告 2024 年第 33 号）发布的全国电力平均二氧化碳排放因子 $e_{\text{CO}_2} = 0.5366\,\text{tCO}_2/\text{MWh}$[20] 作为**保守避免排放核算基准**（同一公告发布的化石能源电力排放因子 $0.8325\,\text{tCO}_2/\text{MWh}$ 仅作高碳替代上限参考，二者均不等同于特定省级电网实时边际排放因子），单日额外绿电增纳量 $\Delta E_{\text{curt}}$ 与零碳需求响应节电量 $\Delta E_{\text{DR}}$ 折算的节煤量 $\Delta M_{\text{coal}}$ 与避免排放量 $\Delta M_{\text{CO}_2}$ 为：
 
 $$\Delta M_{\text{coal}} = e_{\text{coal}}(\Delta E_{\text{curt}} + \Delta E_{\text{DR}}),\qquad \Delta M_{\text{CO}_2} = e_{\text{CO}_2}(\Delta E_{\text{curt}} + \Delta E_{\text{DR}}) \tag{17}$$
 
@@ -225,7 +225,7 @@ $$E_t = E_{t-1} + \eta_{\text{st}} P_{\text{ch},t} - P_{\text{dis},t}/\eta_{\tex
 
 | 核心宏观校验指标 | 官方 / 实测基准 | 文献常规简化基准法（对照方法） | **本文灰箱物理校准模型** | 偏差诊断与改进机理 |
 |---|---:|---:|---:|---|
-| 风电年等效利用小时（安徽风廊） | **2 130 ~ 2 180 h** | 84 h（10 m 地面风速直算法） | **2 001 h（-7.2%）** | 10 m→120 m 风切变 + 密度修正 |
+| 风电年等效利用小时（典型风廊参数校准值） | **2 130 ~ 2 180 h** | 84 h（10 m 地面风速直算法） | **2 001 h（-7.2%）** | 120 m IIIB 机型假设 + 风廊增益 + 密度修正 |
 | 光伏年利用小时（真实 GHI→POA） | **1 150 ~ 1 180 h**（并网） | 1 171 h（水平辐照直算法） | **1 301 h**（并网折算 **1 197 h**） | Hay-Davies 倾角转换 + 轻载效率 |
 | 光伏年利用小时（云量兜底估算） | **1 150 ~ 1 286 h** | 1 653 h（无气溶胶晴空模型） | **1 371 h** | 气溶胶透过率 0.82 修正虚高 |
 | 负荷日内峰谷差率 | **26.7%**（发改委安徽典型曲线） | ~0.5%（恒定日基线法） | **26.7%** | 对齐发改委公开安徽工作日基线 |
@@ -241,22 +241,22 @@ $$E_t = E_{t-1} + \eta_{\text{st}} P_{\text{ch},t} - P_{\text{dis},t}/\eta_{\tex
 
 五类典型气象日回溯仿真表明：春秋温和日切负荷率 0.0%（CRI = 24.8，轻微弃风光 2.9%）；40 °C 热浪准确触发保供极高风险（切负荷率 22.7%、CRI = 95.1）；-5 °C 寒潮触发保供高风险（切负荷率 13.4%、CRI = 75.0）；梅雨连阴日低风险均衡（CRI = 3.0）；皖北晴风日准确触发弃风光高风险（弃率 68.5%、CRI = 82.0）。在皖北春季晴风日开展灵活性梯度消融：相比“常规火电 55% 最小出力 + 无储能”（弃率 76.3%、弃电 78 733 MWh），实施“30% 深调 + 900 MW 储能”后弃率降至 56.5%，单日多消纳绿电 **20 418 MWh**、额外减碳 **10 956 tCO₂**。
 
-### 4.4 独立外部真实电网与场站数据跨源验证
+### 4.4 外部真实并网场站功率转化与历史极端事件验证
 
-为进一步检验模型在真实并网环境与历史极端事件下的泛化表现，引入三套独立外部公开数据源开展对比验证（如表 4 所示）：① **国家电网真实并网风电场（99 MW）与光伏电站（50 MW）**连续 2 年 15 min 实测记录（*Nature Scientific Data*, 2022[24]）；② **ERA5 真实 16 市逐小时气象驱动的 2024—2025 年安徽历史创纪录高温日复盘**；③ **2023 年安徽省官方全年月度用电量序列**（3 214 亿 kWh）。需坦诚说明：安徽工作日 24 h 曲线与 2022 年 16 市用电占比已被用于参数标定，不作为盲测指标；而表 4 所列均为**未参与参数拟合并网场站/历史事件/全年序列的独立检验结果**。
+为检验各物理子模块在真实并网环境与历史极端事件下的适用边界，引入三套外部公开数据源开展分层验证（如表 4 所示）：① **国家电网真实并网风电场（99 MW）与光伏电站（50 MW）**连续 2 年 15 min 实测记录（*Nature Scientific Data*, 2022[24]）；② **ERA5 真实 16 市逐小时气象驱动的 2024—2025 年安徽历史创纪录高温日复盘**（官方极值与公告出处已归档于 `official_benchmarks.json`）；③ **2023 年安徽省官方全年月度用电量序列**（3 214 亿 kWh）。需明确区分三类验证边界：**安徽工作日 24 h 曲线与 2022 年 16 市用电占比已被用于参数标定，不作为盲测指标**；**PVGIS 2023（8 760 h）承担“GHI → 28° POA 斜面转换”全链路验证**；而国网 99 MW 风电（实测轮毂风速）与 50 MW 光伏（站内总辐照 `TSI`）属于**场站级功率转化与空气密度修正模块验证**（因该脱敏竞赛数据集未披露光伏组件倾角、方位角与辐射传感面元数据，50 MW 试验仅检验辐照—温升—逆变器轻载功率转化，不作为 GHI→POA 斜面转换依据）。
 
-**表 4  独立外部真实并网场站与历史极端事件跨源验证汇总**
-**Table 4 Cross-source validation on independent real-world power plants and historical extreme events**
+**表 4  外部真实并网场站（功率转化模块）与历史极端事件（宏观负荷）分层验证汇总**
+**Table 4 Stratified validation on real-world power plants (power-conversion module) and historical extreme events (macro load)**
 
-| 外部验证基准 | 样本与评估口径 | 对照基准结果 | **本文校准模型结果** | 关键物理洞察 |
+| 外部验证基准 | 样本与输入口径 | 对照基准结果 | **本文校准模型结果** | 验证范围与物理洞察 |
 |---|---|---:|---:|---|
-| 国网 99 MW 风电场（实测轮毂风） | 2 年 15 min，剔除 0.36% 限电 | 无密度修正：NMAE 9.53% / R² 0.5490 | **加密度修正：NMAE 8.48% / R² 0.6226**（r = 0.8962） | 高原低气压（888.4 hPa）致空气密度仅为海平面 89.7%，修正后 Bias 由 +6.57% 降至 +4.19% |
-| 国网 99 MW 风电场（跨区切变警示） | 误将安徽城市站 2.033× 套用高原测风塔 | 实测 `v_hub/v_10m` = 1.133× | NMAE 40.26% / R² -2.89 | 证实功率曲线通用，但风切变指数须按测点地形分区域配置 |
-| 国网 50 MW 光伏电站（总辐射 TSI） | 2 年白天 15 min（n = 34 411） | 无温升 M0：NMAE 8.79% / R² 0.6616 | **NOCT+轻载：NMAE 6.79% / R² 0.7653**（中位 APE 7.51%） | 高出力 35–50 MW 段 MAPE 低至 4.8%；注：原表“GHI”列实为散射辐照 DHI |
-| **2025-08-21 安徽创历史新高日** | ERA5 16 市实测气象（官方 68.57 GW） | 传统指数法：108.85 GW（+58.74%） | **69.71 GW（误差 +1.66%）** | 闭环推演准确识别 9/16 市承压（常规无协同） |
-| **2025-08-21 全省日用电量** | 官方 1 405 GWh（14.05 亿 kWh） | 传统指数法：1 755.2 GWh（+24.93%） | **1 363.3 GWh（误差 -2.97%）** | 替换为 26.7% 真实工作日曲线后误差显著收敛 |
-| **2024-08-05 安徽高温极值日** | 增速折算官方 63.54 GW | 传统指数法：105.98 GW（+66.79%） | **64.90 GW（误差 +2.14%）** | 跨年份热浪稳健性良好 |
-| 2023 全年 12 个月用电占比 | 官方 3 214 亿 kWh（含春节） | 传统指数法：r = 0.8244 / MAPE 5.31% | **r = 0.9457 / MAPE 3.40%**（3—12 月 r = 0.9671） | 纳入春节工业停工系数（0.75）后全年拟合大幅跃升 |
+| 国网 99 MW 风电场（实测轮毂风） | 2 年 15 min，剔除 0.36% 疑似限电 | 无密度修正：NMAE 9.53% / R² 0.5490 | **加密度修正：NMAE 8.48% / R² 0.6226**（r = 0.8962） | 场站级功率曲线验证；高原低气压（888.4 hPa）致空气密度仅为海平面 89.7%，修正后 Bias 由 +6.57% 降至 +4.19% |
+| 国网 99 MW 风电场（跨区切变警示） | 误将安徽城市站 2.033× 套用高原测风塔 | 实测 `v_hub/v_10m` = 1.133× | NMAE 40.26% / R² -2.89 | 证实风切变指数须按测点地形分区域配置，不可跨地形直接套用 |
+| 国网 50 MW 光伏电站（站内 TSI） | 2 年白天 15 min（n = 34 411） | 无温升 M0：NMAE 8.79% / R² 0.6616 | **NOCT+轻载：NMAE 6.79% / R² 0.7653**（中位 APE 7.51%） | 场站级辐照→功率转化验证（不含 GHI→POA 转换）；因脱敏未公开传感面倾角，不作斜面转换结论 |
+| **2025-08-21 安徽创历史新高日** | ERA5 16 市实测气象（官方 68.57 GW） | 传统指数法：108.85 GW（+58.74%） | **69.71 GW（误差 +1.66%）** | 宏观负荷复盘（出处归档于 `official_benchmarks.json`）；常规无协同下识别 9/16 市承压 |
+| **2025-08-21 全省日用电量** | 官方 1 405 GWh（14.05 亿 kWh） | 传统指数法：1 755.2 GWh（+24.93%） | **1 363.3 GWh（误差 -2.97%）** | 替换为 26.7% 真实工作日曲线后日总电量误差显著收敛 |
+| **2024-08-05 安徽高温极值日** | 由 2025 峰值与同比 +7.92% 折算 63.54 GW | 传统指数法：105.98 GW（+66.79%） | **64.90 GW（误差 +2.14%）** | 跨年份热浪稳健性良好（注：63.54 GW 为同比增速折算值） |
+| 2023 全年 12 个月用电占比 | 官方 3 214 亿 kWh（含春节） | 传统指数法：r = 0.8244 / MAPE 5.31% | **r = 0.9457 / MAPE 3.40%**（3—12 月 r = 0.9671） | 纳入春节工业停工系数（0.75）后全年季节拟合显著提升 |
 
 此外，2025 年 8 月合肥市实测最高负荷 13.71 GW，本文喂入 ERA5 25 km 网格气象得 12.65 GW（-7.72%），偏低主因是再分析网格平滑掉了约 1.5~2.0 °C 的特大城市热岛峰值温差。
 
@@ -342,25 +342,25 @@ $$E_t = E_{t-1} + \eta_{\text{st}} P_{\text{ch},t} - P_{\text{dis},t}/\eta_{\tex
 **图 6  确定性优先级规则调度与全局低碳 MILP 优化在 24 h 与 72 h 连续复合热浪下的性能对比**
 **Fig. 6 Performance comparison between greedy priority rule and global low-carbon MILP under 24 h and 72 h compound heatwaves**
 
-结果揭示两项核心规律：① HiGHS 求解器单市 24 h 热浪/寒潮仅 **34~45 ms**（72 h 约 **74~80 ms**），MILP 利用夜间低谷提前满充储能，在 24 h 协同热浪下将切负荷再降 **25.0%**、平均最大切负荷率由 9.56% 压至 **5.04%**，春季风光大发日额外消纳绿电 **7 833 MWh（+4 203 tCO₂）**；② 面对连续 3 日 41—42 °C 高温少风，规则调度下合肥储能在 Day 1 晚峰放空后**停滞于 0.0% SOC 长达 52 h**，而全局 MILP 每日完成跨日预充（Day 2/3 峰前均恢复至 **100.0% SOC**），令 72 h 累计切负荷骤降 **29 326 MWh（-24.3%）**、平均最大切负荷率几乎腰斩（10.50% → **5.76%**）。需客观指出，高温应急期 MILP 调用夜间富余火电预充导致全省煤电直接碳排小幅上升（24 h 协同 +1.25%、72 h 协同 +1.58%），真实刻画了极端天气下“保供安全与边际煤耗碳排”的权衡边界。
+结果揭示两项核心规律：① HiGHS 求解器在本机基准下呈亚百毫秒级求解效率（桌面参考机单市 24 h 热浪/寒潮 **34~45 ms**、72 h 约 **74~80 ms**；Linux 容器复测约 **5~15 ms**，具体耗时随 CPU/线程与求解器版本变化，优化目标与物理约束结果完全一致），MILP 利用夜间低谷提前满充储能，在 24 h 协同热浪下将切负荷再降 **25.0%**、平均最大切负荷率由 9.56% 压至 **5.04%**，春季风光大发日额外消纳绿电 **7 833 MWh（+4 203 tCO₂）**；② 面对连续 3 日 41—42 °C 高温少风，规则调度下合肥储能在 Day 1 晚峰放空后**停滞于 0.0% SOC 长达 52 h**，而全局 MILP 每日完成跨日预充（Day 2/3 峰前均恢复至 **100.0% SOC**），令 72 h 累计切负荷骤降 **29 326 MWh（-24.3%）**、平均最大切负荷率几乎腰斩（10.50% → **5.76%**）。需客观指出，高温应急期 MILP 调用夜间富余火电预充导致全省煤电直接碳排小幅上升（24 h 协同 +1.25%、72 h 协同 +1.58%），真实刻画了极端天气下“保供安全与边际煤耗碳排”的权衡边界。
 
-### 5.4 2026—2035 三路径电源演化与双碳价值评估
+### 5.4 2026—2035 三路径电源演化情景模拟与双碳参考价值评估
 
-**表 8  2026—2035 安徽省三路径演化边界条件（情景假设）与关键节点评估汇总**
-**Table 8 Scenario assumptions and key milestone evaluation results under three pathways in Anhui (2026–2035)**
+**表 8  2026—2035 安徽省三路径演化边界条件（反事实情景模拟）与关键节点结果汇总**
+**Table 8 Counterfactual scenario assumptions and milestone simulation results under three pathways in Anhui (2026–2035)**
 
-| 演化路径 | 核心规划边界（年均增速/改造目标） | 2026 保供/消纳 | 2030 保供/消纳 | 2035 保供/消纳 | 2035 绿电渗透率 | 2035 年减碳 / 万tCO₂ |
+| 演化路径 | 核心规划边界（年均增速/改造目标） | 2026 保供/消纳 | 2030 保供/消纳 | 2035 保供/消纳 | 2035 绿电渗透率 | 2035 年避免排放 / 万tCO₂ |
 |---|---|---:|---:|---:|---:|---:|
 | **基准规划路径** | 负荷 +4.2%→3.0%；光伏 +10.5%→6.5%；常规煤电与储能 +16%/年 | 51.2 / 58.8 | 45.8 / 66.9 | 35.8 / 70.0 | 33.6% | 7 058.0 |
 | **高比例新能源路径** | 光伏 +15.5%→10.5%；风电 +13.0%→8.5%；煤电退坡 -2.5%/年；无深调 | 53.8 / 58.8 | 66.1 / 68.1 | **89.1** / 77.0 | 45.9% | 9 586.2 |
 | **源网荷储协同路径** | 同等高比例风光 + 煤电深调(28%)/顶峰(95%) + 储能 +25%/年 + DR(3%→14%) | 47.5 / 58.8 | 26.9 / 69.7 | **6.1** / 74.7 | **46.2%** | **9 509.9** |
 
-![图 7 2026—2035 安徽省三路径演化评估四联图](figures/fig6_longterm_evolution.png)
+![图 7 2026—2035 安徽省三路径演化情景模拟四联图](figures/fig6_longterm_evolution.png)
 
-**图 7  2026—2035 年安徽省三条电源演化路径的双维风险与低碳指标演变趋势**
-**Fig. 7 Evolution of dual-dimensional risks and low-carbon indicators under three pathways in Anhui (2026–2035)**
+**图 7  2026—2035 年安徽省三条电源演化路径情景模拟的双维风险与低碳指标演变趋势**
+**Fig. 7 Simulated evolution of dual-dimensional risks and low-carbon indicators under three counterfactual pathways in Anhui (2026–2035)**
 
-若单纯扩张新能源而缺乏灵活性支撑，“高比例新能源路径”的 2035 年夏季晚峰保供风险将飙升至 **89.1**（16 市全线极高风险）；“源网荷储协同路径”在维持 **46.2%** 高绿电渗透率与 **9 509.9 万 tCO₂/年** 减排的同时，将保供风险压降至 **6.1**。按全国碳市场 80~100 元/tCO₂ 均价测算，至 2035 年可产生约 **76.1~95.1 亿元/年** 潜在碳环境经济价值。
+情景模拟结果显示，若单纯扩张新能源而缺乏灵活性支撑，“高比例新能源路径”的 2035 年夏季晚峰保供风险将升至 **89.1**（16 市全线极高风险）；“源网荷储协同路径”在维持 **46.2%** 高绿电渗透率与 **9 509.9 万 tCO₂/年** 避免排放（0.5366 全国平均口径基准）的同时，将保供风险压降至 **6.1**。按全国碳市场 80~100 元/tCO₂ 均价估算，至 2035 年对应约 **76.1~95.1 亿元/年** 潜在碳环境经济参考价值（注：属反事实情景估算，不构成可承诺现金收益）。
 
 ### 5.5 模型边界条件、参数敏感性与局限性讨论
 
@@ -381,22 +381,22 @@ $$E_t = E_{t-1} + \eta_{\text{st}} P_{\text{ch},t} - P_{\text{dis},t}/\eta_{\tex
 | 碳因子 0.5703（环办气候函〔2023〕43 号·原平均口径） | — | — | — | 37 469 | 10 107.1（80.9~101.1） |
 | 碳因子 0.8325（2024 年第 33 号公告·化石能源参考） | — | — | — | 54 695 | 14 754.0（118.0~147.5） |
 
-表 9 验证：① 各权重扰动下调控前/后 16 市排序相关性均达 **$\rho_s = 1.0000$**，核心优劣排序 100% 不变；② 基准因子 `0.5366` 属保守下界口径，若计入化石能源边际替代效应（`0.8325`），2035 年潜在减排上限可达 **1.48 亿 tCO₂/年**。
+表 9 验证：① 各权重扰动下调控前/后 16 市排序相关性均达 **$\rho_s = 1.0000$**（注：排序完全一致系因 16 市风险梯队分化显著且权重呈单调线性映射所致，绝对均值仍随权重在 $\Delta\text{CRI} = 27.2\sim 27.8$ 间合理微动）；② 基准因子 `0.5366` 属全国平均避免排放保守核算口径，若以化石能源电力因子（`0.8325`）作上限参考，2035 年潜在避免排放边界可达 **1.48 亿 tCO₂/年**（两者分属平均与化石口径，均不等同于特定电网实时边际排放因子）。
 
 ---
 
 ## 6 工程验证平台简述
 
-基于 React 19 + TypeScript + ECharts 6 与 Python 3.12 构建交互式验证平台，集成：① **动静分离安全气象网关与原子 CSV 归档**（实况走 Serverless 边缘代理确保零 API 密钥泄露，近 10 日历史与滚动供需由定时工作流自动生成静态数据）；② **全站零 mock 实测联动**（总览 KPI、16 市环形装机与气象指标、2026—2035 三路径演化及短期预警）；③ **浏览器端毫秒级极端场景推演沙盘**（内置 5 大预设与四侧协同开关实时刷新）。全套 Python 模型含 **23 项自动化单元测试**（覆盖物理边界、轻载逆变器、海拔空气密度修正、春节日历系数、温和日零误报、能量守恒、ALARP、双碳核算与 MILP/72 h 断言）全部通过。
+基于 React 19 + TypeScript + ECharts 6 与 Python 3.12 构建交互式验证平台，集成：① **动静分离安全气象网关与原子 CSV 归档**（实况走 Serverless 边缘代理确保零 API 密钥泄露，近 10 日历史与滚动供需由定时工作流自动生成静态数据）；② **全站零 mock 实测联动**（总览 KPI、16 市环形装机与气象指标、2026—2035 三路径演化及短期预警）；③ **浏览器端毫秒级极端场景推演沙盘**（内置 5 大预设与四侧协同开关实时刷新）。全套 Python 模型含 **24 项自动化单元测试**（覆盖物理边界、轻载逆变器、海拔空气密度修正、春节日历系数、温和日零误报、能量守恒、ALARP、双碳核算、MILP/72 h 断言及验证报告与 M0/Hay-Davies 基准一致性回归校验）全部通过。
 
 ---
 
 ## 7 结论与展望
 
-1. **物理校准与跨源真实数据验证显著提升无私有数据场景的可信度**：PVGIS 2023 全年 7 模型选型与消融证实 Hay-Davies (1980) + NOCT + 轻载效率曲线将光伏 MAPE 由传统水平法（M0）的 21.97% 降至 **6.97%**（Bias = -0.31%，$R^2 = 0.9842$）；外部真实验证进一步证明空气密度修正使国网 99 MW 风电场 NMAE 降至 8.48%（$R^2 = 0.6226$），50 MW 光伏电站 NMAE 降至 6.79%，且成功以 +1.66% / -2.97% 精度复盘 2025-08-21 安徽创纪录高温日（68.57 GW / 1 405 GWh），2023 全年 12 个月相关性达 $r = 0.9457$。
+1. **物理校准与分层验证提升无私有数据场景的模型可信度**：PVGIS 2023 全年 7 模型选型与消融证实 Hay-Davies (1980) + NOCT + 轻载效率曲线将光伏 MAPE 由传统水平法（M0）的 21.97% 降至 **6.97%**（Bias = -0.31%，$R^2 = 0.9842$）；外部场站级功率转化与密度修正检验表明，空气密度修正使国网 99 MW 风电场（实测轮毂风）NMAE 降至 8.48%（$R^2 = 0.6226$），50 MW 光伏电站（站内 TSI 驱动功率转化模块）NMAE 降至 6.79%（$R^2 = 0.7653$）；宏观负荷复盘以 +1.66% / -2.97% 误差吻合 2025-08-21 安徽创纪录高温日（68.57 GW / 1 405 GWh），2023 全年 12 个月相关性达 $r = 0.9457$。
 2. **ALARP 双维 CRI 准确刻画空间异质性与分型调控边界**：高温主导日全套协同可降险 27.4 分、少切负荷 74 759 MWh、减碳 35 255 tCO₂；春季弃电日仅源侧深调即可纯增纳 63 804 MWh（减碳 34 237 tCO₂），盲目削峰反致弃电恶化。
-3. **全局低碳 MILP 显著提升连续极端天气跨日韧性**：热浪/寒潮单市求解仅 34~80 ms，通过夜间低谷预充彻底根治规则调度在 72 h 连续热浪下的 Day 2—3 储能耗竭锁零陷阱（52 h），使协同切负荷再降 25.0%（24 h）与 24.3%（72 h），并揭示应急保供与边际煤排的客观权衡。
-4. **源-网-荷-储协同是 2035 高比例新能源安全转型的必由之路**：在保持 46.2% 高绿电渗透率与 9 509.9 万 tCO₂/年减排下将保供风险压降至 6.1。未来将进一步引入 500 kV DC-OPF 与 $N-1$ 安全约束、长时跨季储能及基于归档气象数据的人工智能集合预报概率调度。
+3. **全局低碳 MILP 显著提升连续极端天气跨日韧性**：本机测试单市求解呈亚百毫秒级（随硬件/版本变动），通过夜间低谷预充彻底根治规则调度在 72 h 连续热浪下的 Day 2—3 储能耗竭锁零陷阱（52 h），使协同切负荷再降 25.0%（24 h）与 24.3%（72 h），并揭示应急保供与边际煤排的客观权衡。
+4. **源-网-荷-储协同是 2035 高比例新能源安全转型的关键路径**：情景模拟显示，在保持 46.2% 高绿电渗透率与 9 509.9 万 tCO₂/年避免排放基准下可将保供风险压降至 6.1。未来将进一步引入 500 kV DC-OPF 与 $N-1$ 安全约束、长时跨季储能及基于归档气象数据的人工智能集合预报概率调度。
 
 ---
 
@@ -462,7 +462,7 @@ $$E_t = E_{t-1} + \eta_{\text{st}} P_{\text{ch},t} - P_{\text{dis},t}/\eta_{\tex
 
 [23] Klucher T M. Evaluation of models to predict insolation on tilted surfaces[J]. Solar Energy, 1979, 23(2): 111-114.
 
-[24] Chen Y, Xu X. Solar and wind power data from the Chinese State Grid Renewable Energy Generation Forecasting Competition[J]. Scientific Data, 2022, 9: 577. DOI: 10.1038/s41597-022-01696-6.
+[24] Chen Y, Xu J. Solar and wind power data from the Chinese State Grid Renewable Energy Generation Forecasting Competition[J]. Scientific Data, 2022, 9: 577. DOI: 10.1038/s41597-022-01696-6.
 
 ---
 
